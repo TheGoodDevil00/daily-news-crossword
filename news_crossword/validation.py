@@ -42,6 +42,13 @@ BANNED_CLUE_PATTERNS = (
     "…",
 )
 
+BANNED_CLUE_REGEXES = (
+    re.compile(r"\bper\s+(?:the\s+)?(?:article|body|headline|text|report|story|newsletter|piece)\b", re.IGNORECASE),
+    re.compile(r"\b(?:in|from)\s+the\s+article(?:'s)?\s+body\b", re.IGNORECASE),
+    re.compile(r"\b(?:first|second)\s+word\s+of\s+the\b[^.,;]{0,40}\bsurname\b", re.IGNORECASE),
+    re.compile(r"\b(?:word|adjective|verb|noun|term|phrase)\s+(?:for\s+how|used\s+(?:by|in|to\s+describe))\b", re.IGNORECASE),
+)
+
 
 def contains_answer_leak(clue: str, answer: str) -> bool:
     """Exact mirror of check_puzzle.py's answer-in-clue check."""
@@ -78,6 +85,8 @@ def is_clean_clue(clue: str, answer: str) -> bool:
         return False
     low = text.lower()
     if any(pat in low for pat in BANNED_CLUE_PATTERNS):
+        return False
+    if any(rx.search(text) for rx in BANNED_CLUE_REGEXES):
         return False
     if contains_answer_leak(text, answer):
         return False

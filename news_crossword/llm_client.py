@@ -219,6 +219,7 @@ class LLMClient:
         self._lock = threading.Lock()
         self.usage = LLMUsage()
         self.used_models: Dict[str, Dict[str, int]] = {r: {} for r in ROLES}
+        self._exhausted_models: set[str] = set()
 
     @staticmethod
     def _resolve_provider(provider: Optional[str], api_key: Optional[str]) -> Tuple[str, str]:
@@ -300,6 +301,13 @@ class LLMClient:
                     model=candidate_spec,
                     base_url=ep.base_url,
                 )
+            model_key = f"{cur_ep.provider}:{cur_ep.model}"
+            # Session-level circuit breaker: skip models that already hit daily 429 quota when a fallback exists
+            with self._lock:
+                skip_exhausted = (model_key in self._exhausted_models) and (m_idx < len(model_chain) - 1)
+            if skip_exhausted:
+                continue
+
             # Give primary model 3 tries with backoff on transient 429/503 before failing over
             retries = 3 if (m_idx < len(model_chain) - 1) else self.max_retries
 
@@ -338,6 +346,9 @@ class LLMClient:
                             time.sleep(max(1.0, min(45.0, delay)))
                             continue
                         if m_idx < len(model_chain) - 1:
+                            if exc.code == 429:
+                                with self._lock:
+                                    self._exhausted_models.add(model_key)
                             break  # Try next fallback model in chain
                     raise last_err from exc
                 except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as exc:
@@ -388,6 +399,7 @@ class LLMClient:
         gen_cfg: Dict[str, Any] = {
             "maxOutputTokens": max_tokens,
             "responseMimeType": "application/json",
+            "temperature": temperature,
         }
         # Gemini 3+/4 models use thinkingLevel (thinkingBudget is deprecated) and support seed
         if re.search(r"gemini-(?:3|4|helium)", endpoint.model):
@@ -401,8 +413,6 @@ class LLMClient:
             gen_cfg["thinkingConfig"] = {"thinkingLevel": t_level}
             if role == "player":
                 gen_cfg["seed"] = 42
-        else:
-            gen_cfg["temperature"] = temperature
 
         payload: Dict[str, Any] = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},

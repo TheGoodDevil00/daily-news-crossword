@@ -83,7 +83,13 @@ SPORTS_TITLE_RE = re.compile(
 )
 ENT_TITLE_RE = re.compile(
     r"\b(?:film|movie|cinema|album|singer|actor|actress|concert|netflix|oscar|grammy|"
-    r"hollywood|broadway|tv show|podcast|soundtrack|rapper|pop star|director|orchestra|mercury prize)\b",
+    r"hollywood|broadway|tv show|podcast|soundtrack|rapper|pop star|director|orchestra|"
+    r"mercury prize|broadcasting|tv channel|television)\b",
+    re.IGNORECASE,
+)
+CURRENT_AFFAIRS_TITLE_RE = re.compile(
+    r"\b(?:parliament|election|sanctions?|tariffs?|airstrikes?|missile|bombing|ceasefire|"
+    r"central bank|inflation|antitrust|semiconductor|openai|anthropic|nvidia)\b",
     re.IGNORECASE,
 )
 
@@ -127,11 +133,11 @@ def normalize_article_topic(article: NewsArticle) -> str:
     url_low = article.url.lower()
     title_low = article.title.lower()
 
-    # Keep video games out of current_affairs (e.g. GTA reviews from Guardian Tech)
+    # Keep video games in entertainment rather than technology/current_affairs
     if "/games/" in url_low:
         return "entertainment"
 
-    # Cross-promoted music/film/TV pieces injected into sports feeds (e.g. BBC iPlayer promos)
+    # Cross-promoted music/film/TV/broadcast pieces injected into sports feeds
     if article.topic == "sports" and ENT_TITLE_RE.search(title_low) and not SPORTS_TITLE_RE.search(title_low):
         return "entertainment"
 
@@ -139,20 +145,22 @@ def normalize_article_topic(article: NewsArticle) -> str:
     if any(seg in url_low for seg in ("/thefilter/", "/lifeandstyle/", "/food/", "/travel/")):
         return "other"
 
-    # Correct obvious cross-beat mismatches (e.g., motorsport under Guardian World)
+    # Correct obvious cross-beat mismatches by headline semantics
     if article.topic == "current_affairs" and SPORTS_TITLE_RE.search(title_low):
         return "sports"
     if article.topic == "current_affairs" and "/world/" in url_low and ENT_TITLE_RE.search(title_low):
         return "entertainment"
+    if article.topic == "entertainment" and CURRENT_AFFAIRS_TITLE_RE.search(title_low) and not ENT_TITLE_RE.search(title_low):
+        return "current_affairs"
 
-    # Guardian Books reviews are better classified as 'other' unless clearly music/film/celebrity
+    # Books reviews belong in 'other' unless clearly music/film/celebrity
     if "/books/" in url_low and not ENT_TITLE_RE.search(title_low):
         return "other"
 
     for pattern, mapped in URL_TOPIC_RULES:
         if re.search(pattern, url_low):
-            # Always trust explicit sports/entertainment URL sections (e.g. /film/ fetched via World RSS)
-            if article.topic == "other" or mapped in ("sports", "entertainment"):
+            # Trust explicit URL section paths when they clearly define the beat
+            if article.topic == "other" or mapped in ("sports", "entertainment", "current_affairs"):
                 return mapped
     return article.topic if article.topic in TOPICS else "other"
 

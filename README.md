@@ -7,11 +7,11 @@ An autonomous, self-improving daily-news crossword engine that converts a single
 | Module | Responsibility |
 |---|---|
 | `news_crossword/news_fetcher.py` | Fetches and caches live RSS news articles, enforces strict UTC `published_date == news_date` and URL-date checks, normalizes topic tags, and selects a deterministic daily edition. |
-| `news_crossword/creator.py` | LLM-backed Creator Agent that proposes grounded `(answer, clue, tier)` candidates across `headline_accessible`, `bridge`, and `beat_deep` tiers, enforces verbatim grounding, shared truncation visibility, and `not in_headline` on `beat_deep`, and runs a final copy-edit pass over the 8 placed clues. |
+| `news_crossword/creator.py` | LLM-backed Creator Agent that proposes grounded `(answer, clue, tier)` candidates across `headline_accessible`, `bridge`, and `beat_deep` tiers, verifies verbatim grounding and `not in_headline` on `beat_deep`, runs a Creator-side headline-only giveaway audit to demote dictionary giveaways before packing, and runs a final copy-edit pass over the 8 placed clues. |
 | `news_crossword/grid_builder.py` | Intersection-indexed, multi-start backtracking solver that packs 8 connected words (from 8 unique articles whenever available) into a valid `9×9` crossword grid maximizing policy alignment, tier spread across beats, and crossing density. |
-| `news_crossword/player.py` | Stateless, unchanging, answer-blind Player Agent simulating three personas (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) with strict context isolation (full articles on beat, headlines only elsewhere) and crossing-aware multi-pass solving. |
-| `news_crossword/improver.py` | Reflective LLM Optimizer that analyzes play diagnostics and per-word solve matrices after each round, updating structured policy parameters (with damped discrete slot transfers and continuous step bounds) and incremental editorial guidelines in `creator_state.json`, while writing `improvement_log.md`. |
-| `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), retry/backoff, and truncated-array recovery. |
+| `news_crossword/player.py` | Stateless, unchanging, answer-blind Player Agent simulating three personas (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) with strict context isolation (full articles on beat, headlines only elsewhere), crossing-pattern checks, and iterative multi-pass solving. |
+| `news_crossword/improver.py` | Reflective LLM Optimizer that analyzes play diagnostics, realized-vs-target composition mismatches, and per-word solve matrices after each round, updating structured policy parameters (with damped discrete slot transfers, unified bounds, and final-round smoothing) and incremental editorial guidelines in `creator_state.json`, while writing `improvement_log.md`. |
+| `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), fallback chains (`LLM_<ROLE>_FALLBACK_MODELS`), session 429 quota circuit-breaking, retry/backoff, and truncated-array recovery. |
 | `main.py` & `web/` | Local interactive studio to play generated puzzles, replay persona turns step by step, inspect calibration trajectories, and review learned guidelines. |
 
 ## Setup
@@ -40,6 +40,9 @@ LLM_OPTIMIZER_PROVIDER=gemini
 LLM_OPTIMIZER_MODEL=gemini-3-flash-preview
 LLM_PLAYER_PROVIDER=gemini
 LLM_PLAYER_MODEL=gemini-3.5-flash-lite
+# Optional comma-separated fallback chain per role:
+LLM_CREATOR_FALLBACK_MODELS=gemini:gemini-3.5-flash-lite
+LLM_OPTIMIZER_FALLBACK_MODELS=gemini:gemini-3.5-flash-lite
 ```
 
 ## Running the Pipeline

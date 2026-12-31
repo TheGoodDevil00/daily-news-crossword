@@ -10,6 +10,16 @@ MIN_WORD_LEN = 3
 MAX_WORD_LEN = 9
 ARTICLE_BODY_MAX_CHARS = 520
 
+# Unified policy parameter bounds shared across CreatorPolicy and Optimizer
+MIN_CLUE_SPECIFICITY = 0.25
+MAX_CLUE_SPECIFICITY = 0.72
+MIN_CROSSING_WEIGHT = 0.25
+MAX_CROSSING_WEIGHT = 1.50
+MIN_PROPER_NOUNS = 1
+MAX_PROPER_NOUNS = 5
+MIN_BEAT_DEEP = 1
+MAX_BEAT_DEEP = 3
+
 TOPICS = ("sports", "entertainment", "current_affairs", "other")
 TIERS = ("headline_accessible", "bridge", "beat_deep")
 
@@ -39,13 +49,6 @@ DEFAULT_FINAL_DATES = [
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-]
-
-DEFAULT_EDITORIAL_GUIDELINES: List[str] = [
-    "Write concise, crisp mini-crossword clues (5 to 14 words) in natural editorial prose — never fill-in-the-blank quotes or truncated snippets.",
-    "Ground every clue in a concrete fact from its source article published that day so the puzzle feels timely and news-driven.",
-    "Prefer vivid, recognizable single-word answers (3 to 9 letters, A-Z only) central to the story rather than generic filler words or obscure interviewees.",
-    "Never leak the answer or any consecutive substring matching the answer anywhere in the clue.",
 ]
 
 
@@ -160,9 +163,9 @@ class CreatorPolicy:
         p = CreatorPolicy.from_dict(self.to_dict())
         p.topic_targets = _normalize_counts(p.topic_targets, TOPICS, WORD_COUNT)
         p.tier_targets = _normalize_counts(p.tier_targets, TIERS, WORD_COUNT)
-        p.clue_specificity = round(max(0.1, min(0.95, float(p.clue_specificity))), 2)
-        p.crossing_weight = round(max(0.0, min(2.0, float(p.crossing_weight))), 2)
-        p.max_proper_nouns = max(0, min(6, int(p.max_proper_nouns)))
+        p.clue_specificity = round(max(MIN_CLUE_SPECIFICITY, min(MAX_CLUE_SPECIFICITY, float(p.clue_specificity))), 2)
+        p.crossing_weight = round(max(MIN_CROSSING_WEIGHT, min(MAX_CROSSING_WEIGHT, float(p.crossing_weight))), 2)
+        p.max_proper_nouns = max(MIN_PROPER_NOUNS, min(MAX_PROPER_NOUNS, int(p.max_proper_nouns)))
         clean_rules = [str(r).strip() for r in p.editorial_guidelines if str(r).strip()]
         p.editorial_guidelines = clean_rules[:6] if clean_rules else [
             "Balance familiar everyday news nouns with a handful of major headline names.",

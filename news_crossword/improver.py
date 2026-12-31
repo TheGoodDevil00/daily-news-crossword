@@ -12,6 +12,14 @@ from .grid_builder import count_intersections, word_crossing_counts
 from .llm_client import LLMClient
 from .models import (
     CreatorPolicy,
+    MAX_BEAT_DEEP,
+    MAX_CLUE_SPECIFICITY,
+    MAX_CROSSING_WEIGHT,
+    MAX_PROPER_NOUNS,
+    MIN_BEAT_DEEP,
+    MIN_CLUE_SPECIFICITY,
+    MIN_CROSSING_WEIGHT,
+    MIN_PROPER_NOUNS,
     PERSONA_BEAT,
     PERSONA_LIMITS,
     PERSONA_ORDER,
@@ -22,69 +30,51 @@ from .models import (
 )
 from .player import simulate_all_personas
 
-OPTIMIZER_SYSTEM_PROMPT = """You are the autonomous self-improvement optimizer for a daily-news 9x9 crossword creator agent.
+OPTIMIZER_SYSTEM_PROMPT = f"""You are the autonomous self-improvement optimizer for a daily-news 9x9 crossword creator agent.
 After each round, you inspect ONLY the puzzle you created and how the three fixed, stateless personas played it.
 Your goal is to calibrate the Creator's structured policy AND concise adaptive editorial guidelines so that on FUTURE
 unseen days, EVERY persona solves 5 or 6 of the 8 words (fewer = too hard; more = too easy), without giving up early.
 
-HOW AN 8-WORD PUZZLE HITS 5–6 FOR ALL THREE PERSONAS:
-- True beat differentiation comes from clean, unambiguous BODY-ONLY `beat_deep` clues (1 per beat: sports, entertainment,
-  current_affairs) that FAIL the dictionary test (specific body names/clubs/facts — NOT generic synonyms like "Early morning
-  meal" -> BREAKFAST or "Small vessel" -> BOAT!), paired with 2–3 crisp `headline_accessible` footholds and 2–3 `bridge` clues.
-- NOTE on `sports_fan` give-up: when `sports_fan` solves 5/8 and misses the final 3 words, `gave_up=True` is mathematically
-  inevitable and STILL ON TARGET (5/8)! Only treat `gave_up=True` as a failure when `words_solved < 5`.
-- Keep `max_proper_nouns` at 3–4 when you need true body-only `beat_deep` separation (forcing common-only nouns causes
-  dictionary giveaways!).
-- Avoid wild bang-bang swings: move `tier_targets` gradually (±1 slot per round, or ±2 only after a severe crash/sweep)
-  and keep `clue_specificity` in a healthy, readable range (typically 0.45–0.68).
+HOW THE SYSTEM WORKS:
+- Each puzzle has 8 words across topics (`sports`, `entertainment`, `current_affairs`, `other`) and difficulty tiers:
+  * `headline_accessible`: anchored to today's headlines (generally solvable by all 3 personas).
+  * `bridge`: story in headline, solvable with 1-2 crossing letters or beat familiarity.
+  * `beat_deep`: strictly body-only facts absent from headlines and not solvable from general dictionary knowledge alone.
+- Personas read full articles ONLY for their own beat (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) and
+  headlines only for all other topics, with consecutive-miss give-up limits of 3, 4, and 6 respectively.
+- Note on `gave_up`: solving 5/8 and missing the final 3 clues triggers `sports_fan`'s limit mathematically while still
+  hitting the 5-6 target band; treat `gave_up=True` as a failure only when `words_solved < 5`.
 
-CONTROL LOGIC — READ THE DIAGNOSTIC VERDICTS CAREFULLY AND NEVER REVERSE THE SIGN:
-- Target band: 5 to 6 solved words per persona (mean ~5.5/8), zero give-ups.
-- IF overall_verdict is TOO_HARD or MUCH_TOO_HARD (mean < 5.0 or personas scoring 0-4):
-  * The puzzle was TOO HARD! Make it MORE ACCESSIBLE:
-    - INCREASE `headline_accessible` and/or `bridge` by 1–2 slots; DECREASE `beat_deep` by 1–2 slots.
-    - LOWER `clue_specificity` by 0.05–0.10 (make clues clearer, more direct, everyday vocabulary — NOT tighter!).
-    - DROP `other` topic slots (shift to 3/2/3, 3/3/2, or 2/3/3 across sports/entertainment/current_affairs) because nobody reads `other` in full!
-    - RAISE `crossing_weight` slightly so early solves reveal more crossing letters.
-    - LOWER `max_proper_nouns` by 1 if obscure names caused 0/3 misses.
-- IF overall_verdict is TOO_EASY (mean > 6.0 or personas scoring 7-8):
-  * The puzzle was TOO EASY! Make it SLIGHTLY MORE SELECTIVE without breaking clarity:
-    - DROP `other` topic slots if any remain (since `other` words are solved equally by all 3 personas).
-    - DECREASE `headline_accessible` by 1 (or 2 if mean >= 7.0); INCREASE `beat_deep` by 1 (up to 3–4 max, true body-only facts!).
-    - RAISE `clue_specificity` gently (+0.05 to +0.10, staying <= 0.70 so in-beat readers still solve cleanly).
-- IF ONE persona is below 5 while another is at 6-8:
-  * Rebalance `topic_targets` by +1 toward the struggling persona's beat (and -1 from the overshooting beat or `other`).
-  * Inspect which clues the struggling persona missed in-beat and add ONE concise clarity guideline.
-- IF ALL 3 personas hit 5-6 with zero early give-ups:
-  * Hold parameters steady!
-- DISTINGUISH CLARITY FAILURES FROM TIER FAILURES:
-  * If a round had 1+ unsolvable `0/3` words or `in_beat_solve_rate < 0.85`, the problem was **unclear/ambiguous clue wording**, NOT necessarily too many `beat_deep` slots! Fix clue clarity/specificity instead of abandoning the `3/2/3` tier structure that produces beat separation.
-  * Remember prior rounds (`prior_rounds_history`): never undo a tier structure that already worked well across multiple rounds because of one noisy day!
-
-INCREMENTAL EDITORIAL GUIDELINES RULES:
-- Core craft rules (concise prose, zero leaks, POS match, recognizable words) are ALREADY fixed in the Creator's base prompt.
-- `editorial_guidelines` must contain 3 to 5 short, concrete, actionable adaptive rules (under 25 words each).
-- PRESERVE WORKING MEMORY: Keep existing guidelines verbatim when they are still useful, and add/modify/retire AT MOST 1–2 guidelines per round rather than rewriting the entire list from scratch.
-- Never ask the Creator to "simulate" or "pre-test" a player, and never contradict `topic_targets` or `tier_targets` inside prose.
+DIAGNOSTIC PRINCIPLES:
+- Ground every adjustment in the actual per-word solve matrix, in-beat vs. out-of-beat solve rates, and `prior_rounds_history`.
+- Check `composition_mismatch`: if the grid solver fell back from your requested `topic_targets` or `tier_targets`,
+  account for what was ACTUALLY built rather than misattributing a fallback grid's score to your target policy.
+- Separate **clue clarity failures** (0/3 unsolvable words or low `in_beat_solve_rate`) from **tier-balance failures**
+  (too many universal 3/3 solves or beat_deep clues leaking out-of-beat via world knowledge).
+- Prefer gradual, stable adjustments over abrupt jumps, and hold parameters steady whenever all 3 personas hit 5-6
+  with zero early give-ups.
+- `editorial_guidelines` must contain 3 to 5 short, concrete, actionable rules (under 25 words each). Keep working
+  guidelines verbatim and refine/add/retire at most 1-2 per round rather than rewriting from scratch. Never ask the
+  Creator to simulate a player or contradict the numeric targets.
 
 Return ONLY a valid JSON object matching this exact schema:
-{
+{{
   "diagnosis": "2-4 crisp sentences citing exact persona scores, specific missed/solved words, and why.",
   "hypothesis": "1-2 sentences stating the exact adjustment and expected effect next round.",
-  "topic_targets": {"sports": 3, "entertainment": 2, "current_affairs": 3, "other": 0},
-  "tier_targets": {"headline_accessible": 3, "bridge": 2, "beat_deep": 3},
+  "topic_targets": {{"sports": 3, "entertainment": 2, "current_affairs": 3, "other": 0}},
+  "tier_targets": {{"headline_accessible": 3, "bridge": 3, "beat_deep": 2}},
   "clue_specificity": 0.50,
   "crossing_weight": 0.70,
-  "max_proper_nouns": 2,
+  "max_proper_nouns": 3,
   "editorial_guidelines": [
     "Short actionable rule 1",
     "Short actionable rule 2",
     "Short actionable rule 3"
   ]
-}
+}}
 Constraints:
-- topic_targets must sum to 8; tier_targets must sum to 8.
-- clue_specificity in [0.25, 0.72], crossing_weight in [0.25, 1.50], max_proper_nouns in [1, 4].
+- topic_targets must sum to 8; tier_targets must sum to 8 (`beat_deep` in [{MIN_BEAT_DEEP}, {MAX_BEAT_DEEP}]).
+- clue_specificity in [{MIN_CLUE_SPECIFICITY:.2f}, {MAX_CLUE_SPECIFICITY:.2f}], crossing_weight in [{MIN_CROSSING_WEIGHT:.2f}, {MAX_CROSSING_WEIGHT:.2f}], max_proper_nouns in [{MIN_PROPER_NOUNS}, {MAX_PROPER_NOUNS}].
 - editorial_guidelines must have 3 to 5 short, non-redundant rules."""
 
 
@@ -102,6 +92,7 @@ def _max_miss_streak(attempts: Sequence[Dict[str, str]], truth: Dict[str, str]) 
 def compute_round_diagnostics(
     placed_words: Sequence[PlacedWord],
     plays: Sequence[Dict[str, object]],
+    policy: CreatorPolicy | None = None,
 ) -> Dict[str, Any]:
     """Compute transparent quantitative diagnostics from a round's play transcripts."""
     truth = {w.id: w.answer for w in placed_words}
@@ -203,15 +194,27 @@ def compute_round_diagnostics(
         sum(persona_stats[p]["words_solved"] for p in PERSONA_ORDER) / len(PERSONA_ORDER), 2
     )
     if in_target_count == 3 and not any(persona_stats[p]["gave_up"] and persona_stats[p]["words_solved"] < 5 for p in PERSONA_ORDER):
-        overall_verdict = "ON_TARGET (all 3 personas solved 5-6 with zero early give-ups)"
+        overall_verdict = "ON_TARGET"
     elif mean_solved < 3.8:
-        overall_verdict = "MUCH_TOO_HARD (increase headline_accessible/bridge, reduce beat_deep, LOWER clue_specificity)"
+        overall_verdict = "MUCH_TOO_HARD"
     elif mean_solved < 5.0:
-        overall_verdict = "TOO_HARD (add accessible footholds, LOWER clue_specificity, reduce obscure words)"
+        overall_verdict = "TOO_HARD"
     elif mean_solved > 6.2:
-        overall_verdict = "TOO_EASY (reduce headline_accessible, add true body-only beat_deep clues, RAISE clue_specificity)"
+        overall_verdict = "TOO_EASY"
     else:
-        overall_verdict = "MIXED_BALANCE (rebalance topics/tiers for the out-of-band persona)"
+        overall_verdict = "MIXED_BALANCE"
+
+    topic_mix = {t: sum(1 for w in placed_words if w.topic == t) for t in TOPICS}
+    tier_mix = {tr: sum(1 for w in placed_words if w.tier == tr) for tr in TIERS}
+    unique_urls = len({w.source.get("url", "") for w in placed_words if w.source.get("url")})
+    mismatch_notes: List[str] = []
+    if policy is not None:
+        if topic_mix != policy.topic_targets:
+            mismatch_notes.append(f"topics actual={topic_mix} vs target={policy.topic_targets}")
+        if tier_mix != policy.tier_targets:
+            mismatch_notes.append(f"tiers actual={tier_mix} vs target={policy.tier_targets}")
+    if unique_urls < len(placed_words):
+        mismatch_notes.append(f"unique_source_urls={unique_urls}/{len(placed_words)}")
 
     return {
         "mean_words_solved": mean_solved,
@@ -221,8 +224,10 @@ def compute_round_diagnostics(
         "unsolvable_words_0_of_3": sum(1 for w in word_matrix if w["solved_count"] == 0),
         "universal_words_3_of_3": sum(1 for w in word_matrix if w["solved_count"] == 3),
         "total_intersections": count_intersections(placed_words),
-        "topic_mix": {t: sum(1 for w in placed_words if w.topic == t) for t in TOPICS},
-        "tier_mix": {tr: sum(1 for w in placed_words if w.tier == tr) for tr in TIERS},
+        "unique_source_urls": unique_urls,
+        "topic_mix": topic_mix,
+        "tier_mix": tier_mix,
+        "composition_mismatch": mismatch_notes,
         "in_beat_solve_rate": round(in_beat_hits / max(1, in_beat_total), 2),
         "out_of_beat_solve_by_tier": {
             tr: f"{v[0]}/{v[1]}" for tr, v in out_beat_by_tier.items()
@@ -308,9 +313,10 @@ def reflect_and_update_policy(
     plays: Sequence[Dict[str, object]],
     policy: CreatorPolicy,
     llm: LLMClient,
+    is_final_round: bool = False,
 ) -> Tuple[CreatorPolicy, Dict[str, Any], str]:
     """Use the reflective Optimizer LLM to diagnose play results and update CreatorPolicy."""
-    diag = compute_round_diagnostics(placed_words, plays)
+    diag = compute_round_diagnostics(placed_words, plays, policy=policy)
 
     prior_summary = [
         {
@@ -361,26 +367,31 @@ def reflect_and_update_policy(
         for p in PERSONA_ORDER
     )
 
-    # Continuous parameters: tight per-round step caps + readable operating bands
+    # Continuous parameters: tight per-round step caps + readable operating bands (extra smoothing on final round)
+    spec_step = 0.06 if is_final_round else 0.10
     raw_spec = float(resp.get("clue_specificity", policy.clue_specificity))
-    clamped_spec = max(policy.clue_specificity - 0.10, min(policy.clue_specificity + 0.10, raw_spec))
-    clamped_spec = round(max(0.25, min(0.72, clamped_spec)), 2)
+    clamped_spec = max(policy.clue_specificity - spec_step, min(policy.clue_specificity + spec_step, raw_spec))
+    clamped_spec = round(max(MIN_CLUE_SPECIFICITY, min(MAX_CLUE_SPECIFICITY, clamped_spec)), 2)
 
+    cw_step = 0.15 if is_final_round else 0.25
     raw_cw = float(resp.get("crossing_weight", policy.crossing_weight))
-    clamped_cw = max(policy.crossing_weight - 0.25, min(policy.crossing_weight + 0.25, raw_cw))
-    clamped_cw = round(max(0.25, min(1.50, clamped_cw)), 2)
+    clamped_cw = max(policy.crossing_weight - cw_step, min(policy.crossing_weight + cw_step, raw_cw))
+    clamped_cw = round(max(MIN_CROSSING_WEIGHT, min(MAX_CROSSING_WEIGHT, clamped_cw)), 2)
 
     raw_pn = int(resp.get("max_proper_nouns", policy.max_proper_nouns))
-    clamped_pn = max(2, min(5, max(policy.max_proper_nouns - 1, min(policy.max_proper_nouns + 1, raw_pn))))
+    clamped_pn = max(
+        MIN_PROPER_NOUNS,
+        min(MAX_PROPER_NOUNS, max(policy.max_proper_nouns - 1, min(policy.max_proper_nouns + 1, raw_pn))),
+    )
 
     # Sign-consistency guard on specificity
     if mean_solved < 4.5 and clamped_spec > policy.clue_specificity:
-        clamped_spec = max(0.25, round(policy.clue_specificity - 0.06, 2))
+        clamped_spec = max(MIN_CLUE_SPECIFICITY, round(policy.clue_specificity - 0.05, 2))
     elif mean_solved > 6.3 and clamped_spec < policy.clue_specificity:
-        clamped_spec = min(0.72, round(policy.clue_specificity + 0.06, 2))
+        clamped_spec = min(MAX_CLUE_SPECIFICITY, round(policy.clue_specificity + 0.05, 2))
 
-    # Discrete topic & tier targets: damped slot transfers (max 2 moved for topics, 1-2 for tiers)
-    topic_step = 2
+    # Discrete topic & tier targets: damped slot transfers (never jump aggressively on the unvalidated final round)
+    topic_step = 1 if is_final_round else 2
     damped_topics = _damp_count_update(
         policy.topic_targets,
         resp.get("topic_targets", policy.topic_targets),
@@ -389,23 +400,22 @@ def reflect_and_update_policy(
         bounds={"sports": (2, 4), "entertainment": (2, 4), "current_affairs": (2, 4), "other": (0, 2)},
     )
 
-    tier_step = 2 if (mean_solved < 3.8 or mean_solved > 7.1 or any_early_give_up) else 1
+    tier_step = 1 if is_final_round else (2 if (mean_solved < 3.8 or mean_solved > 7.1 or any_early_give_up) else 1)
     proposed_tiers = resp.get("tier_targets", policy.tier_targets)
     if isinstance(proposed_tiers, dict):
         proposed_tiers = dict(proposed_tiers)
-        # Sign-consistency guard on beat_deep
         old_deep = policy.tier_targets.get("beat_deep", 2)
         if mean_solved < 4.5 and int(proposed_tiers.get("beat_deep", old_deep)) > old_deep:
-            proposed_tiers["beat_deep"] = max(1, old_deep - 1)
+            proposed_tiers["beat_deep"] = max(MIN_BEAT_DEEP, old_deep - 1)
         elif mean_solved > 6.3 and int(proposed_tiers.get("beat_deep", old_deep)) < old_deep:
-            proposed_tiers["beat_deep"] = min(4, old_deep + 1)
+            proposed_tiers["beat_deep"] = min(MAX_BEAT_DEEP, old_deep + 1)
 
     damped_tiers = _damp_count_update(
         policy.tier_targets,
         proposed_tiers,
         TIERS,
         max_moved_slots=tier_step,
-        bounds={"headline_accessible": (1, 5), "bridge": (1, 5), "beat_deep": (1, 4)},
+        bounds={"headline_accessible": (1, 5), "bridge": (1, 5), "beat_deep": (MIN_BEAT_DEEP, MAX_BEAT_DEEP)},
     )
 
     candidate = CreatorPolicy(
@@ -434,6 +444,8 @@ def reflect_and_update_policy(
         "in_target_personas": diag["in_target_personas"],
         "topic_mix": diag["topic_mix"],
         "tier_mix": diag["tier_mix"],
+        "unique_source_urls": diag["unique_source_urls"],
+        "composition_mismatch": diag["composition_mismatch"],
         "total_intersections": diag["total_intersections"],
         "in_beat_solve_rate": diag["in_beat_solve_rate"],
         "out_of_beat_solve_by_tier": diag["out_of_beat_solve_by_tier"],
@@ -457,7 +469,7 @@ def reflect_and_update_policy(
     lines = [
         f"## Round {round_num} — {news_date} (`{puzzle_id}`)",
         "",
-        f"- **Composition**: topics `{diag['topic_mix']}`, tiers `{diag['tier_mix']}`, crossings `{diag['total_intersections']}`",
+        f"- **Composition**: topics `{diag['topic_mix']}`, tiers `{diag['tier_mix']}`, crossings `{diag['total_intersections']}`, unique articles `{diag['unique_source_urls']}/8`",
         f"- **Play results** (target **5–6/8**, loss `{diag['loss']}`):",
     ]
     for pname in PERSONA_ORDER:
@@ -562,6 +574,7 @@ def run_training_loop(
             plays=puzzle["plays"],  # type: ignore[arg-type]
             policy=policy,
             llm=llm,
+            is_final_round=(idx == len(dates)),
         )
         log_sections.append(entry_md)
         state_path.write_text(json.dumps(policy.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

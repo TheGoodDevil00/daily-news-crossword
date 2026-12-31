@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -31,6 +32,7 @@ MIME_TYPES = {
 }
 
 CUSTOM_PUZZLES: Dict[str, Dict[str, Any]] = {}
+CUSTOM_PUZZLES_LOCK = threading.Lock()
 
 
 def _load_policy() -> CreatorPolicy:
@@ -55,8 +57,9 @@ def _list_puzzles() -> List[Dict[str, Any]]:
                 "valid": len(errs) == 0,
                 "errors": errs,
             })
-    for entry in CUSTOM_PUZZLES.values():
-        items.insert(0, entry)
+    with CUSTOM_PUZZLES_LOCK:
+        for entry in CUSTOM_PUZZLES.values():
+            items.insert(0, entry)
     return items
 
 
@@ -108,7 +111,7 @@ class CrosswordHandler(BaseHTTPRequestHandler):
 
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
         target = (WEB_DIR / rel).resolve()
-        if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
+        if not target.is_relative_to(WEB_DIR.resolve()) or not target.is_file():
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
             return
         ctype = MIME_TYPES.get(target.suffix.lower(), "application/octet-stream")
@@ -160,7 +163,8 @@ class CrosswordHandler(BaseHTTPRequestHandler):
                     "valid": len(errs) == 0,
                     "errors": errs,
                 }
-                CUSTOM_PUZZLES[key] = entry
+                with CUSTOM_PUZZLES_LOCK:
+                    CUSTOM_PUZZLES[key] = entry
                 self._send_json(HTTPStatus.OK, entry)
             except Exception as exc:
                 self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(exc)})

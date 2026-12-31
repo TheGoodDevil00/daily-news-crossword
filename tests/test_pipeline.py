@@ -1,21 +1,54 @@
 """Unit and mock-LLM integration tests for the daily-news crossword engine."""
 from __future__ import annotations
 
+import io
 import json
-import random
+import os
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from typing import Any, Dict, List
+from unittest import mock
 
 import check_puzzle
-from news_crossword.creator import _verify_candidates, create_puzzle
-from news_crossword.grid_builder import compute_grid_numbering, is_connected, solve_crossword
-from news_crossword.improver import _damp_count_update, compute_round_diagnostics, reflect_and_update_policy
+from news_crossword.creator import (
+    CREATOR_SYSTEM_PROMPT,
+    EDITORIAL_POLISH_SYSTEM_PROMPT,
+    _audit_beat_deep_giveaways,
+    _polish_placed_clues,
+    _verify_candidates,
+    create_puzzle,
+)
+from news_crossword.grid_builder import compute_grid_numbering, is_connected
+from news_crossword.improver import (
+    _damp_count_update,
+    compute_round_diagnostics,
+    reflect_and_update_policy,
+    run_final_evaluation,
+    run_training_loop,
+)
 from news_crossword.llm_client import LLMClient, extract_json_object
-from news_crossword.models import ARTICLE_BODY_MAX_CHARS, ClueCandidate, CreatorPolicy, NewsArticle, TIERS, TOPICS
-from news_crossword.news_fetcher import _is_promo_url, _url_date_mismatch, normalize_article_topic, select_daily_edition
-from news_crossword.player import build_persona_news_digest, make_public_view, simulate_all_personas
+from news_crossword.models import (
+    ARTICLE_BODY_MAX_CHARS,
+    ClueCandidate,
+    CreatorPolicy,
+    NewsArticle,
+    PlacedWord,
+    TIERS,
+)
+from news_crossword.news_fetcher import (
+    _is_promo_url,
+    _url_date_mismatch,
+    normalize_article_topic,
+    select_daily_edition,
+)
+from news_crossword.player import (
+    _matches_pattern,
+    build_persona_news_digest,
+    make_public_view,
+    simulate_all_personas,
+)
 from news_crossword.validation import contains_answer_leak, is_clean_answer, is_clean_clue, word_in_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +60,7 @@ class FakeLLMClient:
     def __init__(self, answers_by_persona: Dict[str, Dict[str, str]] | None = None) -> None:
         self.calls: List[str] = []
         self.answers_by_persona = answers_by_persona or {}
+        self.used_models: Dict[str, Dict[str, int]] = {"creator": {"mock:creator": 1}, "player": {}, "optimizer": {}}
 
     def describe(self) -> Dict[str, str]:
         return {"provider": "mock", "creator_model": "mock", "player_model": "mock", "optimizer_model": "mock"}
@@ -41,7 +75,11 @@ class FakeLLMClient:
     ) -> Any:
         self.calls.append(role)
         if role == "creator":
-            # Map each synthetic answer to whichever Axx ID was assigned to its article
+            if "CLUES TO AUDIT:" in user_prompt:
+                return {"guesses": []}
+            if "Review and polish these 8" in user_prompt:
+                return {"clues": []}
+
             ans_specs = [
                 ("WICKET", "Last-ball dismissal sealing a thriller", "headline_accessible", 0.92),
                 ("MEDAL", "First podium prize for teenage sprinter", "beat_deep", 0.90),
@@ -54,7 +92,6 @@ class FakeLLMClient:
                 ("ORBIT", "Satellite path tracked by space monitors", "bridge", 0.85),
                 ("STORM", "Coastal gale forcing ferry cancellations", "headline_accessible", 0.84),
             ]
-            # Parse article blocks from prompt
             blocks = user_prompt.split("\n[A")
             a_texts: Dict[str, str] = {}
             for b in blocks[1:]:
@@ -72,14 +109,12 @@ class FakeLLMClient:
                         "is_proper_noun": False,
                         "quality_score": q,
                     })
-            # Also inject one hallucinated answer and one leaked clue to ensure Creator rejects them
             if a_texts:
                 first_id = next(iter(a_texts))
                 cands.append({"article_id": first_id, "answer": "ZEBRA", "clue": "Striped mammal nowhere in the news", "tier": "bridge", "is_proper_noun": False, "quality_score": 0.99})
                 cands.append({"article_id": first_id, "answer": "WICKET", "clue": "Last-ball wicket sealing victory", "tier": "headline_accessible", "is_proper_noun": False, "quality_score": 0.99})
             return {"candidates": cands}
         if role == "player":
-            # Parse all remaining clue IDs from prompt and submit wave attempts
             rem_ids = []
             for line in user_prompt.splitlines():
                 if line.strip().startswith("- ") and "letters, pattern:" in line:
@@ -96,20 +131,20 @@ class FakeLLMClient:
                 "hypothesis": "Shift slots to core beats and increase crossing density.",
                 "topic_targets": {"sports": 2, "entertainment": 3, "current_affairs": 3, "other": 0},
                 "tier_targets": {"headline_accessible": 3, "bridge": 2, "beat_deep": 3},
-                "clue_specificity": 0.6,
-                "crossing_weight": 0.8,
-                "max_proper_nouns": 2,
+                "clue_specificity": 0.50,
+                "crossing_weight": 0.80,
+                "max_proper_nouns": 3,
                 "editorial_guidelines": [
                     "Keep clues crisp and concise.",
                     "Anchor beat-deep clues strictly to article body facts absent from headlines.",
                     "Choose vivid, recognizable single-word answers.",
-                    "Never leak the answer or any substring in the clue.",
                 ],
             }
         return {}
 
 
-def _synthetic_articles(news_date: str = "2026-12-30") -> List[NewsArticle]:
+def _synthetic_articles(news_date: str = "2026-06-15") -> List[NewsArticle]:
+    y, m, d = news_date.split("-")
     rows = [
         ("sports", "Last-ball wicket seals one-run win", "A dramatic final over ended with a decisive wicket off the final delivery to clinch the test match by one run in front of a packed crowd."),
         ("sports", "Teenage sprinter stuns field in finals", "The seventeen-year-old runner surged past veterans in the closing meters to claim her first gold medal on the international circuit."),
@@ -125,13 +160,13 @@ def _synthetic_articles(news_date: str = "2026-12-30") -> List[NewsArticle]:
     arts = [
         NewsArticle(
             title=t,
-            description=d,
-            url=f"https://example.com/{topic}/2026/12/30/story-{i}",
+            description=desc,
+            url=f"https://example.com/{topic}/{y}/{m}/{d}/story-{i}",
             published_date=news_date,
             topic=topic,
             source_name="TestNews",
         )
-        for i, (topic, t, d) in enumerate(rows, start=1)
+        for i, (topic, t, desc) in enumerate(rows, start=1)
     ]
     return select_daily_edition(arts)
 
@@ -151,9 +186,6 @@ class CrosswordEngineTests(unittest.TestCase):
         )
 
     def test_per_role_multi_provider_routing(self) -> None:
-        import os
-        from unittest import mock
-
         env = {
             "GEMINI_API_KEY": "fake-gem-key",
             "OPENROUTER_API_KEY": "fake-or-key",
@@ -174,11 +206,46 @@ class CrosswordEngineTests(unittest.TestCase):
             desc = client.describe()
             self.assertEqual(desc["provider"], "openrouter+gemini")
 
+    def test_llm_client_429_circuit_breaker(self) -> None:
+        env = {
+            "GEMINI_API_KEY": "fake-gem-key",
+            "LLM_PROVIDER": "gemini",
+            "LLM_CREATOR_MODEL": "gemini-3-flash-preview",
+            "LLM_CREATOR_FALLBACK_MODELS": "gemini:gemini-3.5-flash-lite",
+        }
+        called_models: List[str] = []
+
+        def fake_dispatch(self_client: Any, role: str, endpoint: Any, *args: Any, **kwargs: Any) -> Any:
+            called_models.append(endpoint.model)
+            if endpoint.model == "gemini-3-flash-preview":
+                raise urllib.error.HTTPError(
+                    url="https://example.com",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={},
+                    fp=io.BytesIO(b"quota exceeded"),
+                )
+            return '{"ok": true}', 10, 5
+
+        with mock.patch.dict(os.environ, env, clear=True):
+            client = LLMClient()
+            with mock.patch.object(LLMClient, "_dispatch", fake_dispatch), mock.patch("time.sleep", return_value=None):
+                res1 = client.generate_json("creator", "sys", "usr")
+                res2 = client.generate_json("creator", "sys", "usr")
+        self.assertEqual(res1, {"ok": True})
+        self.assertEqual(res2, {"ok": True})
+        # First call tried primary 3 times then fell back; second call skipped exhausted primary immediately!
+        self.assertEqual(called_models.count("gemini-3-flash-preview"), 3)
+        self.assertEqual(called_models.count("gemini-3.5-flash-lite"), 2)
+
     def test_validation_guards(self) -> None:
         self.assertTrue(contains_answer_leak("Global internet outage", "NET"))
         self.assertTrue(contains_answer_leak("Fine tuning the engine", "NET"))
         self.assertFalse(is_clean_clue("In today's news: Something ___ happened", "GOAL"))
         self.assertFalse(is_clean_clue("Truncated snippet...", "GOAL"))
+        self.assertFalse(is_clean_clue("Processing power possessed by AI models per the article body", "COMPUTE"))
+        self.assertFalse(is_clean_clue("Detail described in the article body today", "MERGER"))
+        self.assertFalse(is_clean_clue("Second word of the reviewer's surname behind the column", "SMITH"))
         self.assertTrue(is_clean_clue("Last-ball dismissal sealing a one-run win", "WICKET"))
         self.assertTrue(word_in_text("WICKET", "Last-ball wicket seals win"))
         self.assertFalse(word_in_text("NET", "Internet outage hits region"))
@@ -186,69 +253,170 @@ class CrosswordEngineTests(unittest.TestCase):
         self.assertFalse(is_clean_answer("UNABLE"))
 
     def test_url_date_and_topic_normalization(self) -> None:
-        self.assertTrue(_url_date_mismatch("https://www.theguardian.com/sport/2026/dec/29/match", "2026-12-30"))
-        self.assertFalse(_url_date_mismatch("https://www.theguardian.com/sport/2026/dec/30/match", "2026-12-30"))
-        self.assertTrue(_is_promo_url("https://www.bbc.co.uk/iplayer/episode/m0035zls?at_medium=display_ad"))
-        moto = NewsArticle(
-            title="South African spinners taking motorsport to new heights",
-            description="Motorsport stars...",
-            url="https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
-            published_date="2026-12-28",
+        self.assertTrue(_url_date_mismatch("https://example.com/sport/2026/jun/14/match", "2026-06-15"))
+        self.assertFalse(_url_date_mismatch("https://example.com/sport/2026/jun/15/match", "2026-06-15"))
+        self.assertTrue(_is_promo_url("https://www.bbc.co.uk/iplayer/episode/m0000001?at_medium=display_ad"))
+        sport_from_world = NewsArticle(
+            title="National team wins dramatic cricket test match",
+            description="Cricket highlights...",
+            url="https://example.com/world/2026/jun/15/cricket-win",
+            published_date="2026-06-15",
             topic="current_affairs",
         )
-        self.assertEqual(normalize_article_topic(moto), "sports")
-        raye = NewsArticle(
-            title="RAYE performs her Mercury Prize-winning album with a live orchestra",
-            description="RAYE live at the Royal Albert Hall",
-            url="https://www.bbc.co.uk/news/entertainment/raye-live",
-            published_date="2026-12-23",
+        self.assertEqual(normalize_article_topic(sport_from_world), "sports")
+        concert_in_sports = NewsArticle(
+            title="Singer performs award-winning album with a live orchestra",
+            description="Live concert coverage",
+            url="https://example.com/news/concert-live",
+            published_date="2026-06-15",
             topic="sports",
         )
-        self.assertEqual(normalize_article_topic(raye), "entertainment")
-        bollywood = NewsArticle(
-            title="Scene cut from Bollywood blockbuster after protests",
-            description="A scene was cut...",
-            url="https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood",
-            published_date="2026-12-27",
+        self.assertEqual(normalize_article_topic(concert_in_sports), "entertainment")
+        film_url = NewsArticle(
+            title="Director unveils festival premiere",
+            description="Festival coverage...",
+            url="https://example.com/film/2026/jun/15/festival-premiere",
+            published_date="2026-06-15",
             topic="current_affairs",
         )
-        self.assertEqual(normalize_article_topic(bollywood), "entertainment")
+        self.assertEqual(normalize_article_topic(film_url), "entertainment")
+        tech_in_ent = NewsArticle(
+            title="OpenAI unveils next semiconductor partnership amid tariff talks",
+            description="Business and tech news...",
+            url="https://example.com/technology/2026/jun/15/chip-deal",
+            published_date="2026-06-15",
+            topic="entertainment",
+        )
+        self.assertEqual(normalize_article_topic(tech_in_ent), "current_affairs")
 
     def test_beat_deep_strictly_rejects_headline_words_and_truncation_blindspots(self) -> None:
         art = NewsArticle(
-            title="Oil prices surge amid Iran tensions",
+            title="Oil prices surge amid regional tensions",
             description=("A" * 160) + " Analysts cited sanctions as the primary driver. " + ("B" * 400) + " FARWORD",
-            url="https://example.com/business/2026/12/30/oil",
-            published_date="2026-12-30",
+            url="https://example.com/business/2026/06/15/oil",
+            published_date="2026-06-15",
             topic="current_affairs",
             article_id="A01",
         )
         raw = [
-            {"article_id": "A01", "answer": "IRAN", "clue": "Middle Eastern nation in oil tensions", "tier": "beat_deep", "quality_score": 0.9},
+            {"article_id": "A01", "answer": "PRICES", "clue": "Market costs surging amid tensions", "tier": "beat_deep", "quality_score": 0.9},
             {"article_id": "A01", "answer": "SANCTIONS", "clue": "Economic measures cited by analysts", "tier": "beat_deep", "quality_score": 0.9},
             {"article_id": "A01", "answer": "FARWORD", "clue": "Word appearing past the shared body window", "tier": "beat_deep", "quality_score": 0.9},
         ]
         cands = {c.answer: c for c in _verify_candidates(raw, {"A01": art})}
-        # IRAN is in headline -> must be demoted from beat_deep to bridge
-        self.assertEqual(cands["IRAN"].tier, "bridge")
-        # SANCTIONS is strictly body-only inside ARTICLE_BODY_MAX_CHARS -> stays beat_deep
+        self.assertEqual(cands["PRICES"].tier, "bridge")
         self.assertEqual(cands["SANCTIONS"].tier, "beat_deep")
-        # Word past ARTICLE_BODY_MAX_CHARS is rejected so Player never faces invisible facts
         self.assertNotIn("FARWORD", cands)
         self.assertGreaterEqual(ARTICLE_BODY_MAX_CHARS, 500)
 
+    def test_creator_giveaway_audit_and_polish(self) -> None:
+        arts = _synthetic_articles("2026-06-15")
+        cands = [
+            ClueCandidate(
+                answer="MEDAL",
+                clue="Olympic prize awarded to top finishers",
+                topic="sports",
+                article=arts[1],
+                tier="beat_deep",
+                in_headline=False,
+            ),
+            ClueCandidate(
+                answer="LISBON",
+                clue="European capital where the thriller was filmed",
+                topic="entertainment",
+                article=arts[4],
+                tier="beat_deep",
+                in_headline=False,
+            ),
+        ]
+
+        class AuditMockLLM:
+            def generate_json(self, role: str, system_prompt: str, user_prompt: str, **kwargs: Any) -> Any:
+                if "CLUES TO AUDIT:" in user_prompt:
+                    # Easily guesses dictionary giveaway MEDAL, cannot guess body-only LISBON
+                    return {"guesses": [{"idx": 0, "guess": "MEDAL"}, {"idx": 1, "guess": ""}]}
+                return {
+                    "clues": [
+                        {"id": "1A", "clue": "Clean crisp polished clue for the entry"},
+                        {"id": "2D", "clue": "Bad meta clue per the article body"},
+                    ]
+                }
+
+        audited = _audit_beat_deep_giveaways(cands, arts, AuditMockLLM())  # type: ignore[arg-type]
+        self.assertEqual(audited[0].tier, "bridge")  # giveaway demoted
+        self.assertEqual(audited[1].tier, "beat_deep")  # true body-only preserved
+
+        placed = [
+            PlacedWord(id="1A", direction="across", row=1, col=1, answer="WICKET", clue="Original first clue", topic="sports", source=arts[0].to_cache_dict()),
+            PlacedWord(id="2D", direction="down", row=1, col=1, answer="MERGER", clue="Original second clue", topic="current_affairs", source=arts[7].to_cache_dict()),
+        ]
+        polished = _polish_placed_clues(placed, arts, AuditMockLLM())  # type: ignore[arg-type]
+        self.assertEqual(polished[0].clue, "Clean crisp polished clue for the entry")
+        # Meta-phrasing rewrite must be rejected by is_clean_clue, preserving original clue
+        self.assertEqual(polished[1].clue, "Original second clue")
+
+    def test_player_multi_wave_crossing_and_pattern_enforcement(self) -> None:
+        self.assertTrue(_matches_pattern("WICKET", "W_C___"))
+        self.assertFalse(_matches_pattern("WINKS", "W_C___"))
+        self.assertFalse(_matches_pattern("WALKER", "W_C___"))
+
+        sample = json.loads((ROOT / "examples" / "sample_puzzle.json").read_text(encoding="utf-8"))
+        arts = _synthetic_articles(sample["news_date"])
+        truth = {w["id"]: w["answer"] for w in sample["words"]}
+        first_id, second_id = sample["words"][0]["id"], sample["words"][1]["id"]
+        wave_counts: Dict[str, int] = {}
+
+        class MultiWaveMockLLM:
+            def generate_json(self, role: str, system_prompt: str, user_prompt: str, **kwargs: Any) -> Any:
+                who = user_prompt.splitlines()[0]
+                wave_counts[who] = wave_counts.get(who, 0) + 1
+                w = wave_counts[who]
+                rem_ids = [
+                    line.strip().split()[1]
+                    for line in user_prompt.splitlines()
+                    if line.strip().startswith("- ") and "letters, pattern:" in line
+                ]
+                if w == 1:
+                    # Submit 1 correct word + 1 wrong-length draft that should be deferred to wave 2
+                    return {
+                        "attempts": [
+                            {"word": first_id, "guess": truth[first_id]},
+                            {"word": second_id, "guess": "TOOLONGGUESS"},
+                        ]
+                    }
+                if w == 2:
+                    # Verify deferral note appeared on second_id, now submit correct second_id
+                    self.saw_note = "did not match visible pattern" in user_prompt
+                    return {"attempts": [{"word": second_id, "guess": truth[second_id]}]}
+                # Final wave: submit an explicit wrong-length guess on first remaining word (must NOT be wiped to "")
+                out = []
+                for idx, wid in enumerate(rem_ids):
+                    out.append({"word": wid, "guess": "WRONGLEN" if idx == 0 else truth[wid]})
+                return {"attempts": out}
+
+        mock_llm = MultiWaveMockLLM()
+        plays = simulate_all_personas(sample, arts, llm=mock_llm, parallel=False)  # type: ignore[arg-type]
+        self.assertTrue(getattr(mock_llm, "saw_note", False))
+        # Verify wrong-length guess on final wave was preserved verbatim rather than silently blanked to ""
+        sports_guesses = [a["guess"] for a in plays[0]["attempts"]]
+        self.assertIn("WRONGLEN", sports_guesses)
+        sample_copy = dict(sample)
+        sample_copy["plays"] = plays
+        self.assertEqual(check_puzzle.check(sample_copy), [])
+
     def test_optimizer_damping_prevents_bang_bang_tier_swings(self) -> None:
-        old = {"headline_accessible": 1, "bridge": 2, "beat_deep": 5}
-        proposed = {"headline_accessible": 4, "bridge": 3, "beat_deep": 1}
+        old = {"headline_accessible": 1, "bridge": 4, "beat_deep": 3}
+        proposed = {"headline_accessible": 5, "bridge": 2, "beat_deep": 1}
         damped = _damp_count_update(
             old,
             proposed,
             TIERS,
             max_moved_slots=1,
-            bounds={"headline_accessible": (1, 5), "bridge": (1, 5), "beat_deep": (1, 4)},
+            bounds={"headline_accessible": (1, 5), "bridge": (1, 5), "beat_deep": (1, 3)},
         )
         self.assertEqual(sum(damped.values()), 8)
-        self.assertEqual(damped["beat_deep"], 4)  # moved by at most 1 slot, not 4!
+        self.assertEqual(sum(abs(damped[k] - old[k]) for k in TIERS) // 2, 1)
+        self.assertEqual(damped["headline_accessible"], 2)  # moved by at most 1 slot, not 4!
 
     def test_persona_digest_enforces_exact_spec_reading_scope(self) -> None:
         arts = _synthetic_articles()
@@ -272,54 +440,53 @@ class CrosswordEngineTests(unittest.TestCase):
             self.assertFalse(hasattr(c, "topic"))
             self.assertFalse(hasattr(c, "source"))
 
-    def test_end_to_end_mock_creator_player_and_optimizer(self) -> None:
-        arts = _synthetic_articles("2026-12-30")
+    def test_full_training_loop_and_final_evaluation_offline(self) -> None:
+        train_dates = ["2026-06-15", "2026-06-16"]
+        final_dates = ["2026-06-17"]
         with tempfile.TemporaryDirectory() as tmp:
-            cache_dir = Path(tmp)
-            (cache_dir / "2026-12-30.json").write_text(
-                json.dumps([a.to_cache_dict() for a in arts]), encoding="utf-8"
-            )
-            policy = CreatorPolicy(round_num=0).normalized()
+            tmp_path = Path(tmp)
+            cache_dir = tmp_path / "cache"
+            cache_dir.mkdir()
+            for d in train_dates + final_dates:
+                arts = _synthetic_articles(d)
+                (cache_dir / f"{d}.json").write_text(
+                    json.dumps([a.to_cache_dict() for a in arts]), encoding="utf-8"
+                )
             fake_llm = FakeLLMClient()
-            puzzle, placed, edition = create_puzzle(
-                news_date="2026-12-30",
-                puzzle_id="round-1",
-                policy=policy,
-                llm=fake_llm,  # type: ignore[arg-type]
+            policy = run_training_loop(
+                dates=train_dates,
+                output_dir=tmp_path / "training",
+                state_path=tmp_path / "creator_state.json",
+                log_path=tmp_path / "improvement_log.md",
                 cache_dir=cache_dir,
-            )
-            self.assertTrue(is_connected(puzzle["grid"]))  # type: ignore[arg-type]
-            self.assertEqual(len(compute_grid_numbering(puzzle["grid"])), 8)  # type: ignore[arg-type]
-
-            # Give mock personas realistic partial answers and verify give-up / validator rules
-            truth = {w.id: w.answer for w in placed}
-            wids = list(truth.keys())
-            fake_llm.answers_by_persona = {
-                "sports_fan": {wid: truth[wid] for wid in wids[:5]},
-                "entertainment_fan": {wid: truth[wid] for wid in wids[:6]},
-                "current_affairs_fan": {wid: truth[wid] for wid in wids[:5]},
-            }
-            puzzle["plays"] = simulate_all_personas(puzzle, edition, llm=fake_llm, parallel=False)  # type: ignore[arg-type]
-            self.assertEqual(check_puzzle.check(puzzle), [])
-
-            diag = compute_round_diagnostics(placed, puzzle["plays"])  # type: ignore[arg-type]
-            self.assertEqual(diag["in_target_personas"], 3)
-
-            new_policy, record, md = reflect_and_update_policy(
-                round_num=1,
-                news_date="2026-12-30",
-                puzzle_id="round-1",
-                placed_words=placed,
-                plays=puzzle["plays"],  # type: ignore[arg-type]
-                policy=policy,
                 llm=fake_llm,  # type: ignore[arg-type]
+                verbose=False,
             )
-            self.assertEqual(sum(new_policy.topic_targets.values()), 8)
-            self.assertEqual(sum(new_policy.tier_targets.values()), 8)
-            self.assertIn("Round 1", md)
-            self.assertEqual(record["round"], 1)
+            self.assertEqual(policy.round_num, 2)
+            self.assertEqual(len(policy.history), 2)
+            log_text = (tmp_path / "improvement_log.md").read_text(encoding="utf-8")
+            self.assertIn("Round 1 — 2026-06-15", log_text)
+            self.assertIn("Round 2 — 2026-06-16", log_text)
 
-    def test_generated_output_files_if_present(self) -> None:
+            final_files = run_final_evaluation(
+                dates=final_dates,
+                output_dir=tmp_path / "final",
+                state_path=tmp_path / "creator_state.json",
+                cache_dir=cache_dir,
+                llm=fake_llm,  # type: ignore[arg-type]
+                verbose=False,
+            )
+            self.assertEqual(len(final_files), 1)
+            final_data = json.loads(final_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(check_puzzle.check(final_data), [])
+
+    def test_prompts_have_no_held_out_leakage(self) -> None:
+        combined_prompts = (CREATOR_SYSTEM_PROMPT + "\n" + EDITORIAL_POLISH_SYSTEM_PROMPT).lower()
+        # Guard against regression: no named entities or clue phrases from the 2026-12-28..30 held-out final dates
+        for forbidden in ("chiesa", "umber finch", "fleming", "havana", "bayer", "raúl castro", "forecast 2026", "tyres"):
+            self.assertNotIn(forbidden, combined_prompts)
+
+    def test_generated_output_files_and_state_consistency(self) -> None:
         train_files = sorted((ROOT / "output" / "training").glob("round-*.json"))
         final_files = sorted((ROOT / "output" / "final").glob("final-*.json"))
         if not train_files or not final_files:
@@ -327,10 +494,12 @@ class CrosswordEngineTests(unittest.TestCase):
         self.assertEqual(len(train_files), 5)
         self.assertEqual(len(final_files), 3)
         train_dates, final_dates = set(), set()
+        train_scores: List[Dict[str, int]] = []
         for f in train_files:
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(check_puzzle.check(data), [], f"{f} failed check_puzzle.py")
             train_dates.add(data["news_date"])
+            train_scores.append({p["persona"]: p["words_solved"] for p in data["plays"]})
         for f in final_files:
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(check_puzzle.check(data), [], f"{f} failed check_puzzle.py")
@@ -338,6 +507,18 @@ class CrosswordEngineTests(unittest.TestCase):
         self.assertEqual(len(train_dates), 5)
         self.assertEqual(len(final_dates), 3)
         self.assertEqual(train_dates & final_dates, set())
+
+        # Verify creator_state.json and improvement_log.md match output/training/round-*.json
+        state_path = ROOT / "creator_state.json"
+        log_path = ROOT / "improvement_log.md"
+        if state_path.exists() and log_path.exists():
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            log_md = log_path.read_text(encoding="utf-8")
+            self.assertEqual(len(state.get("history", [])), 5)
+            for idx, (rec, actual_scores) in enumerate(zip(state["history"], train_scores), start=1):
+                self.assertEqual(rec["round"], idx)
+                self.assertEqual(rec["scores"], actual_scores)
+                self.assertIn(f"## Round {idx} — {rec['news_date']}", log_md)
 
 
 if __name__ == "__main__":
