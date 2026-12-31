@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily News Crossword — Zen Test Studio</title>
+  <meta name="description" content="Minimalist interactive test studio for the self-improving daily-news 9x9 crossword generator and persona simulator." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c1e1a'/%3E%3Crect x='8' y='8' width='6' height='6' rx='1' fill='%234a6b55'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Daily News Crossword</h1>
+          <p class="subtitle">9×9 generator, persona simulator &amp; self-improvement studio</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Workspace sections">
+        <button id="tab-studio" class="tab active" role="tab" aria-selected="true" data-tab="studio">Puzzle Studio</button>
+        <button id="tab-loop" class="tab" role="tab" aria-selected="false" data-tab="loop">Improvement Loop</button>
+        <button id="tab-validator" class="tab" role="tab" aria-selected="false" data-tab="validator">Validator &amp; Notes</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: PUZZLE STUDIO -->
+    <main id="panel-studio" class="panel active">
+      <section class="toolbar" aria-label="Puzzle selection and live generation">
+        <div class="toolbar-group">
+          <label class="field-label" for="puzzle-select">Puzzle</label>
+          <select id="puzzle-select" class="select-input"></select>
+          <span id="validator-badge" class="status-badge">PASS</span>
+        </div>
+
+        <div class="toolbar-group">
+          <label class="field-label" for="generate-date">Live date</label>
+          <input id="generate-date" class="date-input" type="date" value="2026-12-30" min="2026-12-20" max="2026-12-31" />
+          <label class="checkbox-label">
+            <input id="refresh-news" type="checkbox" />
+            <span>Fresh RSS</span>
+          </label>
+          <button id="btn-generate" class="btn-primary">Generate</button>
+        </div>
+      </section>
+
+      <div id="studio-notice" class="notice hidden" role="status"></div>
+
+      <div class="studio-grid">
+        <!-- Left column: 9x9 Grid & Play/Inspect controls -->
+        <section class="card grid-card" aria-label="9x9 Crossword Grid">
+          <div class="card-head">
+            <div>
+              <h2 id="puzzle-title" class="serif-title">—</h2>
+              <p id="puzzle-meta" class="muted-meta">—</p>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Board mode">
+              <button id="mode-play" class="seg-btn active" data-mode="play">Play</button>
+              <button id="mode-inspect" class="seg-btn" data-mode="inspect">Inspect</button>
+              <button id="mode-persona" class="seg-btn" data-mode="persona">Persona</button>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div id="crossword-grid" class="crossword-grid" role="grid" aria-label="9 by 9 crossword grid"></div>
+          </div>
+
+          <div id="play-controls" class="board-actions">
+            <button id="btn-check-grid" class="btn-secondary">Check entries</button>
+            <button id="btn-reveal-word" class="btn-ghost">Reveal selected</button>
+            <button id="btn-clear-grid" class="btn-ghost">Clear</button>
+            <span id="play-feedback" class="play-feedback"></span>
+          </div>
+
+          <div id="persona-controls" class="persona-bar hidden">
+            <div class="persona-pills" id="persona-pills"></div>
+            <div id="persona-summary" class="persona-summary"></div>
+          </div>
+        </section>
+
+        <!-- Right column: Clues, Sources & Persona Attempts -->
+        <section class="card clues-card" aria-label="Clues and Persona Replay">
+          <div class="clue-columns">
+            <div class="clue-group">
+              <h3 class="group-heading">Across</h3>
+              <ul id="clues-across" class="clue-list"></ul>
+            </div>
+            <div class="clue-group">
+              <h3 class="group-heading">Down</h3>
+              <ul id="clues-down" class="clue-list"></ul>
+            </div>
+          </div>
+
+          <div id="selected-detail" class="selected-detail">
+            <p class="muted-meta">Select a clue or cell to inspect its topic and news source.</p>
+          </div>
+
+          <div class="persona-overview">
+            <h3 class="group-heading">Persona Simulation</h3>
+            <div id="persona-cards" class="persona-cards"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: IMPROVEMENT LOOP -->
+    <main id="panel-loop" class="panel">
+      <section class="card loop-card">
+        <div class="card-head">
+          <div>
+            <h2 class="serif-title">5-Round Self-Improvement Loop</h2>
+            <p class="muted-meta">Target band: 5–6 solved words per persona across disjoint training dates.</p>
+          </div>
+          <button id="btn-run-loop" class="btn-primary">Re-run 5 Rounds Live</button>
+        </div>
+
+        <div id="loop-notice" class="notice hidden" role="status"></div>
+
+        <div class="table-wrap">
+          <table class="zen-table" id="loop-table">
+            <thead>
+              <tr>
+                <th>Round</th>
+                <th>Date</th>
+                <th>Sports Fan <span class="th-sub">(limit 3)</span></th>
+                <th>Entertainment Fan <span class="th-sub">(limit 4)</span></th>
+                <th>Current Affairs Fan <span class="th-sub">(limit 6)</span></th>
+                <th>Validator</th>
+              </tr>
+            </thead>
+            <tbody id="loop-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="two-col-notes">
+          <div>
+            <h3 class="group-heading">Learned Creator Policy</h3>
+            <pre id="policy-json" class="code-block"></pre>
+          </div>
+          <div>
+            <h3 class="group-heading">Improvement Log</h3>
+            <div id="improvement-log-view" class="prose-log"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: VALIDATOR & NOTES -->
+    <main id="panel-validator" class="panel">
+      <div class="validator-grid">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="serif-title">Live Schema &amp; Rule Validator</h2>
+              <p class="muted-meta">Runs <code>check_puzzle.py</code> directly against any puzzle JSON.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-load-current" class="btn-ghost">Load active puzzle</button>
+              <button id="btn-validate-json" class="btn-primary">Validate JSON</button>
+            </div>
+          </div>
+          <textarea id="validator-input" class="json-editor" spellcheck="false" aria-label="Puzzle JSON to validate"></textarea>
+          <div id="validator-output" class="validator-output"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="serif-title">Project Summary</h2>
+              <p class="muted-meta">Design choices, learnings, and persona limitations.</p>
+            </div>
+          </div>
+          <div id="summary-view" class="prose-log"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
