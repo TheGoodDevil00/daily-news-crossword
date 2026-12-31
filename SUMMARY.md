@@ -1,39 +1,34 @@
-# One-Page Summary: Daily-News Crossword
+# Daily-News Crossword Engine — Summary
 
-## 1. Key Design Choices
-- **Zero-dependency standard-library pipeline + live RSS feeds**: Built purely on Python 3.12's standard library (`urllib`, `xml.etree.ElementTree`, `email.utils`). News is fetched concurrently from BBC, The Guardian, NYT, ESPN, and date-scoped Google News RSS, strictly filtered to exact UTC `published_date == news_date` (also rejecting any URL with a mismatched embedded date).
-- **Deterministic backtracking 9×9 grid builder + validate-and-select loop**: Rather than a brittle SAT/ILP solver, `grid_builder.py` packs 8 intersecting words onto a 9×9 grid with orthogonal neighbor checks (preventing stray 2+ letter runs), verifies standard numbering via `check_puzzle.py`'s exact rules, generates up to 16 valid layouts per day, and scores them against `CreatorPolicy`.
-- **Three-tier news clues + leak-proof sanitization**: `clue_generator.py` builds `easy` (static gloss + article context), `medium` (contextual news quote), and `hard` (body-only detail hidden from headline skimmers) clues. A guard identical to `check_puzzle.py` strips substrings and breaks cross-word boundary concatenations (`"fine tuning"` for `NET`).
-- **Strict Creator/Player separation**: `make_public_view()` strips answers, topics, and sources before passing clues and a `#`/`_`-only board to `player.py`. Personas are stateless, unchanging, and receive only articles within their reading scope (`sports_fan` gets full sports text + non-sports headlines only; `entertainment_fan` gets films/music/celebrity only; `current_affairs_fan` gets politics/business/tech only) plus a static general crossword lexicon (`GENERAL_LEXICON`).
-- **Code-driven policy self-update**: Between rounds, `improver.py` inspects only `words_solved`, `gave_up`, miss streaks, and in-scope vs. out-of-scope misses to update `creator_state.json` (`topic_targets`, `easy_bridge_target`, `non_sports_headline_target`, `min_in_scope_overlap`, `streak_guard_enabled`, `prefer_crossings`).
+## Key Design Choices
+- **Role-separated LLM pipeline with a frozen benchmark player**: The Creator and Optimizer are configured for `gemini-3-flash-preview` (`thinkingLevel=MEDIUM` on the Optimizer) while the Player is pinned to a fixed `gemini-3.5-flash-lite` model (`seed=42`, `thinkingLevel=MINIMAL`), with automatic retry/failover audited per call in `improvement_log.md`. During this autonomous run, `gemini-3-flash-preview` hit its daily free-tier cap, so the runner transparently failed over to `gemini-3.5-flash-lite` across roles (logged verbatim in `improvement_log.md`).
+- **Strict context isolation & shared visibility contract**: `make_public_view` strips answers, topics, tiers, and URLs before play. `build_persona_news_digest` exposes full article bodies *only* for a persona's beat and headlines *only* elsewhere. Both Creator and Player share one `ARTICLE_BODY_MAX_CHARS = 520` constant so a `beat_deep` clue can never rely on text truncated away from the Player.
+- **Grounded candidate generation + combinatorial 9×9 packing + copy-edit pass**: The Creator generates ~30–36 grounded `(answer, clue, tier)` candidates per day; deterministic guards verify verbatim article presence, exact date/URL alignment, promo/topic normalization, strict `in_headline=False` + rich-body enforcement on `beat_deep`, and zero substring leaks. A backtracking solver packs 8 connected words from **8 distinct articles** (enforcing unique URLs whenever available) while spreading `beat_deep` and `headline_accessible` across beats. A final copy-edit pass polishes the 8 placed clues for NYT-Mini grammar, PG tone, and ambiguity before play.
+- **Damped dual-channel autonomous calibration**: After each round, the Optimizer sees only quantitative play diagnostics and the per-word solve matrix—never future articles—and updates structured policy parameters (`topic_targets`, `tier_targets`, `clue_specificity`, `crossing_weight`, `max_proper_nouns`) under bounded discrete/continuous step caps (`±1` tier transfer normally, `±0.10` specificity, `±0.25` crossing weight, sign-consistency guard) plus 3–5 incremental editorial guidelines.
 
-## 2. What Was Rejected
-- **LLM API / external NLP dependencies**: Rejected to keep a clean checkout runnable with zero API keys or `pip install` steps, and to keep persona behavior deterministic and auditable.
-- **Google News RSS alone**: Google News RSS returns mostly bare headlines without descriptions, making it impossible to distinguish headline-only reading (`sports_fan` on non-sports) from full-article reading. Combining BBC/Guardian/NYT RSS (rich descriptions) with Google News RSS fallback solved this.
-- **Greedy confidence-sorted attempt order for personas**: Letting personas sort all solvable clues ahead of all misses would trivialize `sports_fan`'s 3-miss streak limit. Using standard crossword grid order (`1A, 1D, ...`) makes clue placement and streak avoidance genuinely matter.
-- **Unconstrained `easy_bridge_target` / asymmetric `4/2` topic skew**: Early trials showed that pushing `easy_bridge_target` to 4 without trimming `non_sports_headline_target` pushed `sports_fan` to `7/8`, while an asymmetric `{sports: 2, entertainment: 2, current_affairs: 4}` shift caused `current_affairs_fan` to overshoot (`7/8`) and starved `entertainment_fan` (`4/8`). Coupling easy-bridge additions with headline-visibility trimming and symmetric topic rebalancing fixed both.
+## What Was Rejected
+- **Heuristic lexicon / template generation**: Rule-based fill-in-the-blank templates and dictionary-scoring players collude on shared heuristics and produce stilted, unplayable clues.
+- **Undamped policy jumps & wholesale guideline rewrites**: Unconstrained `tier_targets` swings (`1/2/5 <-> 4/3/1`) and full prompt rewrites caused bang-bang oscillations and `sports_fan` give-up crashes; discrete slot damping and incremental guideline edits eliminated runaway swings.
+- **Penalizing a 5/8 finish with `gave_up=True`**: The spec sample (`sports_fan`: `5/8`, `gave_up=True`) sits inside the 5–6 target band; penalizing give-ups only on early crashes (`words_solved < 5`) stopped the Optimizer from over-correcting healthy rounds.
+- **Duplicate-article packing & unverified `beat_deep` labels**: Earlier runs packed multiple words from the same story and tagged headline words as `beat_deep`, breaking beat differentiation; enforcing unique URLs and `not in_headline` fixed both structurally.
 
-## 3. What the Creator Learned
-1. **Drop `other` slots**: On Round 1 (`2026-12-23`), `{sports: 2, entertainment: 2, current_affairs: 2, other: 2}` left `entertainment_fan` and `current_affairs_fan` with too few in-scope footholds (`0/8`, `2/8`). Eliminating `other` in favor of `{sports: 2, entertainment: 3, current_affairs: 3}` gave every persona 2–3 native articles.
-2. **Grid-order streak guarding matters**: Enabling `streak_guard_enabled=True` after Round 1 prevented 3 consecutive hard/body-only clues from clustering early in grid order before `sports_fan` could land 5 solves.
-3. **Cross-topic general-knowledge bridges + crossings**: Raising `easy_bridge_target` (`0 -> 4`) and `prefer_crossings` (`0.0 -> 0.9`) while capping `non_sports_headline_target` at `3` enabled out-of-scope personas to bridge 2–3 words outside their reading beat without letting `sports_fan` sweep the grid.
+## What the Creator Learned
+- **Drop `other` slots immediately**: In Round 1, `other`-topic words (`BLUES`, `DEBUT`) solved 3/3 and 2/3, wasting calibration budget because no persona owns `other`. The Optimizer set `other -> 0` after Round 1 and held `3 / 2 / 3` (`sports / entertainment / current_affairs`) thereafter.
+- **Balance `3 / 3 / 2` tiers at moderate specificity (`0.45`)**: Too many `headline_accessible` slots caused sweeps (`6/8/7` in R1, `7/6/8` in R3), while overly opaque `beat_deep` / `bridge` clues created `0/3` dead ends (`INDEX`, `DRAMA` in R2) and pushed `current_affairs_fan` to `4/8` (R2, R4). Stepping smoothly to `tiers={3, 3, 2}`, `clue_specificity=0.45`, `crossing_weight=0.55`, and `max_proper_nouns=2` converged on a clean **`6 / 6 / 6`** (`0.0` loss) in Round 5, where the Optimizer held the policy steady.
+- **True body-only clues drive real beat separation**: Across training and finals, verified non-headline clues cleanly isolated specialist readers (`SATIRICAL`, `CYCLING`, `EGGS`, `CHOONG`, `BURNHAM`, `DURGA`, `BIRDS`, `EFIRA`).
 
-## 4. Did It Actually Improve?
-**Yes — measurably and consistently.**
-- **Training progression (`2026-12-23` to `2026-12-27`)**:
-  - Round 1: `sports=1/8 (gave_up=True)`, `ent=0/8 (gave_up=True)`, `ca=2/8`
-  - Round 2: `sports=6/8`, `ent=4/8`, `ca=5/8`
-  - Round 3: `sports=5/8`, `ent=4/8`, `ca=3/8`
-  - Round 4: `sports=5/8`, `ent=6/8`, `ca=5/8`
-  - Round 5: `sports=5/8`, `ent=6/8`, `ca=6/8`
-- **Final unseen run (`2026-12-28`, `2026-12-29`, `2026-12-30`)**:
-  - `final-1` (`2026-12-28`): `sports=5/8`, `ent=6/8`, `ca=6/8` (`gave_up=False`)
-  - `final-2` (`2026-12-29`): `sports=5/8`, `ent=6/8`, `ca=6/8` (`gave_up=False`)
-  - `final-3` (`2026-12-30`): `sports=5/8`, `ent=6/8`, `ca=6/8` (`gave_up=False`)
-  All 8 puzzles (5 training + 3 unseen final) pass `check_puzzle.py`, and all 9 persona plays on the 3 unseen days hit the exact 5–6 target with zero give-ups.
+## Did It Improve?
+| Split | Dates | Persona Scores (`S / E / CA`) | Give-Ups | Avg Loss | In-Target (5–6) |
+|---|---|---|---:|---:|---:|
+| Round 1 Baseline | `2026-12-23` | R1 `6/8/7` | 0 / 3 | **3.00** | 1 / 3 (33%) |
+| Training (5 rounds) | `2026-12-23`–`2026-12-27` | R1 `6/8/7`, R2 `5/5/4`, R3 `7/6/8`, R4 `6/6/4`, R5 `6/6/6` | **0 / 15** | **1.60** | **9 / 15 (60%)** |
+| Final Unseen (3 days) | `2026-12-28`–`2026-12-30` | F1 `7/8/7`, F2 `6/8/7`, F3 `6/6/5` | **0 / 9** | **2.33** | **4 / 9 (44%)** |
 
-## 5. Where the Personas Are Unlike Real People
-- **Strict sequential grid traversal without skipping or revisiting**: Humans scan the whole puzzle, jump between easy Across/Down clues, and revisit missed clues once crossing letters appear; our personas march strictly in `1A, 1D, ...` order in a single pass.
-- **Bag-of-tokens + static lexicon matching vs. world reasoning**: Real solvers combine grammar, trivia, wordplay, and loose news recall from prior weeks. Our personas rely on lexical overlap with exact same-day RSS text and a fixed ~200-word dictionary, so they rarely make creative leaps or morphological guesses unless crossing letters match.
-- **Uniform headline recall vs. selective human memory**: `sports_fan` checks every non-sports RSS headline deterministically, whereas a real reader skims only salient front-page stories and forgets minor ones.
-- **Binary pass vs. partial letter penciling**: Real players pencil tentative letters to help crossings before confirming a full word; our simulator only fills grid letters after an exact full-word match.
+*All 8 puzzles pass `check_puzzle.py` with zero errors, `8/8` unique source articles per puzzle, and `0/24` give-ups overall.*
+
+**Honest assessment**: Yes, meaningfully on stability and calibration, though unseen generalization still has headroom. Compared to the untrained Round 1 baseline (`3.00` loss), training converged cleanly to `0.00` loss (`6/6/6` in R5, `1.60` training mean, `0/15` give-ups), and unseen average loss improved **22%** (`3.00 -> 2.33`, `0/9` give-ups, with `final-3` hitting **`6/6/5`** / `0.00` loss). However, `final-1` (`7/8/7`) and `final-2` (`6/8/7`) still ran ~1 word too easy: on rich-body unseen days, holding `3/3/2` with `gemini-3.5-flash-lite` as Creator allowed encyclopedic clues (`TYRES`, `HAMLET`) to be solved out-of-beat from pretrained world knowledge, while `final-3` had one `0/3` clue (`POLLSTERS`). Running Creator/Optimizer on a stronger primary model (once daily quota resets) and enforcing a stricter non-dictionary test on `beat_deep` clues would tighten the upper tail.
+
+## Where the Player Is Unlike a Real Person
+- **Pretrained world-knowledge leakage**: Even when restricted to headlines on out-of-beat topics, an LLM solves encyclopedic definitions (`TYRES`, `HAMLET`, `CHIPS`, `INDIA`, `COWBOYS`) from parametric memory without needing the article body—turning intended `beat_deep` clues into universal `3/3` solves.
+- **Verbatim headline recall**: Human readers skimming ~25 headlines forget exact phrasing minutes later; the LLM attends directly to every headline token in context at once.
+- **Literal pattern matching without crossword intuition**: The player never feels fatigue or frustration beyond its streak counter, yet misses subtle editorial angles (e.g., `0/3` on `POLLSTERS` in `final-3`) that a human solver with crossings would infer via lateral wordplay.

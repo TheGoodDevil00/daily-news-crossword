@@ -1,4 +1,4 @@
-"""Minimalist HTTP server for testing the Daily-News Crossword generator & personas."""
+"""HTTP server for the Daily-News Crossword studio, persona replay, and live validator."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 import check_puzzle
 from news_crossword.creator import create_puzzle
 from news_crossword.improver import run_training_loop
+from news_crossword.llm_client import LLMClient
 from news_crossword.models import CreatorPolicy, DEFAULT_TRAIN_DATES
 from news_crossword.player import simulate_all_personas
 
@@ -29,15 +30,14 @@ MIME_TYPES = {
     ".svg": "image/svg+xml",
 }
 
-# In-memory store for custom puzzles generated during the session
 CUSTOM_PUZZLES: Dict[str, Dict[str, Any]] = {}
 
 
 def _load_policy() -> CreatorPolicy:
     state_file = ROOT / "creator_state.json"
     if state_file.exists():
-        return CreatorPolicy.from_dict(json.loads(state_file.read_text(encoding="utf-8")))
-    return CreatorPolicy(round_num=5)
+        return CreatorPolicy.from_dict(json.loads(state_file.read_text(encoding="utf-8"))).normalized()
+    return CreatorPolicy(round_num=0).normalized()
 
 
 def _list_puzzles() -> List[Dict[str, Any]]:
@@ -55,7 +55,7 @@ def _list_puzzles() -> List[Dict[str, Any]]:
                 "valid": len(errs) == 0,
                 "errors": errs,
             })
-    for key, entry in CUSTOM_PUZZLES.items():
+    for entry in CUSTOM_PUZZLES.values():
         items.insert(0, entry)
     return items
 
@@ -64,7 +64,7 @@ class CrosswordHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: Any) -> None:
-        pass  # Keep Cloud Run logs quiet on healthy requests
+        pass
 
     def _send_bytes(self, status: int, content_type: str, body: bytes) -> None:
         self.send_response(status)
@@ -82,12 +82,10 @@ class CrosswordHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         if length <= 0 or length > 2_000_000:
             return {}
-        raw = self.rfile.read(length)
-        return json.loads(raw.decode("utf-8"))
+        return json.loads(self.rfile.read(length).decode("utf-8"))
 
     def do_GET(self) -> None:
-        parsed = urlparse(self.path)
-        path = parsed.path
+        path = urlparse(self.path).path
 
         if path == "/api/health":
             self._send_json(HTTPStatus.OK, {"status": "ok"})
@@ -108,7 +106,6 @@ class CrosswordHandler(BaseHTTPRequestHandler):
             )
             return
 
-        # Serve static frontend files
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
         target = (WEB_DIR / rel).resolve()
         if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
@@ -118,8 +115,7 @@ class CrosswordHandler(BaseHTTPRequestHandler):
         self._send_bytes(HTTPStatus.OK, ctype, target.read_bytes())
 
     def do_POST(self) -> None:
-        parsed = urlparse(self.path)
-        path = parsed.path
+        path = urlparse(self.path).path
         try:
             body = self._read_json()
         except Exception as exc:
@@ -142,18 +138,19 @@ class CrosswordHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Missing 'date' (YYYY-MM-DD)."})
                 return
             try:
+                llm = LLMClient()
                 policy = _load_policy()
-                # Prefer repo cache if present for date, otherwise write to /tmp cache
                 use_cache = CACHE_DIR if (CACHE_DIR / f"{news_date}.json").exists() and not refresh else TMP_CACHE_DIR
                 puzzle_id = f"live-{news_date}"
-                puzzle, _, articles = create_puzzle(
+                puzzle, _, daily_edition = create_puzzle(
                     news_date=news_date,
                     puzzle_id=puzzle_id,
                     policy=policy,
+                    llm=llm,
                     cache_dir=use_cache,
                     refresh_news=refresh,
                 )
-                puzzle["plays"] = simulate_all_personas(puzzle, articles)
+                puzzle["plays"] = simulate_all_personas(puzzle, daily_edition, llm=llm)
                 errs = check_puzzle.check(puzzle)
                 key = f"live/{news_date}"
                 entry = {
@@ -171,6 +168,7 @@ class CrosswordHandler(BaseHTTPRequestHandler):
 
         if path == "/api/run-loop":
             try:
+                llm = LLMClient()
                 with tempfile.TemporaryDirectory() as tmp:
                     tmp_path = Path(tmp)
                     out_dir = tmp_path / "training"
@@ -182,7 +180,9 @@ class CrosswordHandler(BaseHTTPRequestHandler):
                         state_path=state_out,
                         log_path=log_out,
                         cache_dir=CACHE_DIR,
+                        llm=llm,
                         refresh_news=False,
+                        verbose=False,
                     )
                     rounds = []
                     for i in range(1, 6):

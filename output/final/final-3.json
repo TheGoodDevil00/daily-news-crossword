@@ -2,28 +2,28 @@
   "puzzle_id": "final-3",
   "news_date": "2026-12-30",
   "grid": [
-    "######R##",
-    "##VILLA##",
-    "##I###C##",
-    "##B###E#U",
-    "#TERMS##N",
-    "##Z##T##P",
-    "####TYAGI",
-    "#####L##C",
-    "##GAMES#K"
+    "########P",
+    "FRANCISCO",
+    "####H###L",
+    "#CHRIST#L",
+    "E###E###S",
+    "F###S###T",
+    "INDIA#E#E",
+    "R#####M#R",
+    "A#COWBOYS"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 7,
-      "answer": "RACE",
-      "clue": "High-speed contest or electoral competition in today's news: 1921 Tulsa ___ Massacre Site Is Named a National Monument",
+      "col": 9,
+      "answer": "POLLSTERS",
+      "clue": "Survey researchers who asked the British public to make predictions on fourteen issues",
       "topic": "current_affairs",
       "source": {
-        "title": "1921 Tulsa Race Massacre Site Is Named a National Monument",
-        "url": "https://www.nytimes.com/2026/12/30/us/politics/trump-tulsa-race-massacre-monument.html",
+        "title": "Asked to forecast 2026, the British public were almost 100% correct. We demand better in 2027 | Zoe Williams",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/30/british-public-predictions-2026-bleakly-predictable",
         "published_date": "2026-12-30"
       }
     },
@@ -31,9 +31,23 @@
       "id": "2A",
       "direction": "across",
       "row": 2,
-      "col": 3,
-      "answer": "VILLA",
-      "clue": "Birmingham Premier League football club in today's news: Liverpool show no mercy with five-goal fightback as Mings red costs Aston ___",
+      "col": 1,
+      "answer": "FRANCISCO",
+      "clue": "City where job seekers navigate an AI-transformed tech economy",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Gigs, AI and the hellish job hunt in today’s San Francisco",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/job-hunt-ai-san-francisco",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "CHIESA",
+      "clue": "Federico who scored with his first touch to cap a wild comeback against Aston Villa",
       "topic": "sports",
       "source": {
         "title": "Liverpool show no mercy with five-goal fightback as Mings red costs Aston Villa",
@@ -42,44 +56,16 @@
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "VIBEZ",
-      "clue": "In today's entertainment coverage: Nigerian singer Seyi ___ wanted by police after concert no-show sparks deadly rampage",
-      "topic": "entertainment",
-      "source": {
-        "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
-        "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "UNPICK",
-      "clue": "In today's news: The government must work with developers, revive social housing and ___ fussy regulations Labour’s 10-year plan is intended to create hope for the future.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Labour must not abandon its 1.5m homes target. It needs to take the brakes off | Stuart Ingham",
-        "url": "https://www.theguardian.com/commentisfree/2026/dec/30/labour-homes-target-building-developers-social-housing-regulations",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
       "id": "4A",
       "direction": "across",
-      "row": 5,
+      "row": 4,
       "col": 2,
-      "answer": "TERMS",
-      "clue": "In today's entertainment coverage: Olivia Jackson says she has come to ___ with her life-changing injuries.",
-      "topic": "entertainment",
+      "answer": "CHRIST",
+      "clue": "Figure depicted in a bizarre artificial intelligence image alongside a robot kicking a child",
+      "topic": "current_affairs",
       "source": {
-        "title": "How a horrific accident gave a Hollywood stuntwoman a new purpose",
-        "url": "https://www.bbc.co.uk/news/articles/cmge3p7j7x7go?at_medium=RSS&at_campaign=rss",
+        "title": "Trump as Christ and a robot kicking a child: seven dumb AI moments in 2026",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-wrap-2026",
         "published_date": "2026-12-30"
       }
     },
@@ -87,13 +73,13 @@
       "id": "5D",
       "direction": "down",
       "row": 5,
-      "col": 6,
-      "answer": "STYLE",
-      "clue": "Distinctive manner or fashion sense in today's news: Rashford and Fernandes sink Sunderland as Manchester United turn on ___",
-      "topic": "sports",
+      "col": 1,
+      "answer": "EFIRA",
+      "clue": "Award-winning actor and former Pop Idol presenter discussing risk-taking",
+      "topic": "entertainment",
       "source": {
-        "title": "Rashford and Fernandes sink Sunderland as Manchester United turn on style",
-        "url": "https://www.theguardian.com/football/2026/dec/30/manchester-united-sunderland-premier-league-match-report",
+        "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
+        "url": "https://www.theguardian.com/film/2026/dec/30/i-like-taking-risks-im-not-scared-at-all-virginie-efira-on-sex-scenes-insecurity-and-learning-japanese",
         "published_date": "2026-12-30"
       }
     },
@@ -101,27 +87,41 @@
       "id": "6A",
       "direction": "across",
       "row": 7,
-      "col": 5,
-      "answer": "TYAGI",
-      "clue": "In today's news: ...to attract clients and bypass the traditional career path When Anushka ___, 21, took a gap year after high school, she never got around to sending in...",
-      "topic": "current_affairs",
+      "col": 1,
+      "answer": "INDIA",
+      "clue": "Nation that humbled England in the inaugural women's Test at Lord's",
+      "topic": "sports",
       "source": {
-        "title": "Forget the corporate ladder: gen Zers are building careers through content creation",
-        "url": "https://www.theguardian.com/media/2026/dec/30/gen-z-jobs-influencers-content-creators",
+        "title": "The women’s cricket team of the year",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/the-womens-cricket-team-of-the-year-spin",
         "published_date": "2026-12-30"
       }
     },
     {
-      "id": "7A",
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "EMO",
+      "clue": "Musical genre whose journey from 80s DC punk roots was explored over the summer",
+      "topic": "entertainment",
+      "source": {
+        "title": "Midwest emo, jazz manouche and innards-wobbling metal: the best old music we discovered in 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/30/the-best-old-music-we-discovered-in-2026",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
       "direction": "across",
       "row": 9,
       "col": 3,
-      "answer": "GAMES",
-      "clue": "Multi-sport event or interactive titles in today's news: 3 Enchanting ___ You May Have Missed in 2026",
-      "topic": "entertainment",
+      "answer": "COWBOYS",
+      "clue": "NFL franchise enduring a disastrous season with just five wins under Jerry Jones",
+      "topic": "sports",
       "source": {
-        "title": "3 Enchanting Games You May Have Missed in 2026",
-        "url": "https://www.nytimes.com/2026/12/30/arts/queens-domain-review.html",
+        "title": "Who is to blame for the Cowboys’ disastrous season? All roads lead to Jerry Jones",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/dallas-cowboys-disaster-season-blame-jerry-jones-dak-prescott",
         "published_date": "2026-12-30"
       }
     }
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RACE"
-        },
-        {
-          "word": "2A",
-          "guess": "VILLA"
-        },
-        {
-          "word": "2D",
-          "guess": "VIBEZ"
+          "word": "8A",
+          "guess": "COWBOYS"
         },
         {
           "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": "STYLE"
+          "guess": "CHIESA"
         },
         {
           "word": "6A",
-          "guess": ""
+          "guess": "INDIA"
         },
         {
-          "word": "7A",
-          "guess": "GAMES"
+          "word": "2A",
+          "guess": "FRANCISCO"
+        },
+        {
+          "word": "7D",
+          "guess": "EMO"
+        },
+        {
+          "word": "4A",
+          "guess": "CHRIST"
+        },
+        {
+          "word": "1D",
+          "guess": "YOUGOVICS"
+        },
+        {
+          "word": "5D",
+          "guess": "ASTON"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RACE"
+          "word": "5D",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "7D",
+          "guess": "EMO"
         },
         {
           "word": "2A",
-          "guess": "VILLA"
-        },
-        {
-          "word": "2D",
-          "guess": "VIBEZ"
-        },
-        {
-          "word": "3D",
           "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "COWBOYS"
         },
         {
           "word": "4A",
-          "guess": "TERMS"
-        },
-        {
-          "word": "5D",
-          "guess": "STYLE"
+          "guess": "CHRIST"
         },
         {
           "word": "6A",
+          "guess": "INDIA"
+        },
+        {
+          "word": "1D",
           "guess": ""
         },
         {
-          "word": "7A",
-          "guess": "GAMES"
+          "word": "3D",
+          "guess": "CHIESA"
         }
       ],
       "gave_up": false,
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RACE"
-        },
-        {
           "word": "2A",
-          "guess": "VILLA"
-        },
-        {
-          "word": "2D",
           "guess": ""
         },
         {
-          "word": "3D",
-          "guess": "UNPICK"
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "COWBOYS"
         },
         {
           "word": "4A",
-          "guess": ""
+          "guess": "CHRIST"
+        },
+        {
+          "word": "3D",
+          "guess": "CHIESA"
         },
         {
           "word": "5D",
-          "guess": "STYLE"
+          "guess": ""
         },
         {
           "word": "6A",
-          "guess": "TYAGI"
+          "guess": "INDIA"
         },
         {
-          "word": "7A",
-          "guess": "GAMES"
+          "word": "7D",
+          "guess": "EMO"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     }
   ]
 }

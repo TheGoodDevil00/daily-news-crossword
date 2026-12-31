@@ -1,65 +1,99 @@
-# Daily-News Crossword
+# Daily-News Crossword Engine
 
-Automated daily-news 9×9 crossword generator, stateless three-persona player simulator, and code-driven 5-round self-improvement loop.
+An autonomous, self-improving daily-news crossword engine that converts a single day's verified news into a playable `9×9`, 8-word crossword puzzle, evaluates it against three fixed, answer-blind reader personas, and calibrates its puzzle-creation policy across rounds without manual intervention.
 
-Requires **Python 3.10+** (standard library only — zero `pip` dependencies).
+## Architecture
 
-## Quickstart from a Clean Checkout
+| Module | Responsibility |
+|---|---|
+| `news_crossword/news_fetcher.py` | Fetches and caches live RSS news articles, enforces strict UTC `published_date == news_date` and URL-date checks, normalizes topic tags, and selects a deterministic daily edition. |
+| `news_crossword/creator.py` | LLM-backed Creator Agent that proposes grounded `(answer, clue, tier)` candidates across `headline_accessible`, `bridge`, and `beat_deep` tiers, enforces verbatim grounding, shared truncation visibility, and `not in_headline` on `beat_deep`, and runs a final copy-edit pass over the 8 placed clues. |
+| `news_crossword/grid_builder.py` | Intersection-indexed, multi-start backtracking solver that packs 8 connected words (from 8 unique articles whenever available) into a valid `9×9` crossword grid maximizing policy alignment, tier spread across beats, and crossing density. |
+| `news_crossword/player.py` | Stateless, unchanging, answer-blind Player Agent simulating three personas (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) with strict context isolation (full articles on beat, headlines only elsewhere) and crossing-aware multi-pass solving. |
+| `news_crossword/improver.py` | Reflective LLM Optimizer that analyzes play diagnostics and per-word solve matrices after each round, updating structured policy parameters (with damped discrete slot transfers and continuous step bounds) and incremental editorial guidelines in `creator_state.json`, while writing `improvement_log.md`. |
+| `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), retry/backoff, and truncated-array recovery. |
+| `main.py` & `web/` | Local interactive studio to play generated puzzles, replay persona turns step by step, inspect calibration trajectories, and review learned guidelines. |
 
-```bash
-git clone https://github.com/TheGoodDevil00/daily-news-crossword.git
-cd daily-news-crossword
-```
+## Setup
 
-### 1. Run the full pipeline (5 training rounds + 3 unseen final days + validator)
-
-```bash
-python3 -m news_crossword.cli run-all
-python3 check_puzzle.py output/training/*.json output/final/*.json
-python3 -m unittest discover -s tests -v
-```
-
-- Uses cached news snapshots in `data/news_cache/` if present, or fetches live RSS feeds if missing.
-- Pass `--refresh` to force live re-fetching from BBC, The Guardian, NYT, ESPN, and Google News RSS:
+1. Python 3.10+ (uses only the Python standard library — no third-party packages required).
+2. Copy `.env.example` to `.env` and add at least one API key:
 
 ```bash
-python3 -m news_crossword.cli run-all --refresh
+cp .env.example .env
 ```
 
-### 2. Run training and final evaluation separately
+Supported providers and active defaults:
+- **Gemini**: `GEMINI_API_KEY` (`creator/optimizer=gemini-3-flash-preview`, `player=gemini-3.5-flash-lite`)
+- **OpenRouter**: `OPENROUTER_API_KEY` (`prime-intellect/intellect-4:free` / `openrouter/free`)
+- **OpenAI**: `OPENAI_API_KEY` (`gpt-6.1-terra` / `gpt-6-luna`)
+- **Anthropic**: `ANTHROPIC_API_KEY` (`claude-sonnet-5-6` / `claude-haiku-5-5`)
+- **Groq**: `GROQ_API_KEY` (`openai/gpt-oss-120b` / `openai/gpt-oss-20b`)
+
+You can also mix providers or models per role in `.env` (for example, `gemini-3-flash-preview` for `creator`/`optimizer` and a fixed `gemini-3.5-flash-lite` model for `player`):
+
+```env
+GEMINI_API_KEY=...
+LLM_CREATOR_PROVIDER=gemini
+LLM_CREATOR_MODEL=gemini-3-flash-preview
+LLM_OPTIMIZER_PROVIDER=gemini
+LLM_OPTIMIZER_MODEL=gemini-3-flash-preview
+LLM_PLAYER_PROVIDER=gemini
+LLM_PLAYER_MODEL=gemini-3.5-flash-lite
+```
+
+## Running the Pipeline
+
+Run all 5 autonomous training rounds (`2026-12-23` to `2026-12-27`) followed by the frozen final evaluation on 3 unseen days (`2026-12-28` to `2026-12-30`) in a single command:
 
 ```bash
-# Run 5 self-improving rounds (writes output/training/round-1..5.json, creator_state.json, improvement_log.md)
-python3 -m news_crossword.cli train --train-dates 2026-12-23 2026-12-24 2026-12-25 2026-12-26 2026-12-27
-
-# Run frozen final creator on 3 unseen days (writes output/final/final-1..3.json)
-python3 -m news_crossword.cli final --final-dates 2026-12-28 2026-12-29 2026-12-30
-
-# Validate all generated puzzles against the ground-truth validator
-python3 check_puzzle.py output/training/*.json output/final/*.json
+python -m news_crossword.cli run-all
 ```
 
-## Key Deliverables
+Other CLI commands:
 
-- `check_puzzle.py` — Ground-truth puzzle validator (standard library only)
-- `output/final/final-1.json`, `final-2.json`, `final-3.json` — Three unseen final puzzles (`2026-12-28`, `2026-12-29`, `2026-12-30`) with full play records
-- `improvement_log.md` — Round-by-round log of scores, parameter updates, and rationale
-- `creator_state.json` — Learned creator policy state after Round 5
-- `SUMMARY.md` — One-page summary of key choices, rejected approaches, creator learnings, improvement results, and persona limitations
+```bash
+# Run only the 5-round self-improvement training loop
+python -m news_crossword.cli train
 
-## Repository Layout
+# Run only the frozen final Creator on 3 unseen dates
+python -m news_crossword.cli final
 
-```text
-news_crossword/
-  models.py           Dataclasses, constants, and learnable CreatorPolicy
-  lexicon.py          Static general crossword lexicon and stopwords
-  news_fetcher.py     Live RSS + Google News fetcher with strict UTC published_date check
-  clue_generator.py   News clue synthesis (easy/medium/hard) and answer-leak guard
-  grid_builder.py     Deterministic 9x9 8-word connected backtracking placer
-  player.py           Stateless, unchanging, answer-blind three-persona simulator
-  creator.py          Policy-driven puzzle selector and grid scorer
-  improver.py         Code-driven 5-round feedback analyzer and updater
-  cli.py              CLI entrypoint (train, final, run-all)
-tests/
-  test_pipeline.py    Unit and integration tests
+# Resume an interrupted training run from creator_state.json
+python -m news_crossword.cli run-all --resume
+
+# Re-fetch fresh live RSS instead of using cached editions in data/news_cache/
+python -m news_crossword.cli run-all --refresh
 ```
+
+## Validation & Tests
+
+Validate any generated puzzle JSON against the structural and grounding specification:
+
+```bash
+python check_puzzle.py output/training/*.json output/final/*.json
+```
+
+Run the unit and offline integration test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Interactive Studio
+
+Launch the local web studio to play the puzzles interactively and inspect persona replays and training logs:
+
+```bash
+python main.py
+```
+
+Then open `http://127.0.0.1:8080` in your browser (or set `PORT` to override).
+
+## Key Artifacts
+
+- `output/training/round-1.json` … `round-5.json`: Training puzzles with embedded persona play transcripts.
+- `output/final/final-1.json` … `final-3.json`: Final unseen-day puzzles generated by the frozen Creator.
+- `improvement_log.md`: Code-generated per-round calibration log.
+- `creator_state.json`: Persisted learned policy and per-round diagnostic history.
+- `SUMMARY.md`: One-page summary of design choices, lessons learned, evaluation results, and player limitations.

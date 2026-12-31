@@ -2,52 +2,38 @@
   "puzzle_id": "round-4",
   "news_date": "2026-12-26",
   "grid": [
-    "#########",
-    "##C######",
-    "DRAW#W#U#",
-    "##T##R#S#",
-    "##C##I#E#",
-    "#THEATER#",
-    "#I###I#S#",
-    "#C###N###",
-    "FEAR#GOAL"
+    "C#####C##",
+    "A#BURNHAM",
+    "C#A#E#O#I",
+    "H#C#U#O#S",
+    "E#K#N#N#S",
+    "TALKING#I",
+    "##A#O###O",
+    "##S#N###N",
+    "##H##PEGS"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "CATCH",
-      "clue": "In today's entertainment coverage: Minnie Driver Lives to ___ Some Waves",
-      "topic": "entertainment",
-      "source": {
-        "title": "Minnie Driver Lives to Catch Some Waves",
-        "url": "https://www.nytimes.com/2026/12/26/arts/television/minnie-driver-emily-in-paris.html",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "2A",
-      "direction": "across",
-      "row": 3,
+      "row": 1,
       "col": 1,
-      "answer": "DRAW",
-      "clue": "Tied result or pull audience interest in today's news: Premier League recap: Liverpool settle for ___ at Hull; Spurs best Bournemouth",
-      "topic": "sports",
+      "answer": "CACHET",
+      "clue": "Social prestige tech moguls attempt to buy with cash",
+      "topic": "current_affairs",
       "source": {
-        "title": "Premier League recap: Liverpool settle for draw at Hull; Spurs best Bournemouth",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcmFlWEJjZndEYmh4cThkeHVyOWNYZXdyMndZRTVXdUQzczl3a3c0Y3Y3M1Y2a2tGYmFwQmlBZDBBeGJ4bTBkNFpLTi1KMldlNGpvSnVJS0FNUVI5LW1vQnpXS1BVSEtCdWFuVmpwVW02R3NuU29wNmtoOEswNlRURjZhTGU2dGhHSndZNmNmTEItOVEzX1RFSlRpbHVnUEFnMGtqRWJUV1FDUG8xbVN2N0dzcm1VS3diQWRFcWN6QzJGUQ?oc=5",
+        "title": "Cash for cachet: tech bros are buying their way into fashion and film",
+        "url": "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley",
         "published_date": "2026-12-26"
       }
     },
     {
-      "id": "3D",
+      "id": "2D",
       "direction": "down",
-      "row": 3,
-      "col": 6,
-      "answer": "WRITING",
-      "clue": "In today's entertainment coverage: Jee Choong says the experience of ___ music for the world-famous game has been \"overwhelming\".",
+      "row": 1,
+      "col": 7,
+      "answer": "CHOONG",
+      "clue": "Composer Jee who found writing music for Minecraft overwhelming",
       "topic": "entertainment",
       "source": {
         "title": "From call centre to composing music for Minecraft",
@@ -56,12 +42,12 @@
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
-      "col": 8,
-      "answer": "USERS",
-      "clue": "In today's news: ...cost of policing to the terrible health outcomes for a growing number of ___, the trade is corrosive and undermines many of Andy Burnham’s goals in the...",
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "BURNHAM",
+      "clue": "Political figure whose 10-year plan is threatened by the drug epidemic",
       "topic": "current_affairs",
       "source": {
         "title": "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head on",
@@ -70,44 +56,58 @@
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
-      "row": 6,
-      "col": 2,
-      "answer": "THEATER",
-      "clue": "In today's entertainment coverage: 6 Podcasts for ___ Fans",
-      "topic": "entertainment",
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "BACKLASH",
+      "clue": "Political pushback against major technology titans",
+      "topic": "current_affairs",
       "source": {
-        "title": "6 Podcasts for Theater Fans",
-        "url": "https://www.nytimes.com/2026/12/26/arts/podcasts-theater-shakespeare-sondheim.html",
+        "title": "The year the big tech backlash got real",
+        "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "REUNION",
+      "clue": "Winter gathering being plotted by Celtic with an attacking ace",
+      "topic": "sports",
+      "source": {
+        "title": "Celtic Plotting Winter Reunion With This Exciting Premier League Attacking Ace: Why A Loan Move Suits All Parties",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOFRtVE5LazVZaEM3bVFOdVV0bTd3UlN4dWxhMnY4Slo1ZEM5Z2ZnOWJleHRVTUl4V21NZktzSllQUHRmNmh6UWNGcklTc2p3LWlLUmhRcXgzaU5tV2VyR1hQUElJR1F1Z1FzbWhZYkJiUkxIWk1vbDFTbFF6RmZJLUM2bE43Mk1jX2FWM3lzXzhKN1dBMEYtRlIxZw?oc=5",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 6,
-      "col": 2,
-      "answer": "TICE",
-      "clue": "In today's news: Gongs also go to Chris Philp for gallantry, Richard ___ for romance and The Donald for peacemaking We are already well into awards season.",
-      "topic": "current_affairs",
+      "row": 2,
+      "col": 9,
+      "answer": "MISSIONS",
+      "clue": "Massive gaming quests featured in a list of titles to binge on",
+      "topic": "entertainment",
       "source": {
-        "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards | John Crace",
-        "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+        "title": "Massive missions and family play-alongs: 15 great games to binge on into next year",
+        "url": "https://www.theguardian.com/games/2026/dec/26/games-for-christmas-best-of-2026-for-family-massive-missions",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 9,
+      "row": 6,
       "col": 1,
-      "answer": "FEAR",
-      "clue": "Anxiety over an expected threat in today's news: German voice actors who ___ being dubbed out of existence by AI",
-      "topic": "current_affairs",
+      "answer": "TALKING",
+      "clue": "Points of discussion surrounding Boxing Day fixtures",
+      "topic": "sports",
       "source": {
-        "title": "German voice actors who fear being dubbed out of existence by AI",
-        "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+        "title": "Premier League Boxing Day games: Hull vs Liverpool, Newcastle vs Man City, Man Utd vs Nottingham Forest and Crystal Palace vs Arsenal talking points",
+        "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNaElma0RpdEF0N0NXYnk3dEJ0TXZXWlRYSkRSdllWN2diN241aEhoZW1DNlhGbHk3ZEdaVVJGdVd1NWloaS01VXIydHJSTXBjVkVvQWRKcDBkTkIwZFpTVWhxMWVyQm1zb2tCR1BBTFRkUHllUEV3VEV3VnhIUkxZS0NZdXdSeDFpSUIxamR3QUZNZFVPc2tXOG9SQUtqMHYtdmpKeFBMTHBnOEc3b0J1VDhKcVVjaVJHbF9jVWtfMHJUeldRWGFKLU1xdnB2bzFoXzRnWncwQV9mVjNTQkRGeFI2ZmpyWklXcS1RRWlzc3VsTWFUOGUwSl9NcWhPSFFYdDZuQzQxa0FzUGw2NFA5dS1DdmF5d1NFWUFMS3NGSQ?oc=5",
         "published_date": "2026-12-26"
       }
     },
@@ -116,12 +116,12 @@
       "direction": "across",
       "row": 9,
       "col": 6,
-      "answer": "GOAL",
-      "clue": "Score into the opponent's net in today's news: Jackson's finish and gift of an own ___ take Villa fifth",
+      "answer": "PEGS",
+      "clue": "Objects removed from the boundary after injuring a player",
       "topic": "sports",
       "source": {
-        "title": "Jackson's finish and gift of an own goal take Villa fifth",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdkVhQTNTU1llVkdyd3Z1b19wY2xha2hSYldKRFk2U1NIY3lOXzN5Z05MQWpRX1RhaUpqVUFhUDNMblFDeTVIUlFQRlJpRVZUZ3BTVFRaWURTZFNRUmhKaTFtN1RaeE1hUmN6eUNEWWxoaHFuM205TkN4LWJPSVpxLW5DYWZwbjI4V2dEMUlCZUJqTmlxZUl6X21nMlFQUVJzSWJvYw?oc=5",
+        "title": "Boundary pegs removed after injury to Root",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/cx244n8z0m82o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-26"
       }
     }
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "CATCH"
-        },
-        {
-          "word": "2A",
-          "guess": "DRAW"
-        },
-        {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": ""
-        },
-        {
-          "word": "5A",
-          "guess": "THEATER"
-        },
-        {
-          "word": "5D",
-          "guess": ""
+          "word": "7A",
+          "guess": "PEGS"
         },
         {
           "word": "6A",
-          "guess": "FEAR"
+          "guess": "TALKING"
         },
         {
-          "word": "7A",
-          "guess": "GOAL"
+          "word": "4D",
+          "guess": "REUNION"
+        },
+        {
+          "word": "1D",
+          "guess": "CACHET"
+        },
+        {
+          "word": "3D",
+          "guess": "BACKLASH"
+        },
+        {
+          "word": "5D",
+          "guess": "MISSIONS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "CATCH"
-        },
-        {
-          "word": "2A",
-          "guess": "DRAW"
-        },
-        {
-          "word": "3D",
-          "guess": "WRITING"
-        },
-        {
-          "word": "4D",
-          "guess": ""
-        },
-        {
-          "word": "5A",
-          "guess": "THEATER"
+          "word": "2D",
+          "guess": "CHOONG"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "EPICQUEN"
         },
         {
           "word": "6A",
-          "guess": "FEAR"
+          "guess": "TALKING"
         },
         {
           "word": "7A",
-          "guess": "GOAL"
+          "guess": "PEGS"
+        },
+        {
+          "word": "1D",
+          "guess": "CACHET"
+        },
+        {
+          "word": "3D",
+          "guess": "BACKLASH"
+        },
+        {
+          "word": "4D",
+          "guess": "REUNION"
+        },
+        {
+          "word": "3A",
+          "guess": "POLITIC"
         }
       ],
       "gave_up": false,
@@ -210,11 +210,23 @@
       "attempts": [
         {
           "word": "1D",
-          "guess": ""
+          "guess": "CACHET"
         },
         {
-          "word": "2A",
-          "guess": "DRAW"
+          "word": "3A",
+          "guess": "BURNHAM"
+        },
+        {
+          "word": "6A",
+          "guess": "TALKING"
+        },
+        {
+          "word": "7A",
+          "guess": "PEGS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         },
         {
           "word": "3D",
@@ -222,27 +234,15 @@
         },
         {
           "word": "4D",
-          "guess": "USERS"
-        },
-        {
-          "word": "5A",
           "guess": ""
         },
         {
           "word": "5D",
-          "guess": "TICE"
-        },
-        {
-          "word": "6A",
-          "guess": "FEAR"
-        },
-        {
-          "word": "7A",
-          "guess": "GOAL"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

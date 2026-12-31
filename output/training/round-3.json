@@ -2,109 +2,53 @@
   "puzzle_id": "round-3",
   "news_date": "2026-12-25",
   "grid": [
-    "##PICTURE",
-    "####L####",
-    "#R##ICON#",
-    "#I##N#R##",
-    "#CAST#A##",
-    "#H#H##N##",
-    "###E##G##",
-    "#CHELSEA#",
-    "###P#####"
+    "PITCH####",
+    "H########",
+    "O###G##M#",
+    "T##PANTO#",
+    "O#F#M##V#",
+    "SERBIA#I#",
+    "##I#N##E#",
+    "##EGGS#S#",
+    "##S######"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "PICTURE",
-      "clue": "In today's entertainment coverage: Children’s and teens roundup – the best new ___ books and novels",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "PITCH",
+      "clue": "Playing surface where a forgotten goalie remained long after the whistle",
+      "topic": "sports",
       "source": {
-        "title": "Children’s and teens roundup – the best new picture books and novels",
-        "url": "https://www.theguardian.com/books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
+        "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
+        "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "PHOTOS",
+      "clue": "Visual images capturing high-speed racing moments",
+      "topic": "sports",
+      "source": {
+        "title": "The 26 best sports photos of 2026 - and the stories behind them",
+        "url": "https://www.bbc.co.uk/sport/articles/cq0k667pn4lmo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-25"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "CLINT",
-      "clue": "In today's entertainment coverage: ___ Eastwood: Protean Artist, Oscar Whisperer and Fashion Influencer",
-      "topic": "entertainment",
-      "source": {
-        "title": "Clint Eastwood: Protean Artist, Oscar Whisperer and Fashion Influencer",
-        "url": "https://www.nytimes.com/2026/12/25/arts/clint-eastwood-movies-oscars.html",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 2,
-      "answer": "RICH",
-      "clue": "In today's news: ...a levy on wealthy individuals but has faced a backlash Calls to tax the ___ have grown louder this year, and Europe in particular has led the charge.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Could an exit tax end Italy’s position as a haven for the super-rich?",
-        "url": "https://www.theguardian.com/world/2026/dec/25/italy-exit-tax-super-rich-giorgia-meloni",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
       "row": 3,
       "col": 5,
-      "answer": "ICON",
-      "clue": "In today's sports news: Premier League ___ declared bankruptcy after £2m house listed on court order",
-      "topic": "sports",
-      "source": {
-        "title": "Premier League icon declared bankruptcy after £2m house listed on court order",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQellNWEgzN081X2FlSDZLT1ZRRnBPOHNQQjZmYV83a0RnVHllMHc4WnVJZnJyUUQyWTZlcmxER0dUemZrdlFQeEk0N0t2WEFOdFZ6dDl6cDlxcGIyOXczRXZhRzg5ampEV3JwaHp1MUFsSXh6VW03dGctbHk3MkY5Q1NMQkZfWVVYVV83T1JmN0LSAZYBQVVfeXFMTTlnWTRqME9GX2w5bDNvYU5tajVva0tQZThVVk5iOGhJY2w5aUxTU05sVWRJSGpHb0o4LTdDYnNaLXJWX1pfV3RNRGh6OEI5ZVNGTHMtQlFIR0NGdEtpS0xvanNmYnd3QjNWSGY1S0k4c2F2OGdZRVF5VUZITTgzLTRtbnVrbDJuWkVteDktOUVkaEZ1TE9B?oc=5",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "ORANGE",
-      "clue": "In today's entertainment coverage: ...£8.99 With beguiling illustrations in lurid pink, green and radioactive ___, this silly, lovely rhyming picture book reassures children that they will...",
+      "answer": "GAMING",
+      "clue": "Interactive hobby featured in Dominik Diamond's family retrospective",
       "topic": "entertainment",
-      "source": {
-        "title": "Children’s and teens roundup – the best new picture books and novels",
-        "url": "https://www.theguardian.com/books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "CAST",
-      "clue": "Ensemble of performers in a production in today's news: ‘Artificial’ Movie ___ Guide: Who Plays Sam Altman and More",
-      "topic": "current_affairs",
-      "source": {
-        "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
-        "url": "https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "7D",
-      "direction": "down",
-      "row": 5,
-      "col": 4,
-      "answer": "SHEEP",
-      "clue": "In today's news: ...in the world’s most popular art and entertainment medium, and witless ___ bleating at online posts along the lines of: “I CrEaTed tHis CoPy oF the GTA6...",
-      "topic": "current_affairs",
       "source": {
         "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
         "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
@@ -112,16 +56,72 @@
       }
     },
     {
-      "id": "8A",
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "MOVIES",
+      "clue": "Feature films currently recommended by arts reviewers",
+      "topic": "entertainment",
+      "source": {
+        "title": "6 New Movies Our Critics Are Talking About This Week",
+        "url": "https://www.nytimes.com/2026/12/25/movies/6-new-movies-our-critics-are-talking-about-this-week.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4A",
       "direction": "across",
-      "row": 8,
-      "col": 2,
-      "answer": "CHELSEA",
-      "clue": "West London Premier League football club in today's news: PREVIEW | Coventry City vs ___: team news, lineups, predictions (Premier League 27/12)",
+      "row": 4,
+      "col": 4,
+      "answer": "PANTO",
+      "clue": "Festive theatrical show put on by touring England cricketers",
       "topic": "sports",
       "source": {
-        "title": "PREVIEW | Coventry City vs Chelsea: team news, lineups, predictions (Premier League 27/12)",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeGRzVVYxYVhCVDg2ajhtMmJZVTdGSHU4T2tpaFhKVkNCek8tVzlEeHdyb3ZrLWMzZlpmX2Nwckt1d00xbW9oZ2xhX29CeDVPM2lrbGpYUGFMM3lNTWtFcmpoYUh4MVJpNW85OEdpVmF6OWFPeGtURGJzRFhObzV3RWNIZ2ZScUJfeHZ5LXdMN29UUQ?oc=5",
+        "title": "When England's players held a Christmas panto",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/cq622m64gd85o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "FRIES",
+      "clue": "Fried potato side produced by the company facing a family lawsuit",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Feuds and a Fortune: A French Fry Heiress Takes the Family Firm to Court",
+        "url": "https://www.nytimes.com/2026/12/25/world/canada/eleanor-mccain-court-new-brunswick.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "SERBIA",
+      "clue": "Balkan nation shaken by a deadly blast",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
+        "url": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "EGGS",
+      "clue": "Breakfast food featured in culinary advice on avoiding overbeating",
+      "topic": "current_affairs",
+      "source": {
+        "title": "A Spoiler-Filled Guide to ‘You Can See Everything’ [Re-Air]",
+        "url": "https://www.nytimes.com/2026/12/25/podcasts/hardfork-you-can-see-everything-reair.html",
         "published_date": "2026-12-25"
       }
     }
@@ -132,117 +132,117 @@
       "attempts": [
         {
           "word": "1A",
-          "guess": "PICTURE"
+          "guess": "PITCH"
         },
         {
-          "word": "2D",
-          "guess": "CLINT"
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "word": "1D",
+          "guess": "PHOTOS"
         },
         {
           "word": "4A",
-          "guess": "ICON"
+          "guess": "PANTO"
+        },
+        {
+          "word": "3D",
+          "guess": "MOVIES"
+        },
+        {
+          "word": "2D",
+          "guess": "GAMING"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "FRIES"
         },
         {
           "word": "6A",
-          "guess": "CAST"
+          "guess": "SERBIA"
         },
         {
-          "word": "7D",
+          "word": "7A",
           "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "CHELSEA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "PICTURE"
-        },
-        {
           "word": "2D",
-          "guess": "CLINT"
+          "guess": "GAMING"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "MOVIES"
         },
         {
           "word": "4A",
-          "guess": ""
+          "guess": "PANTO"
+        },
+        {
+          "word": "1A",
+          "guess": "PITCH"
+        },
+        {
+          "word": "1D",
+          "guess": "PHOTOS"
         },
         {
           "word": "5D",
-          "guess": "STENCH"
+          "guess": "FRIES"
         },
         {
           "word": "6A",
-          "guess": "CAST"
+          "guess": "BOSNIA"
         },
         {
-          "word": "7D",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "CHELSEA"
+          "word": "7A",
+          "guess": "EGGY"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": "RICH"
-        },
-        {
-          "word": "4A",
-          "guess": ""
-        },
-        {
           "word": "5D",
-          "guess": ""
+          "guess": "FRIES"
         },
         {
           "word": "6A",
-          "guess": "CAST"
+          "guess": "SERBIA"
         },
         {
-          "word": "7D",
-          "guess": "SPLIT"
+          "word": "7A",
+          "guess": "EGGS"
         },
         {
-          "word": "8A",
-          "guess": "CHELSEA"
+          "word": "4A",
+          "guess": "PANTO"
+        },
+        {
+          "word": "1A",
+          "guess": "PITCH"
+        },
+        {
+          "word": "1D",
+          "guess": "PHOTOS"
+        },
+        {
+          "word": "2D",
+          "guess": "GAMING"
+        },
+        {
+          "word": "3D",
+          "guess": "MOVIES"
         }
       ],
       "gave_up": false,
-      "words_solved": 3
+      "words_solved": 8
     }
   ]
 }

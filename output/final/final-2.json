@@ -2,28 +2,28 @@
   "puzzle_id": "final-2",
   "news_date": "2026-12-29",
   "grid": [
-    "#####DRAW",
-    "####D##R#",
-    "###DEBUT#",
-    "##F#B#N##",
-    "#VIRTUAL#",
-    "##N###B##",
-    "##A###L##",
-    "WELFARE##",
-    "#########"
+    "###POSTS#",
+    "######R##",
+    "######A#T",
+    "B##H##D#E",
+    "I#BATTERS",
+    "R##M####T",
+    "DRILLING#",
+    "S##E#####",
+    "##STRIKES"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 6,
-      "answer": "DRAW",
-      "clue": "Tied result or pull audience interest in today's news: Everton left to rue missed chances in goalless ___ against Man City",
-      "topic": "sports",
+      "col": 4,
+      "answer": "POSTS",
+      "clue": "Market-moving messages on Truth Social fed to Wall Street firms",
+      "topic": "current_affairs",
       "source": {
-        "title": "Everton left to rue missed chances in goalless draw against Man City",
-        "url": "https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo?at_medium=RSS&at_campaign=rss",
+        "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
+        "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
         "published_date": "2026-12-29"
       }
     },
@@ -31,80 +31,38 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "ART",
-      "clue": "In today's entertainment coverage: Venice’s ‘___ Olympics’ Ended in November. Why Are America’s Sculptures Still There?",
-      "topic": "entertainment",
+      "col": 7,
+      "answer": "TRADE",
+      "clue": "Blockbuster deal sending Draymond Green from Golden State to Washington",
+      "topic": "sports",
       "source": {
-        "title": "Venice’s ‘Art Olympics’ Ended in November. Why Are America’s Sculptures Still There?",
-        "url": "https://www.nytimes.com/2026/12/29/arts/venice-biennale-sculptures-return-us-pavilion.html",
+        "title": "Warriors reportedly agree to trade Draymond Green to Wizards for Anthony Davis in blockbuster deal",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/warriors-reportedly-agree-to-trade-draymond-green-to-wizards-for-anthony-davis-in-blockbuster-deal",
         "published_date": "2026-12-29"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "DEBT",
-      "clue": "Financial obligation owed to creditors in today's news: Cost of living increases ___ concerns",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Cost of living increases debt concerns",
-        "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
       "row": 3,
-      "col": 4,
-      "answer": "DEBUT",
-      "clue": "First public release or appearance in today's news: Compensation by Augustine Cerf review – a savagely funny ___ about surrogacy",
-      "topic": "entertainment",
-      "source": {
-        "title": "Compensation by Augustine Cerf review – a savagely funny debut about surrogacy",
-        "url": "https://www.theguardian.com/books/2026/dec/29/compensation-by-augustine-cerf-review-a-savagely-funny-debut-about-surrogacy",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "UNABLE",
-      "clue": "In today's entertainment coverage: What all these horrible experiences have in common – waking up ___ to move, menaced by shadowy figures – is these days usually understood through the...",
-      "topic": "entertainment",
-      "source": {
-        "title": "The Phantom Mind by Baland Jalal review – the science of nightmares",
-        "url": "https://www.theguardian.com/books/2026/dec/29/the-phantom-mind-by-baland-jalal-review-the-science-of-nightmares",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "FINAL",
-      "clue": "Concluding match or last stage in today's news: Dogged Steve Smith helps Australia retain hope heading into ___ day of third NZ Test",
+      "col": 9,
+      "answer": "TEST",
+      "clue": "Five-day international cricket match won by South Africa against England",
       "topic": "sports",
       "source": {
-        "title": "Dogged Steve Smith helps Australia retain hope heading into final day of third NZ Test",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/australia-new-zealand-third-test-boxing-day-four-report",
+        "title": "England reduced to rubble as South Africa win second Test to level series",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/south-africa-england-second-test-day-four-match-report-cricket",
         "published_date": "2026-12-29"
       }
     },
     {
-      "id": "7A",
-      "direction": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "VIRTUAL",
-      "clue": "In today's news: (In my real life, Strava has sat abandoned for weeks.) I’ve also spent significant time with my ___ binoculars out, trying to spot birds.",
-      "topic": "current_affairs",
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "BIRDS",
+      "clue": "Wildlife observation objects for a gamer skipping crimes in Grand Theft Auto",
+      "topic": "entertainment",
       "source": {
         "title": "I thought GTA VI would make me a criminal mastermind, not a birdwatcher | Harriet Mogie",
         "url": "https://www.theguardian.com/games/2026/dec/29/grand-theft-auto-gta-vi-birds-wildlife",
@@ -112,16 +70,58 @@
       }
     },
     {
-      "id": "8A",
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "HAMLET",
+      "clue": "Shakespearean title role played by dying Chariots of Fire star Ian Charleson",
+      "topic": "entertainment",
+      "source": {
+        "title": "Elsinore’s invented reconciliation between Ian Charleson and Derek Jarman is an abuse of artistic licence",
+        "url": "https://www.theguardian.com/film/2026/dec/29/elsinore-biopics-derek-jarman-hiv",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
       "direction": "across",
-      "row": 8,
+      "row": 5,
+      "col": 3,
+      "answer": "BATTERS",
+      "clue": "England cricket team members criticised by Stephen Fleming for lacking application",
+      "topic": "sports",
+      "source": {
+        "title": "‘We’re better than that’: Stephen Fleming ‘annoyed’ by England’s batting in Test defeat",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/were-better-than-that-stephen-fleming-annoyed-by-englands-batting-in-test-defeat",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
       "col": 1,
-      "answer": "WELFARE",
-      "clue": "In today's news: We are the luckiest, born into Labour’s great reforming ___ state, with the NHS created for us, universal secondary schooling, new universities, 30 new...",
+      "answer": "DRILLING",
+      "clue": "North Sea extraction activity facing a policy-defining decision at Rosebank",
       "topic": "current_affairs",
       "source": {
-        "title": "As I turn 80, I despair of my generation. But I have real hope for the next | Polly Toynbee",
-        "url": "https://www.theguardian.com/commentisfree/2026/dec/29/80-generation-hope-had-it-all-wealth-health-polly-toynbee",
+        "title": "UK determined to ‘break link’ with fossil fuels, energy minister says as Rosebank decision looms",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "STRIKES",
+      "clue": "Military attacks launched by Donald Trump on Cuba that the UK cannot support",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
+        "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
         "published_date": "2026-12-29"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "DRAW"
-        },
-        {
           "word": "2D",
-          "guess": "ART"
+          "guess": "TRADE"
         },
         {
           "word": "3D",
-          "guess": "DEBT"
+          "guess": "TEST"
         },
         {
-          "word": "4A",
-          "guess": "DEBUT"
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "FINAL"
+          "word": "6A",
+          "guess": "BATTERS"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "ROSEBANK"
+        },
+        {
+          "word": "1A",
+          "guess": "POSTS"
+        },
+        {
+          "word": "4D",
+          "guess": "BINOC"
         },
         {
           "word": "8A",
-          "guess": ""
+          "guess": "STRIKES"
+        },
+        {
+          "word": "5D",
+          "guess": "HAMLET"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "DRAW"
-        },
-        {
-          "word": "2D",
-          "guess": "ART"
-        },
-        {
-          "word": "3D",
-          "guess": "DEBT"
-        },
-        {
-          "word": "4A",
-          "guess": "DEBUT"
+          "word": "4D",
+          "guess": "BIRDS"
         },
         {
           "word": "5D",
-          "guess": "UNABLE"
+          "guess": "HAMLET"
         },
         {
-          "word": "6D",
-          "guess": "FINAL"
+          "word": "2D",
+          "guess": "TRADE"
+        },
+        {
+          "word": "1A",
+          "guess": "POSTS"
+        },
+        {
+          "word": "3D",
+          "guess": "TEST"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "DRILLING"
+        },
+        {
+          "word": "6A",
+          "guess": "BATTERS"
         },
         {
           "word": "8A",
-          "guess": "COLLEGE"
+          "guess": "STRIKES"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 8
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "1A",
-          "guess": "DRAW"
-        },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": "DEBT"
-        },
-        {
-          "word": "4A",
-          "guess": "DEBUT"
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "FINAL"
-        },
-        {
-          "word": "7A",
-          "guess": "VIRTUAL"
+          "guess": "POSTS"
         },
         {
           "word": "8A",
-          "guess": "WELFARE"
+          "guess": "STRIKES"
+        },
+        {
+          "word": "7A",
+          "guess": "DRILLING"
+        },
+        {
+          "word": "2D",
+          "guess": "TRADE"
+        },
+        {
+          "word": "3D",
+          "guess": "TEST"
+        },
+        {
+          "word": "4D",
+          "guess": "BINDS"
+        },
+        {
+          "word": "5D",
+          "guess": "HAMLET"
+        },
+        {
+          "word": "6A",
+          "guess": "BATTERS"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     }
   ]
 }

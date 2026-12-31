@@ -1,1 +1,1 @@
-"""Daily-news crossword generator, persona simulator, and self-improvement loop."""
+"""Daily-News Crossword: self-improving creator agent and stateless persona simulator."""

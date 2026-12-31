@@ -2,126 +2,126 @@
   "puzzle_id": "round-2",
   "news_date": "2026-12-24",
   "grid": [
-    "#####F###",
-    "#####I###",
-    "###S#L###",
-    "##SEEMED#",
-    "#G#R###R#",
-    "#O#V##WAR",
-    "VAPES##W#",
-    "#L#######",
-    "OSCAR####"
+    "INCOME#C#",
+    "N######Y#",
+    "DIESEL#C#",
+    "E##T#E#L#",
+    "X#BAVARIA",
+    "###D#G#N#",
+    "###I#U#G#",
+    "###U#E###",
+    "DRAMA####"
   ],
   "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "INCOME",
+      "clue": "Disposable metric depicted in a fiscal institute's analytical chart",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Chris Mason: How a chart about disposable income helps explain politics now",
+        "url": "https://www.bbc.co.uk/news/articles/crz66w6djndjo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-24"
+      }
+    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "FILM",
-      "clue": "In today's entertainment coverage: The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the ___",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "INDEX",
+      "clue": "Share measurement tracking the biggest listed companies in the UK",
+      "topic": "current_affairs",
       "source": {
-        "title": "The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film",
-        "url": "https://www.theguardian.com/books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+        "title": "What is a Santa rally and why does it happen?",
+        "url": "https://www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "SERVE",
-      "clue": "In today's entertainment coverage: ‘Artificial’ Review: To ___ Man",
+      "row": 1,
+      "col": 8,
+      "answer": "CYCLING",
+      "clue": "Activity dissected in Philip Byron's documentary about studio scandals",
       "topic": "entertainment",
       "source": {
-        "title": "‘Artificial’ Review: To Serve Man",
-        "url": "https://www.nytimes.com/2026/12/24/movies/artificial-review-andrew-garfield.html",
+        "title": "‘Spin Wars’ Review: A Vicious Cycle",
+        "url": "https://www.nytimes.com/2026/12/24/movies/spin-wars-review-a-vicious-cycle.html",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "3A",
       "direction": "across",
-      "row": 4,
-      "col": 3,
-      "answer": "SEEMED",
-      "clue": "In today's news: ...Oxford University Research Archive website went down in 2022, all signs ___ to point to a cyber-attack.",
+      "row": 3,
+      "col": 1,
+      "answer": "DIESEL",
+      "clue": "Fuel whose prices dipped below five dollars for the first time",
       "topic": "current_affairs",
       "source": {
-        "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
-        "url": "https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives",
+        "title": "Diesel Prices Dip Below $5 for First Time in Months",
+        "url": "https://www.nytimes.com/2026/12/24/business/diesel-prices-5-dollars.html",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "DRAW",
-      "clue": "Tied result or pull audience interest in today's news: Premier League: Brighton thrashes Fulham and Liverpool unhappy after ___ at Hull - couriernews.com",
+      "row": 3,
+      "col": 4,
+      "answer": "STADIUM",
+      "clue": "Landmark arena that Brighton hopes to build for its women's team",
       "topic": "sports",
       "source": {
-        "title": "Premier League: Brighton thrashes Fulham and Liverpool unhappy after draw at Hull - couriernews.com",
-        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZHg2MklCNnB3bmtpTjA0WklCUE5lRWwxWEZ0akItSWxqY0VlUjBWQ0dFZF92cmJabmdtSzU3azZMZ0hNV3VvRVJrelRVQUw4NFY2N3hCcnRZb3g0QTlHd2NHNlloY1lKNnVDMzhieXM0OF8wNXlyczcwWUl1c05HUW9FcDcxOVpNNWpRa1UwVGdmYlNRaDlYY01EY2hOQ29RRV80ejJ0Tld2T3ppdF9VNU1sYWJMbGNhSmxNOExnTy0wcWNDSnZ4elpDNEFnM0o0cTFfS2xGd2tjQlFjcnl4OWozd3NPbk1kZjk5a2FPTDhGZWdYQkJBVmtvM3FCYmc?oc=5",
+        "title": "Moving the Goalposts | Brighton plot landmark women’s stadium with hope that ‘others follow suit’",
+        "url": "https://www.theguardian.com/football/2026/dec/24/brighton-womens-stadium-moving-the-goalposts-newsletter",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 5,
-      "col": 2,
-      "answer": "GOALS",
-      "clue": "In today's sports news: Gallery: Haaland's 100 Premier League ___ in 100 photos",
+      "row": 3,
+      "col": 6,
+      "answer": "LEAGUE",
+      "clue": "Top-flight English competition with quirky statistical trends for 2026",
       "topic": "sports",
       "source": {
-        "title": "Gallery: Haaland's 100 Premier League goals in 100 photos",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLWpNRTl2Z0xzWDJsQXE1dnBBUXdoekh0Y0JncHVINWVzSTlhdU0yWkhwbjRCclBadlBuYXVGSDJkTkZzVWU5bTM4MjJwYjBCc2hsYllid0Z4N0RZbVRkMmg5N05GLTVuRjNYcmswdGJfSnpGLW5kMi05aGs3NGhRTl9jblZSeGxkbDNrSHkyYzBMeWpOcUFFSnZIeC16Q0NVeHJJ?oc=5",
+        "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
+        "url": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 6,
-      "col": 7,
-      "answer": "WAR",
-      "clue": "In today's news: Western oil firms’ profits likely to top $200bn this year amid Iran ___",
-      "topic": "current_affairs",
+      "row": 5,
+      "col": 3,
+      "answer": "BAVARIA",
+      "clue": "German region where a star English striker's career reached new heights",
+      "topic": "sports",
       "source": {
-        "title": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
-        "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+        "title": "Harry Kane and the gamble that paid off to make him the best in the world",
+        "url": "https://www.theguardian.com/football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "VAPES",
-      "clue": "In today's news: Imperial Brands, which owns Davidoff cigarettes and Blu ___, would be the latest big UK company to leave the FTSE 100.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
-        "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
       "col": 1,
-      "answer": "OSCAR",
-      "clue": "Academy Award statuette in cinema in today's news: How Box Office Helps (or Hurts) ___ Prospects",
+      "answer": "DRAMA",
+      "clue": "Sports film starring David Corenswet as a player who died at 25",
       "topic": "entertainment",
       "source": {
-        "title": "How Box Office Helps (or Hurts) Oscar Prospects",
-        "url": "https://www.nytimes.com/2026/12/24/movies/oscars-box-office-project-hail-mary-you-can-see-everything-oddyssee.html",
+        "title": "‘Mr. Irrelevant’ Review: The Last One Picked",
+        "url": "https://www.nytimes.com/2026/12/24/movies/mr-irrelevant-review.html",
         "published_date": "2026-12-24"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "FILM"
-        },
-        {
-          "word": "2D",
-          "guess": "SERVE"
-        },
-        {
-          "word": "3A",
-          "guess": ""
-        },
-        {
           "word": "4D",
-          "guess": "DRAW"
-        },
-        {
-          "word": "5D",
-          "guess": "GOALS"
+          "guess": "STADIUM"
         },
         {
           "word": "6A",
-          "guess": "WAR"
+          "guess": "BAVARIA"
+        },
+        {
+          "word": "5D",
+          "guess": "LEAGUE"
+        },
+        {
+          "word": "3A",
+          "guess": "DIESEL"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "ADAMS"
         },
         {
-          "word": "8A",
-          "guess": "OSCAR"
+          "word": "1A",
+          "guess": "INCOME"
+        },
+        {
+          "word": "1D",
+          "guess": "FTSEI"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "FILM"
-        },
-        {
-          "word": "2D",
-          "guess": "SERVE"
-        },
-        {
-          "word": "3A",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": "DRAW"
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6A",
-          "guess": ""
-        },
-        {
           "word": "7A",
           "guess": ""
         },
         {
-          "word": "8A",
-          "guess": "OSCAR"
+          "word": "2D",
+          "guess": "CYCLING"
+        },
+        {
+          "word": "3A",
+          "guess": "DIESEL"
+        },
+        {
+          "word": "1A",
+          "guess": "INCOME"
+        },
+        {
+          "word": "1D",
+          "guess": "FTSEI"
+        },
+        {
+          "word": "4D",
+          "guess": "STADIUM"
+        },
+        {
+          "word": "5D",
+          "guess": "LIGAIS"
+        },
+        {
+          "word": "6A",
+          "guess": "BAVARIA"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": "INCOME"
+        },
+        {
           "word": "1D",
-          "guess": ""
+          "guess": "FTSEE"
+        },
+        {
+          "word": "3A",
+          "guess": "DIESEL"
+        },
+        {
+          "word": "5D",
+          "guess": "LALIGA"
+        },
+        {
+          "word": "4D",
+          "guess": "STADIUM"
         },
         {
           "word": "2D",
           "guess": ""
         },
         {
-          "word": "3A",
-          "guess": "SEEMED"
-        },
-        {
-          "word": "4D",
-          "guess": "DRAW"
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
           "word": "6A",
-          "guess": "WAR"
+          "guess": "BAVARIA"
         },
         {
           "word": "7A",
-          "guess": "VAPES"
-        },
-        {
-          "word": "8A",
-          "guess": "OSCAR"
+          "guess": "ARENA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

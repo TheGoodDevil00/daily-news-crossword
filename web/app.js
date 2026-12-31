@@ -1,24 +1,29 @@
 (() => {
   const PERSONA_LABELS = {
-    sports_fan: "Sports Fan",
-    entertainment_fan: "Entertainment Fan",
-    current_affairs_fan: "Current Affairs Fan",
+    sports_fan: "Sports fan",
+    entertainment_fan: "Entertainment fan",
+    current_affairs_fan: "Current affairs fan",
   };
   const PERSONA_LIMITS = {
     sports_fan: 3,
     entertainment_fan: 4,
     current_affairs_fan: 6,
   };
+  const PERSONA_COLORS = {
+    sports_fan: "#1f5c43",
+    entertainment_fan: "#7a4287",
+    current_affairs_fan: "#24517a",
+  };
 
-  let state = {
+  const state = {
     puzzles: [],
     activeKey: null,
     mode: "play", // "play" | "inspect" | "persona"
     activePersona: "sports_fan",
+    replayStep: 8,
     selectedWordId: null,
-    activeDirection: "across",
-    userGrid: {}, // "r,c" -> single uppercase letter
-    checkedResults: null, // wordId -> boolean
+    userGrid: {},
+    checkedResults: null,
     creatorState: {},
     improvementLog: "",
     summary: "",
@@ -44,14 +49,20 @@
     playFeedback: document.getElementById("play-feedback"),
     personaControls: document.getElementById("persona-controls"),
     personaPills: document.getElementById("persona-pills"),
+    replaySlider: document.getElementById("replay-slider"),
+    replayStepLabel: document.getElementById("replay-step-label"),
+    btnStepPrev: document.getElementById("btn-step-prev"),
+    btnStepNext: document.getElementById("btn-step-next"),
     personaSummary: document.getElementById("persona-summary"),
     cluesAcross: document.getElementById("clues-across"),
     cluesDown: document.getElementById("clues-down"),
     selectedDetail: document.getElementById("selected-detail"),
     personaCards: document.getElementById("persona-cards"),
+    trajectoryChart: document.getElementById("trajectory-chart"),
     loopTbody: document.getElementById("loop-tbody"),
     btnRunLoop: document.getElementById("btn-run-loop"),
     loopNotice: document.getElementById("loop-notice"),
+    guidelinesList: document.getElementById("guidelines-list"),
     policyJson: document.getElementById("policy-json"),
     improvementLogView: document.getElementById("improvement-log-view"),
     btnLoadCurrent: document.getElementById("btn-load-current"),
@@ -106,45 +117,66 @@
     return html;
   }
 
-  function computeNumberMap(puzzle) {
-    const map = {};
-    for (const w of puzzle.words) {
-      const k = `${w.row - 1},${w.col - 1}`;
-      map[k] = w.id.replace(/[AD]$/, "");
-    }
-    return map;
-  }
-
   function wordCells(word) {
     const dr = word.direction === "down" ? 1 : 0;
     const dc = word.direction === "across" ? 1 : 0;
     const cells = [];
     for (let i = 0; i < word.answer.length; i++) {
-      cells.push(`${word.row - 1 + i * dr},${word.col - 1 + i * dc}`);
+      cells.push([word.row - 1 + i * dr, word.col - 1 + i * dc]);
     }
     return cells;
   }
 
+  function computeNumberMap(puzzle) {
+    const map = {};
+    for (const w of puzzle.words) {
+      map[`${w.row - 1},${w.col - 1}`] = w.id.replace(/[AD]$/, "");
+    }
+    return map;
+  }
+
   function showNotice(el, msg, isError = false) {
+    if (!msg) {
+      el.classList.add("hidden");
+      return;
+    }
     el.textContent = msg;
-    el.classList.remove("hidden", "error");
-    if (isError) el.classList.add("error");
+    el.classList.toggle("error", isError);
+    el.classList.remove("hidden");
   }
 
-  function hideNotice(el) {
-    el.classList.add("hidden");
-  }
-
-  function renderPuzzleDropdown() {
+  function renderPuzzleSelector() {
     els.puzzleSelect.innerHTML = "";
-    for (const entry of state.puzzles) {
+    for (const item of state.puzzles) {
       const opt = document.createElement("option");
-      opt.value = entry.key;
-      const prefix = entry.group === "live" ? "Live" : entry.group === "final" ? "Final" : "Train";
-      opt.textContent = `${prefix} · ${entry.puzzle.puzzle_id} (${entry.puzzle.news_date})`;
-      if (entry.key === state.activeKey) opt.selected = true;
+      opt.value = item.key;
+      opt.textContent = `${item.puzzle.puzzle_id} — ${item.puzzle.news_date}`;
+      if (item.key === state.activeKey) opt.selected = true;
       els.puzzleSelect.appendChild(opt);
     }
+  }
+
+  function getPersonaReplayState(puzzle, personaName, stepCount) {
+    const play = (puzzle.plays || []).find((p) => p.persona === personaName);
+    if (!play) return { solvedLetters: {}, solvedWords: new Set(), missedWords: new Set(), attempts: [], play: null };
+    const wordsById = Object.fromEntries(puzzle.words.map((w) => [w.id, w]));
+    const solvedLetters = {};
+    const solvedWords = new Set();
+    const missedWords = new Set();
+    const slice = play.attempts.slice(0, stepCount);
+    for (const att of slice) {
+      const w = wordsById[att.word];
+      if (!w) continue;
+      if (att.guess === w.answer) {
+        solvedWords.add(w.id);
+        wordCells(w).forEach(([r, c], idx) => {
+          solvedLetters[`${r},${c}`] = w.answer[idx];
+        });
+      } else {
+        missedWords.add(w.id);
+      }
+    }
+    return { solvedLetters, solvedWords, missedWords, attempts: slice, play };
   }
 
   function renderGrid() {
@@ -152,319 +184,379 @@
     if (!entry) return;
     const puzzle = entry.puzzle;
     const numMap = computeNumberMap(puzzle);
-    const activeWord = puzzle.words.find((w) => w.id === state.selectedWordId) || puzzle.words[0];
-    const activeCells = new Set(activeWord ? wordCells(activeWord) : []);
+    const wordsById = Object.fromEntries(puzzle.words.map((w) => [w.id, w]));
+    const selectedWord = wordsById[state.selectedWordId] || puzzle.words[0];
+    const selectedCells = new Set(selectedWord ? wordCells(selectedWord).map(([r, c]) => `${r},${c}`) : []);
 
-    // Persona attempt lookup if in persona mode
-    const personaPlay = puzzle.plays.find((p) => p.persona === state.activePersona);
-    const personaWordState = {};
-    if (state.mode === "persona" && personaPlay) {
-      const truth = Object.fromEntries(puzzle.words.map((w) => [w.id, w.answer]));
-      for (const att of personaPlay.attempts) {
-        personaWordState[att.word] = att.guess === truth[att.word] ? "solved" : "missed";
-      }
-    }
-
-    const cellHighlight = {};
+    let replay = null;
     if (state.mode === "persona") {
-      for (const w of puzzle.words) {
-        const st = personaWordState[w.id];
-        if (!st) continue;
-        for (const cKey of wordCells(w)) {
-          if (cellHighlight[cKey] !== "solved") cellHighlight[cKey] = st;
-        }
-      }
-    } else if (state.mode === "play" && state.checkedResults) {
-      for (const w of puzzle.words) {
-        const ok = state.checkedResults[w.id];
-        for (const cKey of wordCells(w)) {
-          if (cellHighlight[cKey] !== "wrong") cellHighlight[cKey] = ok ? "solved" : "wrong";
-        }
-      }
+      replay = getPersonaReplayState(puzzle, state.activePersona, state.replayStep);
     }
 
     els.grid.innerHTML = "";
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 9; c++) {
         const ch = puzzle.grid[r][c];
-        const cellKey = `${r},${c}`;
-        const cellEl = document.createElement("div");
-        cellEl.className = "cell";
+        const key = `${r},${c}`;
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.dataset.r = String(r);
+        cell.dataset.c = String(c);
 
         if (ch === "#") {
-          cellEl.classList.add("block");
-          els.grid.appendChild(cellEl);
+          cell.classList.add("block");
+          els.grid.appendChild(cell);
           continue;
         }
 
-        if (activeCells.has(cellKey)) cellEl.classList.add("in-word");
-        if (cellHighlight[cellKey] === "solved") cellEl.classList.add("correct-cell");
-        if (cellHighlight[cellKey] === "missed" || cellHighlight[cellKey] === "wrong") {
-          cellEl.classList.add("wrong-cell");
+        if (numMap[key]) {
+          const num = document.createElement("span");
+          num.className = "cell-num";
+          num.textContent = numMap[key];
+          cell.appendChild(num);
         }
 
-        if (numMap[cellKey]) {
-          const numSpan = document.createElement("span");
-          numSpan.className = "cell-num";
-          numSpan.textContent = numMap[cellKey];
-          cellEl.appendChild(numSpan);
-        }
+        if (selectedCells.has(key)) cell.classList.add("in-word");
 
-        if (state.mode === "play") {
-          const inp = document.createElement("input");
-          inp.type = "text";
-          inp.maxLength = 1;
-          inp.className = "cell-input";
-          inp.value = state.userGrid[cellKey] || "";
-          inp.setAttribute("aria-label", `Row ${r + 1} Column ${c + 1}`);
-          inp.addEventListener("focus", () => selectWordAtCell(r, c));
-          inp.addEventListener("input", (e) => {
-            const val = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase();
-            e.target.value = val;
-            if (val) state.userGrid[cellKey] = val;
-            else delete state.userGrid[cellKey];
+        if (state.mode === "inspect") {
+          const span = document.createElement("span");
+          span.className = "cell-letter";
+          span.textContent = ch;
+          cell.appendChild(span);
+        } else if (state.mode === "persona" && replay) {
+          const span = document.createElement("span");
+          span.className = "cell-letter";
+          if (replay.solvedLetters[key]) {
+            span.textContent = replay.solvedLetters[key];
+            cell.classList.add("persona-solved");
+          } else {
+            span.textContent = "";
+          }
+          cell.appendChild(span);
+        } else {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 1;
+          input.className = "cell-input";
+          input.value = state.userGrid[key] || "";
+          input.setAttribute("aria-label", `Row ${r + 1} Column ${c + 1}`);
+          if (state.checkedResults) {
+            const val = (state.userGrid[key] || "").toUpperCase();
+            if (val === ch) cell.classList.add("correct");
+            else if (val) cell.classList.add("wrong");
+          }
+          input.addEventListener("focus", () => selectCellWord(r, c));
+          input.addEventListener("input", (e) => {
+            const v = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(-1);
+            e.target.value = v;
+            state.userGrid[key] = v;
             state.checkedResults = null;
-            if (val) advanceFocus(r, c);
+            if (v) advanceFocus(r, c, 1);
           });
-          inp.addEventListener("keydown", (e) => {
-            if (e.key === "Backspace" && !inp.value) {
-              stepFocus(r, c, -1);
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value) {
+              advanceFocus(r, c, -1);
             }
           });
-          cellEl.appendChild(inp);
-        } else {
-          const letterSpan = document.createElement("span");
-          letterSpan.className = "cell-letter";
-          if (state.mode === "inspect") {
-            letterSpan.textContent = ch;
-          } else {
-            // Persona mode: only show letters from words the persona solved!
-            letterSpan.textContent = cellHighlight[cellKey] === "solved" ? ch : "";
-          }
-          cellEl.appendChild(letterSpan);
-          cellEl.addEventListener("click", () => selectWordAtCell(r, c));
+          cell.appendChild(input);
         }
-        els.grid.appendChild(cellEl);
+
+        cell.addEventListener("click", () => selectCellWord(r, c));
+        els.grid.appendChild(cell);
       }
     }
   }
 
-  function selectWordAtCell(r, c) {
+  function selectCellWord(r, c) {
     const entry = getActiveEntry();
     if (!entry) return;
-    const matches = entry.puzzle.words.filter((w) => wordCells(w).includes(`${r},${c}`));
-    if (!matches.length) return;
-    const preferred = matches.find((w) => w.direction === state.activeDirection) || matches[0];
-    state.selectedWordId = preferred.id;
-    state.activeDirection = preferred.direction;
-    renderAllStudio();
+    const matching = entry.puzzle.words.filter((w) =>
+      wordCells(w).some(([wr, wc]) => wr === r && wc === c)
+    );
+    if (!matching.length) return;
+    const currentIdx = matching.findIndex((w) => w.id === state.selectedWordId);
+    const next = currentIdx >= 0 && matching.length > 1 ? matching[(currentIdx + 1) % matching.length] : matching[0];
+    state.selectedWordId = next.id;
+    renderClues();
+    renderSelectedDetail();
+    highlightWordCells();
   }
 
-  function advanceFocus(r, c) {
-    stepFocus(r, c, 1);
-  }
-
-  function stepFocus(r, c, delta) {
+  function highlightWordCells() {
     const entry = getActiveEntry();
     if (!entry) return;
-    const word = entry.puzzle.words.find((w) => w.id === state.selectedWordId);
-    if (!word) return;
-    const cells = wordCells(word);
-    const idx = cells.indexOf(`${r},${c}`);
-    const nextIdx = idx + delta;
-    if (nextIdx >= 0 && nextIdx < cells.length) {
-      const [nr, nc] = cells[nextIdx].split(",").map(Number);
-      const gridIndex = nr * 9 + nc;
-      const cellEl = els.grid.children[gridIndex];
-      const inp = cellEl && cellEl.querySelector("input");
-      if (inp) inp.focus();
-    }
+    const w = entry.puzzle.words.find((x) => x.id === state.selectedWordId);
+    const set = new Set(w ? wordCells(w).map(([r, c]) => `${r},${c}`) : []);
+    els.grid.querySelectorAll(".cell").forEach((el) => {
+      const k = `${el.dataset.r},${el.dataset.c}`;
+      el.classList.toggle("in-word", set.has(k));
+    });
   }
 
-  function renderCluesAndDetails() {
+  function advanceFocus(r, c, step) {
+    const entry = getActiveEntry();
+    if (!entry) return;
+    const w = entry.puzzle.words.find((x) => x.id === state.selectedWordId);
+    if (!w) return;
+    const cells = wordCells(w);
+    const idx = cells.findIndex(([wr, wc]) => wr === r && wc === c);
+    if (idx < 0) return;
+    const target = cells[idx + step];
+    if (!target) return;
+    const nextInput = els.grid.querySelector(`.cell[data-r="${target[0]}"][data-c="${target[1]}"] input`);
+    if (nextInput) nextInput.focus();
+  }
+
+  function renderClues() {
     const entry = getActiveEntry();
     if (!entry) return;
     const puzzle = entry.puzzle;
+    els.cluesAcross.innerHTML = "";
+    els.cluesDown.innerHTML = "";
 
-    els.puzzleTitle.textContent = `${puzzle.puzzle_id} · ${puzzle.news_date}`;
-    const topics = puzzle.words.reduce((acc, w) => {
-      acc[w.topic] = (acc[w.topic] || 0) + 1;
-      return acc;
-    }, {});
-    els.puzzleMeta.textContent = Object.entries(topics)
-      .map(([k, v]) => `${k.replace("_", " ")} (${v})`)
-      .join(" · ");
-
-    els.validatorBadge.textContent = entry.valid ? "PASS" : "FAIL";
-    els.validatorBadge.classList.toggle("fail", !entry.valid);
-
-    const personaPlay = puzzle.plays.find((p) => p.persona === state.activePersona);
-    const personaStatus = {};
-    if (state.mode === "persona" && personaPlay) {
-      const truth = Object.fromEntries(puzzle.words.map((w) => [w.id, w.answer]));
-      personaPlay.attempts.forEach((att, idx) => {
-        personaStatus[att.word] = {
-          ok: att.guess === truth[att.word],
-          guess: att.guess,
-          step: idx + 1,
-        };
+    for (const w of puzzle.words) {
+      const li = document.createElement("li");
+      li.className = "clue-item" + (w.id === state.selectedWordId ? " active" : "");
+      li.innerHTML = `<span class="clue-id">${escapeHtml(w.id)}</span><span class="clue-text">${escapeHtml(w.clue)}<span class="clue-len">(${w.answer.length})</span></span>`;
+      li.addEventListener("click", () => {
+        state.selectedWordId = w.id;
+        renderClues();
+        renderSelectedDetail();
+        renderGrid();
       });
+      (w.direction === "across" ? els.cluesAcross : els.cluesDown).appendChild(li);
     }
+  }
 
-    const renderList = (ul, list) => {
-      ul.innerHTML = "";
-      for (const w of list) {
-        const li = document.createElement("li");
-        li.className = "clue-item" + (w.id === state.selectedWordId ? " active" : "");
-        let tagHtml = "";
-        if (state.mode === "inspect") {
-          tagHtml = `<span class="clue-tag">${escapeHtml(w.answer)}</span>`;
-        } else if (state.mode === "persona") {
-          const st = personaStatus[w.id];
-          if (st) {
-            tagHtml = st.ok
-              ? `<span class="clue-tag solved">#${st.step} solved</span>`
-              : `<span class="clue-tag missed">#${st.step} miss</span>`;
-          } else {
-            tagHtml = `<span class="clue-tag">skipped</span>`;
-          }
-        }
-        li.innerHTML = `<span class="clue-id">${escapeHtml(w.id)}</span><span class="clue-text">${escapeHtml(w.clue)}</span> <span class="muted-meta">(${w.answer.length})</span>${tagHtml}`;
-        li.addEventListener("click", () => {
-          state.selectedWordId = w.id;
-          state.activeDirection = w.direction;
-          renderAllStudio();
-        });
-        ul.appendChild(li);
-      }
-    };
-
-    renderList(els.cluesAcross, puzzle.words.filter((w) => w.direction === "across"));
-    renderList(els.cluesDown, puzzle.words.filter((w) => w.direction === "down"));
-
-    const selected = puzzle.words.find((w) => w.id === state.selectedWordId) || puzzle.words[0];
-    if (selected) {
-      const answerInfo = state.mode === "inspect"
-        ? ` · Answer: <strong>${escapeHtml(selected.answer)}</strong>`
-        : "";
-      els.selectedDetail.innerHTML = `
-        <div><strong>${escapeHtml(selected.id)}</strong> · Topic: <code>${escapeHtml(selected.topic)}</code>${answerInfo}</div>
-        <div style="margin-top:4px;">Source (${escapeHtml(selected.source.published_date)}):
-          <a href="${escapeHtml(selected.source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(selected.source.title)}</a>
-        </div>
-      `;
+  function renderSelectedDetail() {
+    const entry = getActiveEntry();
+    if (!entry) return;
+    const w = entry.puzzle.words.find((x) => x.id === state.selectedWordId);
+    if (!w) {
+      els.selectedDetail.innerHTML = `<p class="muted-meta">Select any clue or square to inspect its topic and published news source.</p>`;
+      return;
     }
+    const answerHtml = state.mode === "play" ? `${w.answer.length} letters` : `${escapeHtml(w.answer)} (${w.answer.length})`;
+    els.selectedDetail.innerHTML = `
+      <h4>${escapeHtml(w.id)} · ${escapeHtml(w.topic.replace("_", " "))} · ${answerHtml}</h4>
+      <p style="margin: 0 0 6px;">${escapeHtml(w.clue)}</p>
+      <p class="muted-meta" style="margin: 0;">
+        Source (${escapeHtml(w.source.published_date)}):
+        <a href="${escapeHtml(w.source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.source.title)}</a>
+      </p>
+    `;
+  }
 
-    // Persona overview cards
-    els.personaCards.innerHTML = "";
-    for (const p of puzzle.plays) {
-      const inTarget = p.words_solved >= 5 && p.words_solved <= 6;
-      const div = document.createElement("div");
-      div.className = "p-card";
-      div.innerHTML = `
-        <div class="p-name">${escapeHtml(PERSONA_LABELS[p.persona] || p.persona)}</div>
-        <div class="p-score ${inTarget ? "in-target" : "off-target"}">${p.words_solved}/8</div>
-        <div class="p-sub">limit ${PERSONA_LIMITS[p.persona]} · ${p.gave_up ? "gave up" : "finished"}</div>
-      `;
-      div.addEventListener("click", () => {
-        state.mode = "persona";
-        state.activePersona = p.persona;
-        syncModeButtons();
-        renderAllStudio();
-      });
-      div.style.cursor = "pointer";
-      els.personaCards.appendChild(div);
-    }
-
-    // Persona bar pills
+  function renderPersonaControls() {
+    const entry = getActiveEntry();
+    if (!entry) return;
+    const plays = entry.puzzle.plays || [];
     els.personaPills.innerHTML = "";
-    for (const p of puzzle.plays) {
+    for (const play of plays) {
       const btn = document.createElement("button");
-      btn.className = "pill-btn" + (p.persona === state.activePersona ? " active" : "");
-      btn.textContent = `${PERSONA_LABELS[p.persona]} (${p.words_solved}/8)`;
+      btn.className = "persona-pill" + (play.persona === state.activePersona ? " active" : "");
+      btn.textContent = `${PERSONA_LABELS[play.persona] || play.persona} (${play.words_solved}/8)`;
       btn.addEventListener("click", () => {
-        state.activePersona = p.persona;
-        renderAllStudio();
+        state.activePersona = play.persona;
+        state.replayStep = play.attempts.length;
+        renderPersonaControls();
+        renderGrid();
       });
       els.personaPills.appendChild(btn);
     }
 
-    if (personaPlay) {
-      els.personaSummary.textContent =
-        `Attempted ${personaPlay.attempts.length}/8 clues · Solved ${personaPlay.words_solved} · ` +
-        (personaPlay.gave_up
-          ? `Gave up upon reaching ${PERSONA_LIMITS[personaPlay.persona]} consecutive misses.`
-          : `Completed without hitting miss limit (${PERSONA_LIMITS[personaPlay.persona]}).`);
+    const activePlay = plays.find((p) => p.persona === state.activePersona) || plays[0];
+    if (!activePlay) return;
+    const maxSteps = activePlay.attempts.length;
+    if (state.replayStep > maxSteps) state.replayStep = maxSteps;
+    els.replaySlider.max = String(maxSteps);
+    els.replaySlider.value = String(state.replayStep);
+    els.replayStepLabel.textContent = `Turn ${state.replayStep} / ${maxSteps}`;
+
+    const wordsById = Object.fromEntries(entry.puzzle.words.map((w) => [w.id, w]));
+    const lastAtt = state.replayStep > 0 ? activePlay.attempts[state.replayStep - 1] : null;
+    if (!lastAtt) {
+      els.personaSummary.textContent = `Start of game — miss limit ${PERSONA_LIMITS[activePlay.persona]}.`;
+    } else {
+      const w = wordsById[lastAtt.word];
+      const ok = w && lastAtt.guess === w.answer;
+      const gText = lastAtt.guess ? lastAtt.guess : "(pass)";
+      els.personaSummary.innerHTML = `Turn ${state.replayStep}: tried <strong>${escapeHtml(lastAtt.word)}</strong> with <code>${escapeHtml(gText)}</code> — ${ok ? "solved" : "missed"}. Final score: <strong>${activePlay.words_solved}/8</strong>${activePlay.gave_up ? " (gave up)" : ""}.`;
     }
   }
 
-  function syncModeButtons() {
-    els.modeButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+  function renderPersonaCards() {
+    const entry = getActiveEntry();
+    if (!entry) return;
+    const puzzle = entry.puzzle;
+    const wordsById = Object.fromEntries(puzzle.words.map((w) => [w.id, w]));
+    els.personaCards.innerHTML = "";
+    for (const play of puzzle.plays || []) {
+      const inBand = play.words_solved >= 5 && play.words_solved <= 6;
+      const chips = play.attempts
+        .map((a) => {
+          const ok = wordsById[a.word] && a.guess === wordsById[a.word].answer;
+          return `<span class="attempt-chip ${ok ? "hit" : "miss"}" title="${escapeHtml(a.guess || "pass")}">${escapeHtml(a.word)}</span>`;
+        })
+        .join("");
+      const div = document.createElement("div");
+      div.className = "p-card";
+      div.innerHTML = `
+        <div class="p-card-head">
+          <span class="p-card-name">${escapeHtml(PERSONA_LABELS[play.persona] || play.persona)}</span>
+          <span class="p-card-score ${inBand ? "in-band" : "out-band"}">${play.words_solved}/8</span>
+        </div>
+        <div class="muted-meta" style="margin:0;">Limit ${PERSONA_LIMITS[play.persona]} · ${play.gave_up ? "Gave up" : "Finished"}</div>
+        <div class="attempt-chips">${chips}</div>
+      `;
+      els.personaCards.appendChild(div);
+    }
+  }
+
+  function renderStudio() {
+    const entry = getActiveEntry();
+    if (!entry) return;
+    const p = entry.puzzle;
+    els.puzzleTitle.textContent = `${p.puzzle_id} — ${p.news_date}`;
+    const topics = {};
+    for (const w of p.words) topics[w.topic] = (topics[w.topic] || 0) + 1;
+    els.puzzleMeta.textContent = Object.entries(topics)
+      .map(([k, v]) => `${k.replace("_", " ")}: ${v}`)
+      .join(" · ");
+    els.validatorBadge.textContent = entry.valid ? "Pass" : "Fail";
+    els.validatorBadge.classList.toggle("fail", !entry.valid);
+
     els.playControls.classList.toggle("hidden", state.mode !== "play");
     els.personaControls.classList.toggle("hidden", state.mode !== "persona");
-  }
 
-  function renderAllStudio() {
-    syncModeButtons();
+    renderClues();
+    renderSelectedDetail();
+    renderPersonaCards();
+    if (state.mode === "persona") renderPersonaControls();
     renderGrid();
-    renderCluesAndDetails();
   }
 
-  function renderLoopTab(roundsOverride = null, stateOverride = null, logOverride = null) {
-    const trainingPuzzles = state.puzzles
-      .filter((e) => e.group === "training")
-      .sort((a, b) => a.puzzle.puzzle_id.localeCompare(b.puzzle.puzzle_id));
+  function renderTrajectoryChart(orderedEntries) {
+    if (!orderedEntries.length) {
+      els.trajectoryChart.innerHTML = `<p class="muted-meta">No round data available yet.</p>`;
+      return;
+    }
+    const W = 820;
+    const H = 220;
+    const padL = 40;
+    const padR = 24;
+    const padT = 16;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const n = orderedEntries.length;
+    const xAt = (i) => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+    const yAt = (v) => padT + plotH - (v / 8) * plotH;
 
-    const rows = roundsOverride || trainingPuzzles.map((e, i) => ({
-      round: i + 1,
-      news_date: e.puzzle.news_date,
-      plays: e.puzzle.plays,
-      valid: e.valid,
-    }));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Persona scores across rounds">`;
+    // Target band 5..6
+    const y6 = yAt(6);
+    const y5 = yAt(5);
+    svg += `<rect x="${padL}" y="${y6}" width="${plotW}" height="${y5 - y6}" fill="rgba(31,92,67,0.12)" />`;
+
+    // Horizontal grid lines
+    for (let v = 0; v <= 8; v += 2) {
+      const y = yAt(v);
+      svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(25,24,22,0.10)" stroke-width="1" />`;
+      svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#7d786e">${v}</text>`;
+    }
+
+    // Divider between training and final
+    const firstFinalIdx = orderedEntries.findIndex((e) => e.group === "final");
+    if (firstFinalIdx > 0) {
+      const xDiv = (xAt(firstFinalIdx - 1) + xAt(firstFinalIdx)) / 2;
+      svg += `<line x1="${xDiv}" y1="${padT}" x2="${xDiv}" y2="${H - padB}" stroke="rgba(25,24,22,0.25)" stroke-dasharray="4 4" />`;
+      svg += `<text x="${xDiv + 6}" y="${padT + 12}" font-family="Inter, sans-serif" font-size="11" fill="#7d786e">Unseen final days</text>`;
+    }
+
+    // Series lines
+    for (const persona of ["sports_fan", "entertainment_fan", "current_affairs_fan"]) {
+      const pts = orderedEntries.map((e, i) => {
+        const pl = (e.puzzle.plays || []).find((p) => p.persona === persona);
+        return [xAt(i), yAt(pl ? pl.words_solved : 0), pl ? pl.words_solved : 0];
+      });
+      const d = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+      svg += `<path d="${d}" fill="none" stroke="${PERSONA_COLORS[persona]}" stroke-width="2.2" />`;
+      for (const [x, y, val] of pts) {
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${PERSONA_COLORS[persona]}" stroke="#ffffff" stroke-width="1.5"><title>${PERSONA_LABELS[persona]}: ${val}/8</title></circle>`;
+      }
+    }
+
+    // X-axis labels
+    orderedEntries.forEach((e, i) => {
+      svg += `<text x="${xAt(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#534f48">${escapeHtml(e.puzzle.puzzle_id)}</text>`;
+    });
+
+    svg += "</svg>";
+    els.trajectoryChart.innerHTML = svg;
+  }
+
+  function renderLoopTab() {
+    const training = state.puzzles.filter((p) => p.group === "training").sort((a, b) => a.puzzle.puzzle_id.localeCompare(b.puzzle.puzzle_id));
+    const finals = state.puzzles.filter((p) => p.group === "final").sort((a, b) => a.puzzle.puzzle_id.localeCompare(b.puzzle.puzzle_id));
+    const ordered = [...training, ...finals];
+
+    renderTrajectoryChart(ordered);
 
     els.loopTbody.innerHTML = "";
-    for (const r of rows) {
-      const byP = Object.fromEntries(r.plays.map((p) => [p.persona, p]));
-      const chip = (p) => {
-        const ok = p.words_solved >= 5 && p.words_solved <= 6;
-        const cls = ok ? "target" : (p.gave_up ? "miss" : "");
-        return `<span class="metric-chip ${cls}">${p.words_solved}/8${p.gave_up ? " · gave up" : ""}</span>`;
+    for (const item of ordered) {
+      const p = item.puzzle;
+      const byP = Object.fromEntries((p.plays || []).map((x) => [x.persona, x]));
+      const fmt = (k) => {
+        const pl = byP[k];
+        if (!pl) return "—";
+        return `${pl.words_solved}/8${pl.gave_up ? " (gave up)" : ""}`;
       };
+      const inTarget = ["sports_fan", "entertainment_fan", "current_affairs_fan"].filter(
+        (k) => byP[k] && byP[k].words_solved >= 5 && byP[k].words_solved <= 6
+      ).length;
+
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>Round ${r.round}</td>
-        <td><code>${escapeHtml(r.news_date)}</code></td>
-        <td>${chip(byP.sports_fan)}</td>
-        <td>${chip(byP.entertainment_fan)}</td>
-        <td>${chip(byP.current_affairs_fan)}</td>
-        <td><span class="status-badge ${r.valid ? "" : "fail"}">${r.valid ? "PASS" : "FAIL"}</span></td>
+        <td><strong>${escapeHtml(p.puzzle_id)}</strong></td>
+        <td>${escapeHtml(p.news_date)}</td>
+        <td class="num">${fmt("sports_fan")}</td>
+        <td class="num">${fmt("entertainment_fan")}</td>
+        <td class="num">${fmt("current_affairs_fan")}</td>
+        <td class="num">${inTarget}/3</td>
+        <td><span class="status-tag ${item.valid ? "" : "fail"}">${item.valid ? "Pass" : "Fail"}</span></td>
       `;
       els.loopTbody.appendChild(tr);
     }
 
-    els.policyJson.textContent = JSON.stringify(stateOverride || state.creatorState, null, 2);
-    els.improvementLogView.innerHTML = renderSimpleMarkdown(logOverride || state.improvementLog);
+    const guidelines = (state.creatorState && state.creatorState.editorial_guidelines) || [];
+    if (guidelines.length) {
+      els.guidelinesList.innerHTML = `<ol>${guidelines.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}</ol>`;
+    } else {
+      els.guidelinesList.innerHTML = `<p class="muted-meta" style="margin:0;">No learned guidelines yet.</p>`;
+    }
+
+    const compactPolicy = { ...state.creatorState };
+    delete compactPolicy.history;
+    els.policyJson.textContent = JSON.stringify(compactPolicy, null, 2);
+    els.improvementLogView.innerHTML = renderSimpleMarkdown(state.improvementLog);
+    els.summaryView.innerHTML = renderSimpleMarkdown(state.summary);
   }
 
-  async function loadInitialState() {
+  async function loadState() {
     const res = await fetch("/api/state");
     const data = await res.json();
     state.puzzles = data.puzzles || [];
     state.creatorState = data.creator_state || {};
     state.improvementLog = data.improvement_log || "";
     state.summary = data.summary || "";
-    if (state.puzzles.length && !state.activeKey) {
+    if (!state.activeKey && state.puzzles.length) {
       state.activeKey = state.puzzles[0].key;
       state.selectedWordId = state.puzzles[0].puzzle.words[0]?.id || null;
     }
-    renderPuzzleDropdown();
-    renderAllStudio();
+    renderPuzzleSelector();
+    renderStudio();
     renderLoopTab();
-    els.summaryView.innerHTML = renderSimpleMarkdown(state.summary);
-    const active = getActiveEntry();
-    if (active) {
-      els.validatorInput.value = JSON.stringify(active.puzzle, null, 2);
-    }
   }
 
   // Event wiring
@@ -472,8 +564,9 @@
     tab.addEventListener("click", () => {
       const target = tab.dataset.tab;
       els.tabs.forEach((t) => {
-        t.classList.toggle("active", t === tab);
-        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        const active = t.dataset.tab === target;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
       });
       els.panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
     });
@@ -484,44 +577,65 @@
     state.userGrid = {};
     state.checkedResults = null;
     els.playFeedback.textContent = "";
-    const active = getActiveEntry();
-    state.selectedWordId = active?.puzzle.words[0]?.id || null;
-    renderAllStudio();
+    const entry = getActiveEntry();
+    state.selectedWordId = entry?.puzzle.words[0]?.id || null;
+    state.replayStep = 8;
+    renderStudio();
   });
 
   els.modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       state.mode = btn.dataset.mode;
-      renderAllStudio();
+      els.modeButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+      state.replayStep = 8;
+      renderStudio();
     });
+  });
+
+  els.replaySlider.addEventListener("input", () => {
+    state.replayStep = Number(els.replaySlider.value);
+    renderPersonaControls();
+    renderGrid();
+  });
+
+  els.btnStepPrev.addEventListener("click", () => {
+    state.replayStep = Math.max(0, state.replayStep - 1);
+    renderPersonaControls();
+    renderGrid();
+  });
+
+  els.btnStepNext.addEventListener("click", () => {
+    state.replayStep = Math.min(Number(els.replaySlider.max), state.replayStep + 1);
+    renderPersonaControls();
+    renderGrid();
   });
 
   els.btnCheckGrid.addEventListener("click", () => {
     const entry = getActiveEntry();
     if (!entry) return;
-    const results = {};
-    let solved = 0;
-    for (const w of entry.puzzle.words) {
-      const cells = wordCells(w);
-      const guess = cells.map((k) => state.userGrid[k] || "").join("");
-      const ok = guess === w.answer;
-      results[w.id] = ok;
-      if (ok) solved++;
+    let total = 0;
+    let correct = 0;
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const ch = entry.puzzle.grid[r][c];
+        if (ch === "#") continue;
+        total++;
+        if ((state.userGrid[`${r},${c}`] || "").toUpperCase() === ch) correct++;
+      }
     }
-    state.checkedResults = results;
-    els.playFeedback.textContent = `${solved} of ${entry.puzzle.words.length} words correct`;
+    state.checkedResults = true;
+    els.playFeedback.textContent = `${correct} / ${total} letters correct`;
     renderGrid();
   });
 
   els.btnRevealWord.addEventListener("click", () => {
     const entry = getActiveEntry();
     if (!entry) return;
-    const w = entry.puzzle.words.find((item) => item.id === state.selectedWordId);
+    const w = entry.puzzle.words.find((x) => x.id === state.selectedWordId);
     if (!w) return;
-    wordCells(w).forEach((k, idx) => {
-      state.userGrid[k] = w.answer[idx];
+    wordCells(w).forEach(([r, c], idx) => {
+      state.userGrid[`${r},${c}`] = w.answer[idx];
     });
-    state.checkedResults = null;
     renderGrid();
   });
 
@@ -535,9 +649,8 @@
   els.btnGenerate.addEventListener("click", async () => {
     const dateVal = els.generateDate.value;
     if (!dateVal) return;
-    hideNotice(els.studioNotice);
     els.btnGenerate.disabled = true;
-    els.btnGenerate.textContent = "Generating…";
+    showNotice(els.studioNotice, `Generating 9x9 puzzle and simulating 3 personas for ${dateVal}...`);
     try {
       const res = await fetch("/api/generate", {
         method: "POST",
@@ -546,81 +659,62 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Generation failed");
-      state.puzzles = state.puzzles.filter((p) => p.key !== data.key);
-      state.puzzles.unshift(data);
+      state.puzzles = [data, ...state.puzzles.filter((p) => p.key !== data.key)];
       state.activeKey = data.key;
-      state.userGrid = {};
-      state.checkedResults = null;
       state.selectedWordId = data.puzzle.words[0]?.id || null;
-      renderPuzzleDropdown();
-      renderAllStudio();
-      showNotice(els.studioNotice, `Generated puzzle for ${dateVal} (${data.valid ? "PASS check_puzzle.py" : "FAIL"}).`);
+      state.userGrid = {};
+      renderPuzzleSelector();
+      renderStudio();
+      showNotice(els.studioNotice, `Generated ${data.puzzle.puzzle_id} (${data.valid ? "PASS" : "FAIL"}).`);
     } catch (err) {
-      showNotice(els.studioNotice, `Could not generate puzzle: ${err.message}`, true);
+      showNotice(els.studioNotice, err.message, true);
     } finally {
       els.btnGenerate.disabled = false;
-      els.btnGenerate.textContent = "Generate";
     }
   });
 
   els.btnRunLoop.addEventListener("click", async () => {
-    hideNotice(els.loopNotice);
     els.btnRunLoop.disabled = true;
-    els.btnRunLoop.textContent = "Running 5 rounds…";
+    showNotice(els.loopNotice, "Running 5 autonomous training rounds with live LLM agents...");
     try {
-      const res = await fetch("/api/run-loop", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: "{}",
-      });
+      const res = await fetch("/api/run-loop", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Loop failed");
-      renderLoopTab(data.rounds, data.creator_state, data.improvement_log);
-      showNotice(els.loopNotice, "Completed 5-round code-driven self-improvement loop.");
+      state.creatorState = data.creator_state;
+      state.improvementLog = data.improvement_log;
+      showNotice(els.loopNotice, "Completed 5 live training rounds.");
+      renderLoopTab();
     } catch (err) {
-      showNotice(els.loopNotice, `Error: ${err.message}`, true);
+      showNotice(els.loopNotice, err.message, true);
     } finally {
       els.btnRunLoop.disabled = false;
-      els.btnRunLoop.textContent = "Re-run 5 Rounds Live";
     }
   });
 
   els.btnLoadCurrent.addEventListener("click", () => {
-    const active = getActiveEntry();
-    if (active) {
-      els.validatorInput.value = JSON.stringify(active.puzzle, null, 2);
-      els.validatorOutput.innerHTML = "";
-    }
+    const entry = getActiveEntry();
+    if (!entry) return;
+    els.validatorInput.value = JSON.stringify(entry.puzzle, null, 2);
   });
 
   els.btnValidateJson.addEventListener("click", async () => {
-    let parsed;
     try {
-      parsed = JSON.parse(els.validatorInput.value);
-    } catch (err) {
-      els.validatorOutput.innerHTML = `<span class="status-badge fail">INVALID JSON</span> ${escapeHtml(err.message)}`;
-      return;
-    }
-    try {
+      const parsed = JSON.parse(els.validatorInput.value);
       const res = await fetch("/api/validate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ puzzle: parsed }),
       });
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error(`HTTP ${res.status}: ${txt.slice(0, 120)}`);
-      }
       const data = await res.json();
       if (data.valid) {
-        els.validatorOutput.innerHTML = `<span class="status-badge">PASS</span> Every <code>check_puzzle.py</code> invariant satisfied.`;
+        els.validatorOutput.innerHTML = `<span class="status-tag">Pass — all checks succeeded</span>`;
       } else {
-        els.validatorOutput.innerHTML = `<span class="status-badge fail">FAIL</span><ul>${data.errors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
+        els.validatorOutput.innerHTML = `<span class="status-tag fail">Fail</span><ul>${data.errors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
       }
     } catch (err) {
-      els.validatorOutput.innerHTML = `<span class="status-badge fail">ERROR</span> ${escapeHtml(err.message)}`;
+      els.validatorOutput.innerHTML = `<span class="status-tag fail">Invalid JSON: ${escapeHtml(err.message)}</span>`;
     }
   });
 
-  loadInitialState();
+  loadState().catch((err) => showNotice(els.studioNotice, `Failed to load studio state: ${err.message}`, true));
 })();

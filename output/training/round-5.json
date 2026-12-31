@@ -2,66 +2,38 @@
   "puzzle_id": "round-5",
   "news_date": "2026-12-27",
   "grid": [
-    "###W#####",
-    "#B#ACTOR#",
-    "#O#T#####",
-    "#S#E#####",
-    "USERS#P##",
-    "####K#L##",
-    "###FINAL#",
-    "####M#Y##",
-    "GEEKS####"
+    "SEQUEL###",
+    "H#####F##",
+    "O###C#R#L",
+    "R#DURGA#A",
+    "T###U#C#W",
+    "ASHES#T#Y",
+    "G###H#U#E",
+    "E#####R#R",
+    "S#PLAYERS"
   ],
   "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SEQUEL",
+      "clue": "Marvel release that held the top box office spot despite a steep drop",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Avengers: Doomsday’ Is Again No. 1 at Box Office Despite Slowing Sales",
+        "url": "https://www.nytimes.com/2026/12/27/business/media/avengers-doomsday-movies-box-office-sales.html",
+        "published_date": "2026-12-27"
+      }
+    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "WATER",
-      "clue": "Clear liquid essential to life in today's news: England faces more ___ restrictions this summer unless heavy rain falls",
-      "topic": "current_affairs",
-      "source": {
-        "title": "England faces more water restrictions this summer unless heavy rain falls",
-        "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "BOSS",
-      "clue": "Chief manager or executive leader in today's news: Former Premier League ___ tipped to replace David Moyes at Everton",
-      "topic": "sports",
-      "source": {
-        "title": "Former Premier League boss tipped to replace David Moyes at Everton",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdlJCY1dGaWV3ek1ra1YtQlYtbk15OTNRcmt5UVhnQnNfX2dBaGdhcG0xMUw5S3RXVzlxLTM3UnNvY3prNVhNM244VnBLSUliNFBtM1AzSDhoWU5yUGZCbE8ycE9GMjRjS1J3cHowQTNRMzQ4RlZvSlV0NHo1RUJVODJPa1JXZ253SHZKeU1oY2tXT1U?oc=5",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 2,
-      "col": 4,
-      "answer": "ACTOR",
-      "clue": "In today's entertainment coverage: ‘Harry Potter’ Voldemort Hand ___ Teases Makeup Process In Behind-The-Scenes Post",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘Harry Potter’ Voldemort Hand Actor Teases Makeup Process In Behind-The-Scenes Post",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSnBJMnVQYnR4V0FPSktJSDRaU3l4ZVRaNFVYYVhnRzhGRl9kZHV0TzJMOUNmTE1NbUE5ZFBhdkhEYnFSN0M0NV9QT0JacnR3ZFcxc1J1dHhwcEtpcnY4bjhRZTFuM1ZRQXhDaktJOTU3YWozYWk2eFBCWV8wQ2tFQkpUUHZ3bGFzTVJ2OEVmQnNqdHc?oc=5",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 5,
       "col": 1,
-      "answer": "USERS",
-      "clue": "In today's news: ...of the year, from better laptops and mobiles to batteries that ___ can replace themselves It has been an interesting year for consumer electronics.",
+      "answer": "SHORTAGES",
+      "clue": "RAM and processor deficits driven by AI datacentre expansion",
       "topic": "current_affairs",
       "source": {
         "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
@@ -70,58 +42,86 @@
       }
     },
     {
-      "id": "5D",
+      "id": "2D",
       "direction": "down",
-      "row": 5,
-      "col": 5,
-      "answer": "SKIMS",
-      "clue": "In today's news: The entrepreneur, who started ___ and Good American with members of the Kardashian family, has gained fame for blunt and at times contentious business...",
-      "topic": "current_affairs",
+      "row": 2,
+      "col": 7,
+      "answer": "FRACTURE",
+      "clue": "Facial injury sustained by a Big Bash spinner during a match",
+      "topic": "sports",
       "source": {
-        "title": "Emma Grede Is Not a ‘People Pleaser’",
-        "url": "https://www.nytimes.com/2026/12/27/business/emma-grede-skims-good-american.html",
+        "title": "Chohan to have surgery on facial fracture after team-mate collision",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/cvwyy4k056plo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
     {
-      "id": "6D",
+      "id": "3D",
       "direction": "down",
-      "row": 5,
-      "col": 7,
-      "answer": "PLAY",
-      "clue": "Theatrical drama or compete in a sport in today's news: Kentucky will ___ Iowa State East at Music City Bowl",
+      "row": 3,
+      "col": 5,
+      "answer": "CRUSH",
+      "clue": "Tragic stadium crowd disaster before a show by French rapper Tiakola",
       "topic": "entertainment",
       "source": {
-        "title": "Kentucky will play Iowa State East at Music City Bowl",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaHRxT3htZkJVVy1Sc1pTc0xmSVY0X2M2Z3hJREZqbWNobXJUd0lLa0dqYXZyblJsX0RFZ1VLNDdld1JLcWFxQ1VQR2dKYnV4NkpnMGowbVo4M21mbUpIZEppY3NxRGNobnY5bDV2M2d0UDRBVHZPZldDanJjbXdxOFdfc3lJLVhJekFlTFJFWHFJTXQ3alM3WVVkMA?oc=5",
+        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "LAWYERS",
+      "clue": "Legal counsel who withdrew representation from Elizabeth Holmes",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Elizabeth Holmes’s Longtime Lawyers Will No Longer Represent Her",
+        "url": "https://www.nytimes.com/2026/12/27/business/elizabeth-holmes-legal-team.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "DURGA",
+      "clue": "Hindu deity whose imagery was worn by women in a removed fight sequence",
+      "topic": "entertainment",
+      "source": {
+        "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
+        "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "ASHES",
+      "clue": "Cricket series for which Gus Atkinson secured his place",
+      "topic": "sports",
+      "source": {
+        "title": "Captain's dream Atkinson a true all-rounder",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/ckz66p30z2gpo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 4,
-      "answer": "FINAL",
-      "clue": "Concluding match or last stage in today's news: Supercomputer Predicts Man Utd’s ___ Premier League Position After Overdue Win",
+      "row": 9,
+      "col": 3,
+      "answer": "PLAYERS",
+      "clue": "Athletes in the Women's Super League highlighted by BBC Sport",
       "topic": "sports",
       "source": {
-        "title": "Supercomputer Predicts Man Utd’s Final Premier League Position After Overdue Win",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOR2Z3d2F1RW50UTl1NHF0Y1RRNXZubl9jei1RU2tKM2JWaFExTlNqblhoU1I3Y1g5Y096YWJ3anFBV2N3M0F2QzU0Z3RFd0hJWDBiZElTMnowcTBIOThLcklPUDNJMWNWTkpJNm1qUnRzQmJ4SjVWX2ZWeWZvaXlDb3JsLW81MnFyYUdVQ3lSYloxRTktZU9PMGpxU1FMS2N4OE9hQW9mTk83a0pTWUJRdEpyaDU?oc=5",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "GEEKS",
-      "clue": "In today's entertainment coverage: WERWULF – Review We Are Movie ___",
-      "topic": "entertainment",
-      "source": {
-        "title": "WERWULF – Review",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NQzFhWjFMNDYtZjFaeV9zMjBvcWp3MGR1Z1A4UUd0VWFTMUpCM2puTW0tNldTamp3T3pNekxHaHFfc1VVSnFUMmJEbl84WGJfN0dzcmFOZmMyaWZVQUdnNzBZMWhtQQ?oc=5",
+        "title": "Five WSL players we should all know about for 2027",
+        "url": "https://www.bbc.co.uk/sport/football/articles/c3x228dq14n7o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     }
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WATER"
-        },
-        {
           "word": "2D",
-          "guess": "BOSS"
+          "guess": "FRACTURE"
         },
         {
-          "word": "3A",
-          "guess": "ACTOR"
+          "word": "6A",
+          "guess": "ASHES"
         },
         {
-          "word": "4A",
+          "word": "1A",
           "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "PLAY"
         },
         {
           "word": "7A",
-          "guess": "FINAL"
+          "guess": "PLAYERS"
         },
         {
-          "word": "8A",
-          "guess": ""
+          "word": "3D",
+          "guess": "CRUSH"
+        },
+        {
+          "word": "1D",
+          "guess": "SHORTAGES"
+        },
+        {
+          "word": "4D",
+          "guess": "LAWYERS"
+        },
+        {
+          "word": "5A",
+          "guess": "SHIVA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WATER"
+          "word": "3D",
+          "guess": "CRUSH"
+        },
+        {
+          "word": "5A",
+          "guess": "DURGA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "LAWYERS"
         },
         {
           "word": "2D",
-          "guess": "BOSS"
+          "guess": "FRACTURE"
         },
         {
-          "word": "3A",
-          "guess": "ACTOR"
-        },
-        {
-          "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "PLAY"
+          "word": "6A",
+          "guess": "ASHES"
         },
         {
           "word": "7A",
-          "guess": "FINAL"
+          "guess": "PLAYERS"
         },
         {
-          "word": "8A",
-          "guess": "GEEKS"
+          "word": "1D",
+          "guess": ""
         }
       ],
       "gave_up": false,
@@ -209,36 +209,36 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": ""
+        },
+        {
           "word": "1D",
-          "guess": "WATER"
+          "guess": "SHORTAGES"
+        },
+        {
+          "word": "3D",
+          "guess": "CRUSH"
         },
         {
           "word": "2D",
-          "guess": "BOSS"
+          "guess": "FRACTURE"
         },
         {
-          "word": "3A",
-          "guess": ""
+          "word": "4D",
+          "guess": "LAWYERS"
         },
         {
-          "word": "4A",
-          "guess": "USERS"
+          "word": "5A",
+          "guess": "SHIVA"
         },
         {
-          "word": "5D",
-          "guess": "SKIMS"
-        },
-        {
-          "word": "6D",
-          "guess": "PLAY"
+          "word": "6A",
+          "guess": "ASHES"
         },
         {
           "word": "7A",
-          "guess": "FINAL"
-        },
-        {
-          "word": "8A",
-          "guess": ""
+          "guess": "PLAYERS"
         }
       ],
       "gave_up": false,

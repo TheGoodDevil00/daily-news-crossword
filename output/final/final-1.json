@@ -2,80 +2,80 @@
   "puzzle_id": "final-1",
   "news_date": "2026-12-28",
   "grid": [
-    "######W##",
-    "###S##A##",
-    "##TWISTED",
-    "###A##E##",
-    "#WORKERS#",
-    "#A#T###T#",
-    "#Y#E#DEAL",
-    "#S#####R#",
-    "###GOALS#"
+    "####CHIPS",
+    "A#T##E###",
+    "L#Y##A##B",
+    "BORDER##I",
+    "U#E##TEST",
+    "M#S##A##C",
+    "#####C##O",
+    "#####H##I",
+    "LEAGUE##N"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 7,
-      "answer": "WATER",
-      "clue": "Clear liquid essential to life in today's news: “They looked cool enough to freeze hot ___, like some futuristic street gang out of a comic book.” Watching Flash, writes Freddy, “was like...",
-      "topic": "entertainment",
+      "col": 5,
+      "answer": "CHIPS",
+      "clue": "Advanced Nvidia tech components central to the Megaspeed smuggling case",
+      "topic": "current_affairs",
       "source": {
-        "title": "Birth of a Culture by Grandmaster Flash and Scoop Jackson review – hip-hop’s origin story",
-        "url": "https://www.theguardian.com/books/2026/dec/28/birth-of-a-culture-by-grandmaster-flash-and-scoop-jackson-review-hip-hops-origin-story",
+        "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+        "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "2D",
       "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "HEARTACHE",
+      "clue": "Festive pain evoked by Frank Ocean's self-released Instagram song",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frank Ocean’s first song in six years stunningly evokes Christmas heartache – and new year’s resolve",
+        "url": "https://www.theguardian.com/music/2026/dec/28/frank-ocean-first-song-in-six-years-untitled-review",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
       "row": 2,
-      "col": 4,
-      "answer": "SWARTE",
-      "clue": "In today's entertainment coverage: In bed with Michelle de ___ and Jordan Stephens: best podcasts of the week",
+      "col": 1,
+      "answer": "ALBUM",
+      "clue": "Ultimate Christmas compilation returning Bing Crosby to the top",
       "topic": "entertainment",
       "source": {
-        "title": "In bed with Michelle de Swarte and Jordan Stephens: best podcasts of the week",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/in-bed-with-michelle-de-swarte-and-jordan-stephens-best-podcasts-of-the-week",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "TWISTED",
-      "clue": "In today's entertainment coverage: ___ Teens release not one but three great albums, Chloe Qisha explores destabilising horniness and Mackeeper perfect ingenious indie-pop pastiche • More...",
-      "topic": "entertainment",
-      "source": {
-        "title": "Shoegaze rippers, raw gay anthems – and is this Dexys’ last stand? Five-star albums you may have missed this year",
-        "url": "https://www.theguardian.com/music/2026/dec/28/five-star-albums-2026-dexys-star-moles-alewya",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "WORKERS",
-      "clue": "Employees performing labour or services in today's news: Public sector ___ can't afford pay cuts, TUC leader warns",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Public sector workers can't afford pay cuts, TUC leader warns",
-        "url": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&at_campaign=rss",
+        "title": "Bing Crosby has US No 1 album for first time in 69 years, breaking chart record",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 5,
-      "col": 2,
-      "answer": "WAYS",
-      "clue": "In today's news: The International Monetary Fund continued to warn of the profligate ___ of the US government and said global debt-to-GDP ratios were at their highest...",
+      "row": 2,
+      "col": 3,
+      "answer": "TYRES",
+      "clue": "Rubber wheel coverings that screeched in the South African gravel arena",
+      "topic": "sports",
+      "source": {
+        "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
+        "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "BITCOIN",
+      "clue": "Cryptocurrency that lost almost half its value in 2026",
       "topic": "current_affairs",
       "source": {
         "title": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
@@ -84,44 +84,44 @@
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 5,
-      "col": 8,
-      "answer": "STARS",
-      "clue": "In today's news: As it starts to attract top sponsors and international attention, its ___ want to take the sport to even bigger heights.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
-        "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
       "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 6,
-      "answer": "DEAL",
-      "clue": "Formal agreement or business transaction in today's news: Every ___ in the NWSL, WSL, Liga F, Frauen-Bundesliga, Première Ligue and Serie A Femminile as well as a club-by-club guide",
-      "topic": "sports",
+      "row": 4,
+      "col": 1,
+      "answer": "BORDER",
+      "clue": "Geographic dividing line reached by ousted leader Sheikh Hasina",
+      "topic": "current_affairs",
       "source": {
-        "title": "Women’s transfer window January 2027: all deals from world’s top six leagues",
-        "url": "https://www.theguardian.com/football/ng-interactive/2026/dec/28/womens-transfer-window-january-2027-all-deals-from-worlds-top-six-leagues",
+        "title": "Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh",
+        "url": "https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 4,
-      "answer": "GOALS",
-      "clue": "Points scored in football or hockey in today's news: ___ of the year 2026: mazy dribbles, World Cup wonders and a 75-yard golazo",
+      "row": 5,
+      "col": 6,
+      "answer": "TEST",
+      "clue": "Five-day cricket match featuring David Bedingham's sparkling 182",
       "topic": "sports",
       "source": {
-        "title": "Goals of the year 2026: mazy dribbles, World Cup wonders and a 75-yard golazo",
-        "url": "https://www.theguardian.com/football/2026/dec/28/goals-of-the-year-2026-mazy-dribbles-world-cup-wonders-and-a-75-yard-golazo",
+        "title": "South Africa build 385-run lead over England on day three of second men’s cricket Test – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/28/south-africa-v-england-second-mens-cricket-test-day-three-live",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "LEAGUE",
+      "clue": "Top flight division currently living in the shadow of a major case",
+      "topic": "sports",
+      "source": {
+        "title": "Why does the Premier League season so far feel like a mess? | Jonathan Wilson",
+        "url": "https://www.theguardian.com/football/2026/dec/28/why-does-the-premier-league-season-feel-like-a-mess",
         "published_date": "2026-12-28"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WATER"
+          "word": "7A",
+          "guess": "TEST"
         },
         {
-          "word": "2D",
-          "guess": "SWARTE"
-        },
-        {
-          "word": "3A",
-          "guess": ""
-        },
-        {
-          "word": "4A",
-          "guess": "WORKERS"
+          "word": "8A",
+          "guess": "LEAGUE"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "TYRES"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "BITCOIN"
         },
         {
           "word": "6A",
-          "guess": "DEAL"
+          "guess": "BORDER"
         },
         {
-          "word": "7A",
-          "guess": "GOALS"
+          "word": "1A",
+          "guess": "CHIPS"
+        },
+        {
+          "word": "3D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WATER"
-        },
-        {
           "word": "2D",
-          "guess": "SWARTE"
+          "guess": "HEARTACHE"
         },
         {
-          "word": "3A",
-          "guess": "TWISTED"
-        },
-        {
-          "word": "4A",
-          "guess": "WORKERS"
-        },
-        {
-          "word": "4D",
-          "guess": ""
+          "word": "3D",
+          "guess": "ALBUM"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "BITCOIN"
         },
         {
-          "word": "6A",
-          "guess": "DEAL"
+          "word": "1A",
+          "guess": "CHIPS"
         },
         {
           "word": "7A",
-          "guess": "GOALS"
+          "guess": "TEST"
+        },
+        {
+          "word": "4D",
+          "guess": "TYRES"
+        },
+        {
+          "word": "6A",
+          "guess": "BORDER"
+        },
+        {
+          "word": "8A",
+          "guess": "LEAGUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 8
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "WATER"
-        },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "3A",
-          "guess": ""
-        },
-        {
-          "word": "4A",
-          "guess": "WORKERS"
-        },
-        {
-          "word": "4D",
-          "guess": "WAYS"
+          "word": "1A",
+          "guess": "CHIPS"
         },
         {
           "word": "5D",
-          "guess": "STARS"
+          "guess": "BITCOIN"
         },
         {
           "word": "6A",
-          "guess": "DEAL"
+          "guess": "BORDER"
+        },
+        {
+          "word": "8A",
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "GOALS"
+          "guess": "TEST"
+        },
+        {
+          "word": "3D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "2D",
+          "guess": "HEARTACHE"
+        },
+        {
+          "word": "4D",
+          "guess": "TYRES"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     }
   ]
 }

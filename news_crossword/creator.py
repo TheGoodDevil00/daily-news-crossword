@@ -1,258 +1,342 @@
-"""Puzzle creator that builds 9x9 8-word news crosswords according to CreatorPolicy."""
+"""LLM-powered Creator Agent that turns one day's news into a 9x9 8-word crossword."""
 from __future__ import annotations
 
 import hashlib
 import random
+import re
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .clue_generator import build_candidates_for_articles
-from .grid_builder import find_candidate_grids
-from .lexicon import content_tokens
-from .models import ClueCandidate, CreatorPolicy, NewsArticle, PlacedWord, TOPICS, WORD_COUNT
-from .news_fetcher import fetch_news_for_date
+from .grid_builder import solve_crossword
+from .llm_client import LLMClient
+from .models import (
+    ARTICLE_BODY_MAX_CHARS,
+    ClueCandidate,
+    CreatorPolicy,
+    NewsArticle,
+    PlacedWord,
+    TIERS,
+    TOPICS,
+    WORD_COUNT,
+)
+from .news_fetcher import fetch_news_for_date, select_daily_edition
+from .validation import is_clean_answer, is_clean_clue, word_in_text
+
+CREATOR_SYSTEM_PROMPT = """You are an expert daily-news mini-crossword editor (in the crisp style of the NYT Mini).
+Your job is to read today's verified news edition and propose a rich, diverse pool of candidate (answer, clue) entries
+that a combinatorial 9x9 grid solver will interlock into an enjoyable 8-word crossword.
+
+IMMUTABLE CRAFT RULES:
+1. Every answer MUST be a single uppercase A-Z word (3 to 9 letters, NO spaces, NO hyphens, NO digits) that appears
+   VERBATIM as a standalone word inside the cited article's title or description.
+2. ENJOYABLE, RECOGNIZABLE ANSWERS: Choose vivid everyday English nouns/verbs (e.g. TRAILER, WICKET, BUDGET, MERGER,
+   ALBUM, DERBY, STRIKE, MEDAL, SINGER, GOAL) or major headline figures/places.
+   NEVER choose obscure foreign words, minor interviewees, interviewees' relatives, or cryptic abbreviations.
+3. Every clue MUST be concise, crisp, family-friendly (NYT Mini newspaper tone), unambiguous, standalone crossword prose (5 to 14 words).
+   - Good examples:
+     - Answer: TRAILER | Clue: "Two-minute preview that broke a one-day viewing record"
+     - Answer: WICKET  | Clue: "It fell on the last ball to seal a one-run win"
+     - Answer: MERGER  | Clue: "Deal turning two rival airlines into one"
+   - STRICT GRAMMAR & PART-OF-SPEECH MATCH: The clue must directly define the exact word and match its part of speech and number (singular noun for singular noun, plural for plural, adjective for adjective). Never write a declarative news sentence that fails to define the answer (e.g., BAD: "Fleming criticised England's cricketers for lacking application" for BATTERS; GOOD: "England cricketers criticised by Stephen Fleming for lacking application").
+   - ZERO AMBIGUITY ON MULTI-WORD NAMES: Never clue one half of a two-word name (e.g., "Umber Finch") with a vague clue like "Name of the tool". Either specify "Second word of Anthropic's desktop-scanning tool" or choose a crisp unambiguous single-word concept instead.
+   - NO META-PHRASING OR OBSCURE BYLINES: NEVER use fill-in-the-blank underscores ("___"), "In today's news:", "Word for...", "Adjective used by...", "per headline", "per body", "per today's newsletter", truncated "..." snippets, or obscure journalist/columnist names.
+   - AVOID SAME-LENGTH DISTRACTOR OPENERS: Don't open a clue with a prominent word of the exact same length as the answer (e.g., avoid "Deluxe music collections..." for 6-letter ALBUMS or "Sydney squad..." for 6-letter SIXERS).
+4. ZERO ANSWER LEAK: The answer MUST NOT appear anywhere inside the clue (even inside another word or across adjacent words,
+   e.g. if the answer is NET, avoid both "internet" and "fine tuning").
+5. Respect the three clue tiers STRICTLY:
+   - "headline_accessible": Answer MUST appear in the HEADLINE, and the clue is anchored directly to the headline fact so any reader who skimmed today's headlines solves it cleanly.
+   - "bridge": Story appears in the headline; clue pairs a clean everyday definition with today's story context so full-beat readers solve it immediately and headline-skimmers solve it once 1-2 crossing letters appear.
+   - "beat_deep": Answer MUST NOT appear in the HEADLINE (strictly BODY-ONLY!). CRITICAL DICTIONARY-TEST RULE: a `beat_deep` clue MUST NOT be solvable from a generic dictionary definition alone!
+     * BAD beat_deep (NEVER do this — dictionary giveaways!): BREAKFAST ("Early morning meal shared over..."), TYRES ("Rubber wheel coverings that screeched..."), BOAT ("Small vessel used in a Channel crossing"), MISSILE ("Weapon launched in attacks on Havana"). Any reader solves these from general English without reading the article!
+     * GOOD beat_deep (true article-body specificity): specific people, clubs, nicknames, venues, policies, or non-synonymous body facts that ONLY a reader of the full article body knows, yet are 100% unambiguous once you read the body (e.g., CHIESA = "Liverpool forward whose scoring touch capped a wild comeback"; MADONNA = "Pop icon whose older records writers finally discovered in 2026"; CRAB = "Family nickname of Raúl Castro's grandson cited by Marco Rubio"; VAT = "UK tax lifted so Bayer could resume free early-access drugs").
+6. Prefer common interlocking letters (E, A, R, I, O, T, N, S, L) and lengths 4-7 so the 9x9 grid solver can cross them cleanly.
+7. Propose at most 2 candidates per article so the grid solver can build an 8-word puzzle from 8 DISTINCT news articles.
+
+Return ONLY a valid JSON object matching:
+{
+  "candidates": [
+    {
+      "article_id": "A01",
+      "answer": "WICKET",
+      "clue": "It fell on the last ball to seal a one-run win",
+      "tier": "headline_accessible",
+      "is_proper_noun": false,
+      "quality_score": 0.92
+    }
+  ]
+}"""
 
 
-def _slot_specs_from_policy(policy: CreatorPolicy) -> List[Tuple[str, bool, bool]]:
-    """Return 8 slot requirements: (topic, want_easy_bridge, want_headline_visible_for_non_sports)."""
-    specs: List[Tuple[str, bool, bool]] = []
-    # Normalize topic counts to sum to 8
-    counts = dict(policy.topic_targets)
-    total = sum(counts.values())
-    if total != WORD_COUNT:
-        diff = WORD_COUNT - total
-        counts["entertainment"] = max(0, counts.get("entertainment", 0) + diff)
+EDITORIAL_POLISH_SYSTEM_PROMPT = """You are a senior NYT Mini copy-editor reviewing 8 finished daily-news crossword clues BEFORE publication.
+Your job is ONLY to polish awkward, ambiguous, or ungrammatical clues while keeping every answer, fact, and difficulty tier intact.
 
-    topic_list: List[str] = []
-    for t in TOPICS:
-        topic_list.extend([t] * counts.get(t, 0))
-    topic_list = topic_list[:WORD_COUNT]
+CHECK EVERY CLUE FOR THESE 5 DEFECTS AND REWRITE IF NEEDED:
+1. GRAMMAR & PART-OF-SPEECH: Clue must directly define the answer with matching part of speech and singular/plural form. Never leave a full declarative sentence that doesn't define the answer (e.g. fix "Fleming criticised England's cricketers..." -> "England cricketers criticised by Fleming for lacking application"; fix "British ones..." for PUBLIC -> "British populace that forecast 2026 almost flawlessly").
+2. MULTI-WORD AMBIGUITY: If the source article names a two-word term (e.g. "Umber Finch") and the answer is only one of those words, explicitly specify "First word of..." or "Second word of..." so a reader never guesses the other word.
+3. NO META-PHRASING / OBSCURE BYLINES: Remove "Word for...", "Adjective used by...", "per headline", "per body", "per today's newsletter", or obscure columnist names; replace with crisp news phrasing.
+4. PRESERVE DIFFICULTY TIER & DICTIONARY-TEST RULE:
+   - For "beat_deep" clues: keep the clue anchored to a BODY-only detail so someone who read the body solves it unmistakably, while someone who ONLY saw the headline CANNOT solve it via a generic dictionary synonym (never turn a beat_deep clue into a plain definition like "Early morning meal..." or "Small vessel...").
+   - For "headline_accessible" clues: keep the clue crisp and unmistakably tied to the headline.
+5. ZERO ANSWER LEAK, PG TONE & NO DISTRACTOR OPENERS: The answer MUST NOT appear anywhere inside the clue (even across word boundaries). Keep clues newspaper-clean (NYT Mini tone) and avoid putting a prominent same-length distractor word (like a person's 5-letter first name for a 5-letter surname) in the clue. Keep clues 5-14 words.
 
-    # Decide which slots should be easy general-lexicon bridges
-    # Prefer distributing easy bridges across topics so every persona gets cross-topic footholds
-    easy_slots = set()
-    easy_needed = max(0, min(WORD_COUNT, policy.easy_bridge_target))
-    by_topic_idxs: Dict[str, List[int]] = {t: [] for t in TOPICS}
-    for i, t in enumerate(topic_list):
-        by_topic_idxs[t].append(i)
-
-    # Round-robin across topics so easy bridges aren't all in one topic
-    order_topics = ["sports", "entertainment", "current_affairs", "other"]
-    ptr = 0
-    while len(easy_slots) < easy_needed and ptr < 32:
-        t = order_topics[ptr % len(order_topics)]
-        for idx in by_topic_idxs[t]:
-            if idx not in easy_slots:
-                easy_slots.add(idx)
-                break
-        ptr += 1
-
-    # Decide which non-sports slots should be headline-visible (solvable by sports_fan)
-    non_sports_idxs = [i for i, t in enumerate(topic_list) if t != "sports"]
-    # Easy slots that are in headlines naturally count; prioritize easy slots first, then others
-    non_sports_sorted = sorted(non_sports_idxs, key=lambda i: (0 if i in easy_slots else 1, i))
-    headline_slots = set(non_sports_sorted[: max(0, min(len(non_sports_idxs), policy.non_sports_headline_target))])
-
-    for i, t in enumerate(topic_list):
-        specs.append((t, i in easy_slots, i in headline_slots))
-    return specs
+If a clue is already sharp, grammatical, unambiguous, and matches its tier, return it unchanged.
+Return ONLY valid JSON:
+{
+  "clues": [
+    {"id": "1A", "clue": "Polished crisp clue"}
+  ]
+}"""
 
 
-def _rank_candidates_for_slot(
-    candidates: List[ClueCandidate],
-    topic: str,
-    want_easy: bool,
-    want_headline: bool,
+def _visible_article_text(art: NewsArticle) -> str:
+    body = art.description[:ARTICLE_BODY_MAX_CHARS].strip() if art.description else ""
+    if body and body.lower() != art.title.lower():
+        return f"{art.title}. {body}"
+    return art.title
+
+
+def _format_edition_for_creator(articles: Sequence[NewsArticle]) -> str:
+    lines: List[str] = []
+    for art in articles:
+        body = art.description[:ARTICLE_BODY_MAX_CHARS].strip() if art.description else ""
+        if body and body.lower() != art.title.lower():
+            lines.append(
+                f"[{art.article_id}] ({art.topic}) HEADLINE: {art.title}\n"
+                f"    BODY: {body}"
+            )
+        else:
+            lines.append(f"[{art.article_id}] ({art.topic}) HEADLINE: {art.title}")
+    return "\n".join(lines)
+
+
+def _format_creator_user_prompt(
+    news_date: str,
+    articles: Sequence[NewsArticle],
     policy: CreatorPolicy,
+    target_counts: Dict[str, int],
+    extra_note: str = "",
+) -> str:
+    guidelines_md = "\n".join(f"- {g}" for g in policy.editorial_guidelines)
+    spec_desc = (
+        "broad and approachable"
+        if policy.clue_specificity < 0.35
+        else "moderately specific to today's stories"
+        if policy.clue_specificity < 0.65
+        else "tightly anchored to specific news facts rather than generic dictionary definitions"
+    )
+    total_requested = sum(target_counts.values())
+    prompt = f"""Date: {news_date}
+
+ACTIVE CREATOR POLICY (learned through Round {policy.round_num}):
+- Final puzzle topic targets (8 words): {policy.topic_targets}
+- Final puzzle tier targets (8 words): {policy.tier_targets}
+- Clue specificity level: {policy.clue_specificity:.2f} ({spec_desc})
+- Max proper nouns in final 8-word puzzle: {policy.max_proper_nouns}
+
+ACTIVE EDITORIAL GUIDELINES (follow every rule carefully):
+{guidelines_md}
+
+CANDIDATE POOL REQUEST:
+Generate {total_requested} verified candidates distributed approximately as:
+- sports: {target_counts.get('sports', 0)}
+- entertainment: {target_counts.get('entertainment', 0)}
+- current_affairs: {target_counts.get('current_affairs', 0)}
+- other: {target_counts.get('other', 0)}
+
+Within each requested beat topic, include a healthy spread of "headline_accessible", "bridge", and "beat_deep" candidates
+(proportional to tier targets {policy.tier_targets}). Remember: for "beat_deep", draw the clue detail from BODY (not HEADLINE)!
+{extra_note}
+
+TODAY'S VERIFIED NEWS EDITION ({len(articles)} articles):
+{_format_edition_for_creator(articles)}
+"""
+    return prompt
+
+
+def _verify_candidates(
+    raw_items: Any,
+    articles_by_id: Dict[str, NewsArticle],
 ) -> List[ClueCandidate]:
-    """Rank all ClueCandidates by suitability for a specific slot specification."""
-    scored: List[Tuple[float, ClueCandidate]] = []
-    for c in candidates:
-        ctx_overlap = len(content_tokens(c.clue) & content_tokens(c.article.full_text))
-        if ctx_overlap < policy.min_in_scope_overlap:
+    """Programmatically verify every LLM candidate for grounding, format, and zero leaks."""
+    if not isinstance(raw_items, list):
+        return []
+
+    verified: List[ClueCandidate] = []
+    seen_pairs: set[Tuple[str, str]] = set()
+
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        aid = str(item.get("article_id", "")).strip()
+        art = articles_by_id.get(aid)
+        if art is None:
             continue
 
-        score = c.salience
-        if c.topic == topic:
-            score += 10.0
-        else:
-            score -= 6.0  # fallback only if exact topic lacks packable words
+        raw_ans = re.sub(r"[^A-Za-z]", "", str(item.get("answer", ""))).upper()
+        if not is_clean_answer(raw_ans):
+            continue
 
-        if want_easy:
-            if c.difficulty == "easy" and c.in_lexicon:
-                score += 6.0
-            elif c.in_lexicon:
-                score += 2.0
-            else:
-                score -= 3.0
-        else:
-            if c.difficulty == "easy":
-                score -= 2.5
+        # Must appear verbatim within the exact text window visible to in-beat players
+        if not word_in_text(raw_ans, _visible_article_text(art)):
+            continue
 
-        if topic != "sports":
-            if want_headline:
-                if c.in_headline and c.uses_headline_context:
-                    score += 4.5
-                elif c.in_headline:
-                    score += 1.5
-                else:
-                    score -= 3.0
-            else:
-                # Prefer body-only or hard body-anchored clues so sports_fan doesn't sweep all 8
-                if not c.in_headline:
-                    score += 4.5
-                elif not c.uses_headline_context:
-                    score += 3.0
-                else:
-                    score -= 2.0
-                if not want_easy and c.in_lexicon:
-                    score -= 3.5
+        clue = re.sub(r"\s+", " ", str(item.get("clue", ""))).strip().strip('"')
+        if not is_clean_clue(clue, raw_ans):
+            continue
 
-        # Prefer mid-length words (4..7) that intersect cleanly on a 9x9 grid
-        if 4 <= len(c.answer) <= 7:
-            score += 1.0
+        tier = str(item.get("tier", "bridge")).strip().lower()
+        if tier not in TIERS:
+            tier = "bridge"
 
-        scored.append((score, c))
+        has_rich_body = bool(
+            art.description
+            and len(art.description) >= 140
+            and art.description.lower() != art.title.lower()
+        )
+        in_headline = word_in_text(raw_ans, art.title)
 
-    scored.sort(key=lambda x: (x[0], x[1].answer), reverse=True)
-    # Deduplicate by answer keeping highest-scoring clue variant per slot
-    out: List[ClueCandidate] = []
-    seen_ans = set()
-    for _, c in scored:
-        if c.answer not in seen_ans:
-            seen_ans.add(c.answer)
-            out.append(c)
-    return out
+        # Strictly enforce honest tier labels relative to headline vs article body
+        if tier == "beat_deep" and (not has_rich_body or in_headline):
+            tier = "bridge"
+        if tier == "headline_accessible" and not in_headline:
+            tier = "bridge"
 
+        is_proper = bool(item.get("is_proper_noun", False))
+        try:
+            q_score = max(0.1, min(1.0, float(item.get("quality_score", 0.8))))
+        except (TypeError, ValueError):
+            q_score = 0.8
 
-def _score_grid(
-    grid: List[str],
-    placed: List[PlacedWord],
-    policy: CreatorPolicy,
-) -> float:
-    """Evaluate a valid grid against CreatorPolicy (without running Player)."""
-    score = 0.0
+        key = (raw_ans, tier)
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
 
-    # 1. Topic match
-    actual_topics = {t: sum(1 for w in placed if w.topic == t) for t in TOPICS}
-    for t in TOPICS:
-        score -= 4.0 * abs(actual_topics[t] - policy.topic_targets.get(t, 0))
-
-    # 2. Easy bridge count match
-    actual_easy = sum(1 for w in placed if w.difficulty == "easy" and w.in_lexicon)
-    score -= 2.5 * abs(actual_easy - policy.easy_bridge_target)
-
-    # 3. Non-sports headline visibility match
-    actual_non_sports_hl = sum(
-        1 for w in placed
-        if w.topic != "sports" and w.in_headline and w.uses_headline_context
-    )
-    score -= 2.5 * abs(actual_non_sports_hl - policy.non_sports_headline_target)
-
-    # 4. Crossing density (intersections per word)
-    letter_usage = [[0] * 9 for _ in range(9)]
-    for w in placed:
-        dr, dc = (0, 1) if w.direction == "across" else (1, 0)
-        for i in range(len(w.answer)):
-            letter_usage[w.row - 1 + i * dr][w.col - 1 + i * dc] += 1
-    total_crossings = sum(1 for r in range(9) for c in range(9) if letter_usage[r][c] >= 2)
-    score += policy.prefer_crossings * total_crossings
-
-    # 5. Streak guard for sports_fan (only if enabled in policy)
-    if policy.streak_guard_enabled:
-        likely_sports_solves = []
-        for w in placed:
-            accessible = (
-                w.topic == "sports"
-                or (w.in_headline and w.uses_headline_context)
-                or (w.difficulty == "easy" and w.in_lexicon)
+        verified.append(
+            ClueCandidate(
+                answer=raw_ans,
+                clue=clue,
+                topic=art.topic,
+                article=art,
+                tier=tier,
+                is_proper_noun=is_proper,
+                quality_score=q_score,
+                in_headline=in_headline,
             )
-            likely_sports_solves.append(accessible)
+        )
 
-        # Check if 3 consecutive False appear before 5 True have landed
-        streak = 0
-        solves_before_fail = 0
-        failed_early = False
-        for ok in likely_sports_solves:
-            if ok:
-                solves_before_fail += 1
-                streak = 0
-            else:
-                streak += 1
-                if streak >= 3 and solves_before_fail < 5:
-                    failed_early = True
-                    break
-        if failed_early:
-            score -= 60.0
-        else:
-            score += 12.0
-        # Extra bonus for having an accessible word in slot 1 & slot 2
-        if likely_sports_solves[0]:
-            score += 3.0
-        if likely_sports_solves[1]:
-            score += 2.0
+    # Deduplicate same answer keeping highest quality (or matching preferred tier diversity)
+    by_ans: Dict[str, ClueCandidate] = {}
+    for c in sorted(verified, key=lambda x: x.quality_score, reverse=True):
+        if c.answer not in by_ans:
+            by_ans[c.answer] = c
+    return list(by_ans.values())
 
-    return score
+
+def _desired_pool_counts(policy: CreatorPolicy) -> Dict[str, int]:
+    """Request ~4-5x candidates per active topic so the 9x9 grid solver has rich intersections."""
+    counts: Dict[str, int] = {}
+    for t in TOPICS:
+        tgt = policy.topic_targets.get(t, 0)
+        counts[t] = max(tgt * 5, 4) if tgt > 0 else 2
+    return counts
 
 
 def create_puzzle(
     news_date: str,
     puzzle_id: str,
     policy: CreatorPolicy,
+    llm: LLMClient,
     cache_dir: Optional[Path] = None,
     refresh_news: bool = False,
 ) -> Tuple[Dict[str, object], List[PlacedWord], List[NewsArticle]]:
-    """Build a valid 9x9 8-word puzzle for `news_date` following `policy`."""
-    articles = fetch_news_for_date(news_date, cache_dir=cache_dir, refresh=refresh_news)
-    all_candidates = build_candidates_for_articles(articles)
-    if len(all_candidates) < 20:
-        raise RuntimeError(f"Insufficient clue candidates ({len(all_candidates)}) for {news_date}")
+    """Build a valid 9x9 8-word daily-news puzzle following `policy`."""
+    policy = policy.normalized()
+    all_articles = fetch_news_for_date(news_date, cache_dir=cache_dir, refresh=refresh_news)
+    daily_edition = select_daily_edition(all_articles)
+    articles_by_id = {a.article_id: a for a in daily_edition}
 
-    specs = _slot_specs_from_policy(policy)
-    slot_pools = [
-        _rank_candidates_for_slot(all_candidates, topic, want_easy, want_hl, policy)[:25]
-        for topic, want_easy, want_hl in specs
-    ]
+    pool_counts = _desired_pool_counts(policy)
+    user_prompt = _format_creator_user_prompt(news_date, daily_edition, policy, pool_counts)
 
-    # Seed deterministically from news_date + round_num so runs are reproducible
+    resp = llm.generate_json(
+        role="creator",
+        system_prompt=CREATOR_SYSTEM_PROMPT,
+        user_prompt=user_prompt,
+        temperature=0.35,
+        max_tokens=4096,
+    )
+    candidates = _verify_candidates(
+        resp.get("candidates", []) if isinstance(resp, dict) else resp,
+        articles_by_id,
+    )
+
+    # Replenish if any active topic OR required tier (especially true body-only beat_deep) is thin
+    deficits: Dict[str, int] = {}
+    for t in TOPICS:
+        need = policy.topic_targets.get(t, 0)
+        have = sum(1 for c in candidates if c.topic == t)
+        if need > 0 and have < need + 4:
+            deficits[t] = max(6, (need + 5) - have)
+
+    need_deep = policy.tier_targets.get("beat_deep", 0)
+    have_deep = sum(1 for c in candidates if c.tier == "beat_deep")
+    deep_deficit = max(0, (need_deep + 4) - have_deep) if need_deep > 0 else 0
+
+    need_hl = policy.tier_targets.get("headline_accessible", 0)
+    have_hl = sum(1 for c in candidates if c.tier == "headline_accessible")
+    hl_deficit = max(0, (need_hl + 3) - have_hl) if need_hl > 0 else 0
+
+    if deficits or deep_deficit > 0 or hl_deficit > 0 or len(candidates) < 24:
+        if not deficits:
+            deficits = {t: 5 for t in TOPICS if policy.topic_targets.get(t, 0) > 0}
+        existing_ans = sorted({c.answer for c in candidates})
+        tier_notes: List[str] = []
+        if deep_deficit > 0:
+            tier_notes.append(
+                f"URGENT: We need at least {deep_deficit} more TRUE 'beat_deep' candidates across active beats "
+                f"(answer MUST appear in BODY and MUST NOT appear in HEADLINE, from articles with full BODY text)."
+            )
+        if hl_deficit > 0:
+            tier_notes.append(
+                f"Also include at least {hl_deficit} crisp 'headline_accessible' candidates whose answer appears verbatim in HEADLINE."
+            )
+        extra_note = (
+            f"\nREPLENISHMENT PASS: Do NOT repeat these answers: {', '.join(existing_ans[:45])}. "
+            + " ".join(tier_notes)
+            + " Prioritize short-to-medium (4-7 letter) vivid words with common vowels/consonants (A,E,I,O,R,S,T,N,L) "
+            f"for clean 9x9 grid intersections."
+        )
+        rep_prompt = _format_creator_user_prompt(
+            news_date, daily_edition, policy, deficits, extra_note=extra_note
+        )
+        rep_resp = llm.generate_json(
+            role="creator",
+            system_prompt=CREATOR_SYSTEM_PROMPT,
+            user_prompt=rep_prompt,
+            temperature=0.45,
+            max_tokens=3072,
+        )
+        extra_cands = _verify_candidates(
+            rep_resp.get("candidates", []) if isinstance(rep_resp, dict) else rep_resp,
+            articles_by_id,
+        )
+        existing_set = {c.answer for c in candidates}
+        for c in extra_cands:
+            if c.answer not in existing_set:
+                candidates.append(c)
+                existing_set.add(c.answer)
+
+    if len(candidates) < WORD_COUNT:
+        raise RuntimeError(
+            f"Insufficient verified clue candidates ({len(candidates)}) for {news_date}"
+        )
+
     seed_bytes = hashlib.sha256(f"{news_date}:{puzzle_id}:{policy.round_num}".encode()).digest()
     rng = random.Random(int.from_bytes(seed_bytes[:8], "big"))
 
-    grids = find_candidate_grids(
-        slot_pools,
-        rng=rng,
-        max_solutions=16,
-        steps_per_restart=450,
-        restarts=60,
-    )
-
-    # Fallback: relax slot pools to top general candidates if strict topic pools didn't pack
-    if not grids:
-        fallback_pool = sorted(all_candidates, key=lambda c: c.salience, reverse=True)
-        dedup_fb: List[ClueCandidate] = []
-        seen_a = set()
-        for c in fallback_pool:
-            if c.answer not in seen_a:
-                seen_a.add(c.answer)
-                dedup_fb.append(c)
-        relaxed_pools = [
-            (pool + dedup_fb[:30])[:35] for pool in slot_pools
-        ]
-        grids = find_candidate_grids(
-            relaxed_pools,
-            rng=rng,
-            max_solutions=10,
-            steps_per_restart=600,
-            restarts=60,
-        )
-
-    if not grids:
-        raise RuntimeError(f"Failed to pack an 8-word 9x9 grid for {news_date}")
-
-    best_grid, best_placed = max(
-        grids,
-        key=lambda gp: _score_grid(gp[0], gp[1], policy),
-    )
+    best_grid, best_placed = solve_crossword(candidates, policy, rng)
+    best_placed = _polish_placed_clues(best_placed, daily_edition, llm)
 
     puzzle_dict: Dict[str, object] = {
         "puzzle_id": puzzle_id,
@@ -261,4 +345,55 @@ def create_puzzle(
         "words": [w.to_json_dict() for w in best_placed],
         "plays": [],
     }
-    return puzzle_dict, best_placed, articles
+    return puzzle_dict, best_placed, daily_edition
+
+
+def _polish_placed_clues(
+    placed: List[PlacedWord],
+    articles: Sequence[NewsArticle],
+    llm: LLMClient,
+) -> List[PlacedWord]:
+    """Run a single copy-edit pass on the 8 selected clues to eliminate awkward or ambiguous phrasing."""
+    by_url = {a.url: a for a in articles}
+    items: List[str] = []
+    for w in placed:
+        art = by_url.get(w.source.get("url", ""))
+        title = art.title if art else w.source.get("title", "")
+        body = (art.description[:ARTICLE_BODY_MAX_CHARS].strip() if art and art.description else "")
+        items.append(
+            f"- {w.id} | answer={w.answer} ({len(w.answer)} letters) | topic={w.topic} | tier={w.tier} | "
+            f"in_headline={w.in_headline}\n"
+            f"  DRAFT CLUE: {w.clue}\n"
+            f"  HEADLINE: {title}\n"
+            f"  BODY: {body}"
+        )
+    user_prompt = (
+        "Review and polish these 8 daily-news crossword clues for grammar, part-of-speech alignment, "
+        "unambiguity, and crisp NYT-Mini readability while strictly preserving each word's tier:\n\n"
+        + "\n".join(items)
+    )
+    try:
+        resp = llm.generate_json(
+            role="creator",
+            system_prompt=EDITORIAL_POLISH_SYSTEM_PROMPT,
+            user_prompt=user_prompt,
+            temperature=0.15,
+            max_tokens=1536,
+        )
+    except Exception:
+        return placed
+
+    raw_clues = resp.get("clues") if isinstance(resp, dict) else None
+    if not isinstance(raw_clues, list):
+        return placed
+
+    updates: Dict[str, str] = {}
+    for row in raw_clues:
+        if isinstance(row, dict) and row.get("id") and row.get("clue"):
+            updates[str(row["id"]).strip().upper()] = re.sub(r"\s+", " ", str(row["clue"])).strip().strip('"')
+
+    for w in placed:
+        new_clue = updates.get(w.id)
+        if new_clue and is_clean_clue(new_clue, w.answer):
+            w.clue = new_clue
+    return placed
