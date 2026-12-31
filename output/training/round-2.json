@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-24",
+  "grid": [
+    "#####F###",
+    "#####I###",
+    "###S#L###",
+    "##SEEMED#",
+    "#G#R###R#",
+    "#O#V##WAR",
+    "VAPES##W#",
+    "#L#######",
+    "OSCAR####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "FILM",
+      "clue": "In today's entertainment coverage: The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the ___",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film",
+        "url": "https://www.theguardian.com/books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "SERVE",
+      "clue": "In today's entertainment coverage: ‘Artificial’ Review: To ___ Man",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Artificial’ Review: To Serve Man",
+        "url": "https://www.nytimes.com/2026/12/24/movies/artificial-review-andrew-garfield.html",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "SEEMED",
+      "clue": "In today's news: ...Oxford University Research Archive website went down in 2022, all signs ___ to point to a cyber-attack.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
+        "url": "https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "DRAW",
+      "clue": "Tied result or pull audience interest in today's news: Premier League: Brighton thrashes Fulham and Liverpool unhappy after ___ at Hull - couriernews.com",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League: Brighton thrashes Fulham and Liverpool unhappy after draw at Hull - couriernews.com",
+        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZHg2MklCNnB3bmtpTjA0WklCUE5lRWwxWEZ0akItSWxqY0VlUjBWQ0dFZF92cmJabmdtSzU3azZMZ0hNV3VvRVJrelRVQUw4NFY2N3hCcnRZb3g0QTlHd2NHNlloY1lKNnVDMzhieXM0OF8wNXlyczcwWUl1c05HUW9FcDcxOVpNNWpRa1UwVGdmYlNRaDlYY01EY2hOQ29RRV80ejJ0Tld2T3ppdF9VNU1sYWJMbGNhSmxNOExnTy0wcWNDSnZ4elpDNEFnM0o0cTFfS2xGd2tjQlFjcnl4OWozd3NPbk1kZjk5a2FPTDhGZWdYQkJBVmtvM3FCYmc?oc=5",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "GOALS",
+      "clue": "In today's sports news: Gallery: Haaland's 100 Premier League ___ in 100 photos",
+      "topic": "sports",
+      "source": {
+        "title": "Gallery: Haaland's 100 Premier League goals in 100 photos",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNLWpNRTl2Z0xzWDJsQXE1dnBBUXdoekh0Y0JncHVINWVzSTlhdU0yWkhwbjRCclBadlBuYXVGSDJkTkZzVWU5bTM4MjJwYjBCc2hsYllid0Z4N0RZbVRkMmg5N05GLTVuRjNYcmswdGJfSnpGLW5kMi05aGs3NGhRTl9jblZSeGxkbDNrSHkyYzBMeWpOcUFFSnZIeC16Q0NVeHJJ?oc=5",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 7,
+      "answer": "WAR",
+      "clue": "In today's news: Western oil firms’ profits likely to top $200bn this year amid Iran ___",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
+        "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "VAPES",
+      "clue": "In today's news: Imperial Brands, which owns Davidoff cigarettes and Blu ___, would be the latest big UK company to leave the FTSE 100.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+        "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "OSCAR",
+      "clue": "Academy Award statuette in cinema in today's news: How Box Office Helps (or Hurts) ___ Prospects",
+      "topic": "entertainment",
+      "source": {
+        "title": "How Box Office Helps (or Hurts) Oscar Prospects",
+        "url": "https://www.nytimes.com/2026/12/24/movies/oscars-box-office-project-hail-mary-you-can-see-everything-oddyssee.html",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "FILM"
+        },
+        {
+          "word": "2D",
+          "guess": "SERVE"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "DRAW"
+        },
+        {
+          "word": "5D",
+          "guess": "GOALS"
+        },
+        {
+          "word": "6A",
+          "guess": "WAR"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "OSCAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "FILM"
+        },
+        {
+          "word": "2D",
+          "guess": "SERVE"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "DRAW"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "OSCAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "SEEMED"
+        },
+        {
+          "word": "4D",
+          "guess": "DRAW"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "WAR"
+        },
+        {
+          "word": "7A",
+          "guess": "VAPES"
+        },
+        {
+          "word": "8A",
+          "guess": "OSCAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

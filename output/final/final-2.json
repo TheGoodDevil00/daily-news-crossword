@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-29",
+  "grid": [
+    "#####DRAW",
+    "####D##R#",
+    "###DEBUT#",
+    "##F#B#N##",
+    "#VIRTUAL#",
+    "##N###B##",
+    "##A###L##",
+    "WELFARE##",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 6,
+      "answer": "DRAW",
+      "clue": "Tied result or pull audience interest in today's news: Everton left to rue missed chances in goalless ___ against Man City",
+      "topic": "sports",
+      "source": {
+        "title": "Everton left to rue missed chances in goalless draw against Man City",
+        "url": "https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "ART",
+      "clue": "In today's entertainment coverage: Venice’s ‘___ Olympics’ Ended in November. Why Are America’s Sculptures Still There?",
+      "topic": "entertainment",
+      "source": {
+        "title": "Venice’s ‘Art Olympics’ Ended in November. Why Are America’s Sculptures Still There?",
+        "url": "https://www.nytimes.com/2026/12/29/arts/venice-biennale-sculptures-return-us-pavilion.html",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "DEBT",
+      "clue": "Financial obligation owed to creditors in today's news: Cost of living increases ___ concerns",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cost of living increases debt concerns",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "DEBUT",
+      "clue": "First public release or appearance in today's news: Compensation by Augustine Cerf review – a savagely funny ___ about surrogacy",
+      "topic": "entertainment",
+      "source": {
+        "title": "Compensation by Augustine Cerf review – a savagely funny debut about surrogacy",
+        "url": "https://www.theguardian.com/books/2026/dec/29/compensation-by-augustine-cerf-review-a-savagely-funny-debut-about-surrogacy",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "UNABLE",
+      "clue": "In today's entertainment coverage: What all these horrible experiences have in common – waking up ___ to move, menaced by shadowy figures – is these days usually understood through the...",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Phantom Mind by Baland Jalal review – the science of nightmares",
+        "url": "https://www.theguardian.com/books/2026/dec/29/the-phantom-mind-by-baland-jalal-review-the-science-of-nightmares",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "FINAL",
+      "clue": "Concluding match or last stage in today's news: Dogged Steve Smith helps Australia retain hope heading into ___ day of third NZ Test",
+      "topic": "sports",
+      "source": {
+        "title": "Dogged Steve Smith helps Australia retain hope heading into final day of third NZ Test",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/australia-new-zealand-third-test-boxing-day-four-report",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "VIRTUAL",
+      "clue": "In today's news: (In my real life, Strava has sat abandoned for weeks.) I’ve also spent significant time with my ___ binoculars out, trying to spot birds.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "I thought GTA VI would make me a criminal mastermind, not a birdwatcher | Harriet Mogie",
+        "url": "https://www.theguardian.com/games/2026/dec/29/grand-theft-auto-gta-vi-birds-wildlife",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "WELFARE",
+      "clue": "In today's news: We are the luckiest, born into Labour’s great reforming ___ state, with the NHS created for us, universal secondary schooling, new universities, 30 new...",
+      "topic": "current_affairs",
+      "source": {
+        "title": "As I turn 80, I despair of my generation. But I have real hope for the next | Polly Toynbee",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/29/80-generation-hope-had-it-all-wealth-health-polly-toynbee",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "2D",
+          "guess": "ART"
+        },
+        {
+          "word": "3D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "FINAL"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "2D",
+          "guess": "ART"
+        },
+        {
+          "word": "3D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "5D",
+          "guess": "UNABLE"
+        },
+        {
+          "word": "6D",
+          "guess": "FINAL"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "COLLEGE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "DEBUT"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "FINAL"
+        },
+        {
+          "word": "7A",
+          "guess": "VIRTUAL"
+        },
+        {
+          "word": "8A",
+          "guess": "WELFARE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

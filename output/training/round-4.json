@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#########",
+    "##C######",
+    "DRAW#W#U#",
+    "##T##R#S#",
+    "##C##I#E#",
+    "#THEATER#",
+    "#I###I#S#",
+    "#C###N###",
+    "FEAR#GOAL"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "CATCH",
+      "clue": "In today's entertainment coverage: Minnie Driver Lives to ___ Some Waves",
+      "topic": "entertainment",
+      "source": {
+        "title": "Minnie Driver Lives to Catch Some Waves",
+        "url": "https://www.nytimes.com/2026/12/26/arts/television/minnie-driver-emily-in-paris.html",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DRAW",
+      "clue": "Tied result or pull audience interest in today's news: Premier League recap: Liverpool settle for ___ at Hull; Spurs best Bournemouth",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League recap: Liverpool settle for draw at Hull; Spurs best Bournemouth",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcmFlWEJjZndEYmh4cThkeHVyOWNYZXdyMndZRTVXdUQzczl3a3c0Y3Y3M1Y2a2tGYmFwQmlBZDBBeGJ4bTBkNFpLTi1KMldlNGpvSnVJS0FNUVI5LW1vQnpXS1BVSEtCdWFuVmpwVW02R3NuU29wNmtoOEswNlRURjZhTGU2dGhHSndZNmNmTEItOVEzX1RFSlRpbHVnUEFnMGtqRWJUV1FDUG8xbVN2N0dzcm1VS3diQWRFcWN6QzJGUQ?oc=5",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "WRITING",
+      "clue": "In today's entertainment coverage: Jee Choong says the experience of ___ music for the world-famous game has been \"overwhelming\".",
+      "topic": "entertainment",
+      "source": {
+        "title": "From call centre to composing music for Minecraft",
+        "url": "https://www.bbc.co.uk/news/articles/cwm2jjzd2yyjo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "USERS",
+      "clue": "In today's news: ...cost of policing to the terrible health outcomes for a growing number of ___, the trade is corrosive and undermines many of Andy Burnham’s goals in the...",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head on",
+        "url": "https://www.theguardian.com/business/2026/dec/26/drugs-britain-economy-burnham-10-year-plan",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "THEATER",
+      "clue": "In today's entertainment coverage: 6 Podcasts for ___ Fans",
+      "topic": "entertainment",
+      "source": {
+        "title": "6 Podcasts for Theater Fans",
+        "url": "https://www.nytimes.com/2026/12/26/arts/podcasts-theater-shakespeare-sondheim.html",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "TICE",
+      "clue": "In today's news: Gongs also go to Chris Philp for gallantry, Richard ___ for romance and The Donald for peacemaking We are already well into awards season.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards | John Crace",
+        "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "FEAR",
+      "clue": "Anxiety over an expected threat in today's news: German voice actors who ___ being dubbed out of existence by AI",
+      "topic": "current_affairs",
+      "source": {
+        "title": "German voice actors who fear being dubbed out of existence by AI",
+        "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "GOAL",
+      "clue": "Score into the opponent's net in today's news: Jackson's finish and gift of an own ___ take Villa fifth",
+      "topic": "sports",
+      "source": {
+        "title": "Jackson's finish and gift of an own goal take Villa fifth",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdkVhQTNTU1llVkdyd3Z1b19wY2xha2hSYldKRFk2U1NIY3lOXzN5Z05MQWpRX1RhaUpqVUFhUDNMblFDeTVIUlFQRlJpRVZUZ3BTVFRaWURTZFNRUmhKaTFtN1RaeE1hUmN6eUNEWWxoaHFuM205TkN4LWJPSVpxLW5DYWZwbjI4V2dEMUlCZUJqTmlxZUl6X21nMlFQUVJzSWJvYw?oc=5",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CATCH"
+        },
+        {
+          "word": "2A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "THEATER"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "FEAR"
+        },
+        {
+          "word": "7A",
+          "guess": "GOAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CATCH"
+        },
+        {
+          "word": "2A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "3D",
+          "guess": "WRITING"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "THEATER"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "FEAR"
+        },
+        {
+          "word": "7A",
+          "guess": "GOAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": "DRAW"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "USERS"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "TICE"
+        },
+        {
+          "word": "6A",
+          "guess": "FEAR"
+        },
+        {
+          "word": "7A",
+          "guess": "GOAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

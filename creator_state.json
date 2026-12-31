@@ -1,0 +1,16 @@
+{
+  "round_num": 5,
+  "topic_targets": {
+    "sports": 2,
+    "entertainment": 3,
+    "current_affairs": 3,
+    "other": 0
+  },
+  "easy_bridge_target": 4,
+  "non_sports_headline_target": 3,
+  "min_in_scope_overlap": 3,
+  "streak_guard_enabled": true,
+  "prefer_crossings": 0.9,
+  "prefer_body_clues_for_hard": true,
+  "allow_other_topic": false
+}

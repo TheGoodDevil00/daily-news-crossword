@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-23",
+  "grid": [
+    "######F##",
+    "##SULLIED",
+    "##O#A#N#E",
+    "##U#U#A#B",
+    "##T#N#L#U",
+    "#SHOCK##T",
+    "#T##H####",
+    "#A#######",
+    "TRACKER##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "FINAL",
+      "clue": "In today's sports news: Liverpool's ___ Premier League position predicted as Man Utd handed humiliating verdict - NewsBreak: Local News & Alerts",
+      "topic": "sports",
+      "source": {
+        "title": "Liverpool's final Premier League position predicted as Man Utd handed humiliating verdict - NewsBreak: Local News & Alerts",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPd3IwUEpFbVJiemdZNUktSzdTQVFnSVA5MHJLX09vRmhHWFl3ZUZzSXptVTFpTDFPMlJPcG1SZ3hPR041TkYzckI2cElaRm43dGxqc3F4V1R4THJRSkx6UUZrV2FxVUlpMGRKOWRCN0N5RHNLQi1UNGV1Wm1TZ1BuUnJ2UnFXNkRWNmNGd25lVVI4U0xDekc1LTB2cURNRHkwMnJQM3dFZjEtMlVDc0UyaURfdXZ5c2szaWxvd0RpeVB3UVNkekh0eFB5R3FOdldPT1Zzb3ZRX0RmNDI1UnRpNTA4WjVFZw?oc=5",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "SULLIED",
+      "clue": "In today's headlines: Time to take a stand Right, we need to talk about your mum’s festive vol-au-vent because they’ve been ___.",
+      "topic": "other",
+      "source": {
+        "title": "Step away from the vol-au-vent! Why I say you should rethink smoked salmon this Christmas | Cody Dahler",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/23/smoked-salmon-fish-christmas-factory-farm-chemicals",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SOUTH",
+      "clue": "In today's headlines: ..., a vast code of life that edges out the previous record holder, the ___ American lungfish, with a still impressive 91bn.",
+      "topic": "other",
+      "source": {
+        "title": "Mistletoe claims world record for largest genome ever assembled",
+        "url": "https://www.theguardian.com/science/2026/dec/23/mistletoe-claims-the-world-record-for-largest-genome-ever-assembled",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "LAUNCH",
+      "clue": "In today's sports news: Georgia’s Three Public HBCUs Announce ___ of Club Women’s Flag Football with Support from the Arthur M. Blank Family Foundation, the Atlanta Falcons and...",
+      "topic": "sports",
+      "source": {
+        "title": "Georgia’s Three Public HBCUs Announce Launch of Club Women’s Flag Football with Support from the Arthur M. Blank Family Foundation, the Atlanta Falcons and the National Football League – The Savannah Tribune",
+        "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxONVRHNTFvR2Y5ZVpZcFFya0VPeUtyQUFnZW1kSHlUbDJuRy1LSjlXVnJmdWxXREl6MkZIZmFQcHJ4ejZXbVpnSml1SjByc3JsMHBnaWVvc1BrZXBaYmJSdlN6YTdUOVgzY0FxTFQ2cEdHQ19XYllLWk9mdUc0R3llTmQ2dEVwckZfRUpNTlY4VHNHZzRIaE9VVm9zQ0tnczNvRWtCOGhnbXZ2cHFkclhCazBrZW9UakN2cGhqSXNpd1JRdkxRNjB0TzhCeGxmSmJPQWFUcEZXME85NUVpdFN0bjd2MEo3bG1WSEl2YlM2UDluZ1ZnSkQ3WmJ6clpQcS1tQV9tMmlwZFRQMUpiM1RBMTBDSDVBRnd2MkNkaVFpOEczd1AzQkxOOXNUamZIcEduc2dGSXEzaWpXQ21ta3ZtcGNZM2w?oc=5",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "DEBUT",
+      "clue": "In today's entertainment coverage: Hope House by Joe Bond review – an uplifting ___ of troubled teens",
+      "topic": "entertainment",
+      "source": {
+        "title": "Hope House by Joe Bond review – an uplifting debut of troubled teens",
+        "url": "https://www.theguardian.com/books/2026/dec/23/hope-house-by-joe-bond-review-an-uplifting-debut-of-troubled-teens",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "SHOCK",
+      "clue": "In today's news: ‘Supply ___ follows US export crackdown after Nvidia boss Jensen Huang admitted to affair with alleged Chinese spy Cancelled orders for computer chips...",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+        "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "STAR",
+      "clue": "In today's entertainment coverage: Clint Eastwood: tributes and reaction after iconic Hollywood ___ death aged 96 – as it happened",
+      "topic": "entertainment",
+      "source": {
+        "title": "Clint Eastwood: tributes and reaction after iconic Hollywood star’s death aged 96 – as it happened",
+        "url": "https://www.theguardian.com/film/live/2026/dec/23/clint-eastwood-death-reaction-cause-tributes-movies-live-updates",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "TRACKER",
+      "clue": "In today's news: Use our interactive ___ to explore the latest migration statistics for the UK",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Track UK's latest migration numbers - net migration, visas, asylum and small boats",
+        "url": "https://www.bbc.co.uk/news/articles/c70989jrdweo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "FINAL"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 1
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VILLA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "VIDEO"
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VILLA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "LEAGUE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "SHOCK"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "TRACKER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 2
+    }
+  ]
+}

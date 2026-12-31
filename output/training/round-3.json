@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-25",
+  "grid": [
+    "##PICTURE",
+    "####L####",
+    "#R##ICON#",
+    "#I##N#R##",
+    "#CAST#A##",
+    "#H#H##N##",
+    "###E##G##",
+    "#CHELSEA#",
+    "###P#####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "PICTURE",
+      "clue": "In today's entertainment coverage: Children’s and teens roundup – the best new ___ books and novels",
+      "topic": "entertainment",
+      "source": {
+        "title": "Children’s and teens roundup – the best new picture books and novels",
+        "url": "https://www.theguardian.com/books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CLINT",
+      "clue": "In today's entertainment coverage: ___ Eastwood: Protean Artist, Oscar Whisperer and Fashion Influencer",
+      "topic": "entertainment",
+      "source": {
+        "title": "Clint Eastwood: Protean Artist, Oscar Whisperer and Fashion Influencer",
+        "url": "https://www.nytimes.com/2026/12/25/arts/clint-eastwood-movies-oscars.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "RICH",
+      "clue": "In today's news: ...a levy on wealthy individuals but has faced a backlash Calls to tax the ___ have grown louder this year, and Europe in particular has led the charge.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Could an exit tax end Italy’s position as a haven for the super-rich?",
+        "url": "https://www.theguardian.com/world/2026/dec/25/italy-exit-tax-super-rich-giorgia-meloni",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "ICON",
+      "clue": "In today's sports news: Premier League ___ declared bankruptcy after £2m house listed on court order",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League icon declared bankruptcy after £2m house listed on court order",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQellNWEgzN081X2FlSDZLT1ZRRnBPOHNQQjZmYV83a0RnVHllMHc4WnVJZnJyUUQyWTZlcmxER0dUemZrdlFQeEk0N0t2WEFOdFZ6dDl6cDlxcGIyOXczRXZhRzg5ampEV3JwaHp1MUFsSXh6VW03dGctbHk3MkY5Q1NMQkZfWVVYVV83T1JmN0LSAZYBQVVfeXFMTTlnWTRqME9GX2w5bDNvYU5tajVva0tQZThVVk5iOGhJY2w5aUxTU05sVWRJSGpHb0o4LTdDYnNaLXJWX1pfV3RNRGh6OEI5ZVNGTHMtQlFIR0NGdEtpS0xvanNmYnd3QjNWSGY1S0k4c2F2OGdZRVF5VUZITTgzLTRtbnVrbDJuWkVteDktOUVkaEZ1TE9B?oc=5",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ORANGE",
+      "clue": "In today's entertainment coverage: ...£8.99 With beguiling illustrations in lurid pink, green and radioactive ___, this silly, lovely rhyming picture book reassures children that they will...",
+      "topic": "entertainment",
+      "source": {
+        "title": "Children’s and teens roundup – the best new picture books and novels",
+        "url": "https://www.theguardian.com/books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "CAST",
+      "clue": "Ensemble of performers in a production in today's news: ‘Artificial’ Movie ___ Guide: Who Plays Sam Altman and More",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
+        "url": "https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "SHEEP",
+      "clue": "In today's news: ...in the world’s most popular art and entertainment medium, and witless ___ bleating at online posts along the lines of: “I CrEaTed tHis CoPy oF the GTA6...",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
+        "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 2,
+      "answer": "CHELSEA",
+      "clue": "West London Premier League football club in today's news: PREVIEW | Coventry City vs ___: team news, lineups, predictions (Premier League 27/12)",
+      "topic": "sports",
+      "source": {
+        "title": "PREVIEW | Coventry City vs Chelsea: team news, lineups, predictions (Premier League 27/12)",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeGRzVVYxYVhCVDg2ajhtMmJZVTdGSHU4T2tpaFhKVkNCek8tVzlEeHdyb3ZrLWMzZlpmX2Nwckt1d00xbW9oZ2xhX29CeDVPM2lrbGpYUGFMM3lNTWtFcmpoYUh4MVJpNW85OEdpVmF6OWFPeGtURGJzRFhObzV3RWNIZ2ZScUJfeHZ5LXdMN29UUQ?oc=5",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PICTURE"
+        },
+        {
+          "word": "2D",
+          "guess": "CLINT"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "ICON"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "CAST"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CHELSEA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PICTURE"
+        },
+        {
+          "word": "2D",
+          "guess": "CLINT"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "STENCH"
+        },
+        {
+          "word": "6A",
+          "guess": "CAST"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CHELSEA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "RICH"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "CAST"
+        },
+        {
+          "word": "7D",
+          "guess": "SPLIT"
+        },
+        {
+          "word": "8A",
+          "guess": "CHELSEA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

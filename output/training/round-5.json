@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-27",
+  "grid": [
+    "###W#####",
+    "#B#ACTOR#",
+    "#O#T#####",
+    "#S#E#####",
+    "USERS#P##",
+    "####K#L##",
+    "###FINAL#",
+    "####M#Y##",
+    "GEEKS####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "WATER",
+      "clue": "Clear liquid essential to life in today's news: England faces more ___ restrictions this summer unless heavy rain falls",
+      "topic": "current_affairs",
+      "source": {
+        "title": "England faces more water restrictions this summer unless heavy rain falls",
+        "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "BOSS",
+      "clue": "Chief manager or executive leader in today's news: Former Premier League ___ tipped to replace David Moyes at Everton",
+      "topic": "sports",
+      "source": {
+        "title": "Former Premier League boss tipped to replace David Moyes at Everton",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdlJCY1dGaWV3ek1ra1YtQlYtbk15OTNRcmt5UVhnQnNfX2dBaGdhcG0xMUw5S3RXVzlxLTM3UnNvY3prNVhNM244VnBLSUliNFBtM1AzSDhoWU5yUGZCbE8ycE9GMjRjS1J3cHowQTNRMzQ4RlZvSlV0NHo1RUJVODJPa1JXZ253SHZKeU1oY2tXT1U?oc=5",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "ACTOR",
+      "clue": "In today's entertainment coverage: ‘Harry Potter’ Voldemort Hand ___ Teases Makeup Process In Behind-The-Scenes Post",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Harry Potter’ Voldemort Hand Actor Teases Makeup Process In Behind-The-Scenes Post",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSnBJMnVQYnR4V0FPSktJSDRaU3l4ZVRaNFVYYVhnRzhGRl9kZHV0TzJMOUNmTE1NbUE5ZFBhdkhEYnFSN0M0NV9QT0JacnR3ZFcxc1J1dHhwcEtpcnY4bjhRZTFuM1ZRQXhDaktJOTU3YWozYWk2eFBCWV8wQ2tFQkpUUHZ3bGFzTVJ2OEVmQnNqdHc?oc=5",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "USERS",
+      "clue": "In today's news: ...of the year, from better laptops and mobiles to batteries that ___ can replace themselves It has been an interesting year for consumer electronics.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
+        "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "SKIMS",
+      "clue": "In today's news: The entrepreneur, who started ___ and Good American with members of the Kardashian family, has gained fame for blunt and at times contentious business...",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Emma Grede Is Not a ‘People Pleaser’",
+        "url": "https://www.nytimes.com/2026/12/27/business/emma-grede-skims-good-american.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "PLAY",
+      "clue": "Theatrical drama or compete in a sport in today's news: Kentucky will ___ Iowa State East at Music City Bowl",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kentucky will play Iowa State East at Music City Bowl",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaHRxT3htZkJVVy1Sc1pTc0xmSVY0X2M2Z3hJREZqbWNobXJUd0lLa0dqYXZyblJsX0RFZ1VLNDdld1JLcWFxQ1VQR2dKYnV4NkpnMGowbVo4M21mbUpIZEppY3NxRGNobnY5bDV2M2d0UDRBVHZPZldDanJjbXdxOFdfc3lJLVhJekFlTFJFWHFJTXQ3alM3WVVkMA?oc=5",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "FINAL",
+      "clue": "Concluding match or last stage in today's news: Supercomputer Predicts Man Utd’s ___ Premier League Position After Overdue Win",
+      "topic": "sports",
+      "source": {
+        "title": "Supercomputer Predicts Man Utd’s Final Premier League Position After Overdue Win",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOR2Z3d2F1RW50UTl1NHF0Y1RRNXZubl9jei1RU2tKM2JWaFExTlNqblhoU1I3Y1g5Y096YWJ3anFBV2N3M0F2QzU0Z3RFd0hJWDBiZElTMnowcTBIOThLcklPUDNJMWNWTkpJNm1qUnRzQmJ4SjVWX2ZWeWZvaXlDb3JsLW81MnFyYUdVQ3lSYloxRTktZU9PMGpxU1FMS2N4OE9hQW9mTk83a0pTWUJRdEpyaDU?oc=5",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "GEEKS",
+      "clue": "In today's entertainment coverage: WERWULF – Review We Are Movie ___",
+      "topic": "entertainment",
+      "source": {
+        "title": "WERWULF – Review",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NQzFhWjFMNDYtZjFaeV9zMjBvcWp3MGR1Z1A4UUd0VWFTMUpCM2puTW0tNldTamp3T3pNekxHaHFfc1VVSnFUMmJEbl84WGJfN0dzcmFOZmMyaWZVQUdnNzBZMWhtQQ?oc=5",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WATER"
+        },
+        {
+          "word": "2D",
+          "guess": "BOSS"
+        },
+        {
+          "word": "3A",
+          "guess": "ACTOR"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "PLAY"
+        },
+        {
+          "word": "7A",
+          "guess": "FINAL"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WATER"
+        },
+        {
+          "word": "2D",
+          "guess": "BOSS"
+        },
+        {
+          "word": "3A",
+          "guess": "ACTOR"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "PLAY"
+        },
+        {
+          "word": "7A",
+          "guess": "FINAL"
+        },
+        {
+          "word": "8A",
+          "guess": "GEEKS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WATER"
+        },
+        {
+          "word": "2D",
+          "guess": "BOSS"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "USERS"
+        },
+        {
+          "word": "5D",
+          "guess": "SKIMS"
+        },
+        {
+          "word": "6D",
+          "guess": "PLAY"
+        },
+        {
+          "word": "7A",
+          "guess": "FINAL"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}
