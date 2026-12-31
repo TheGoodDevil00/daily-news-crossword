@@ -7,7 +7,7 @@ Requires **Python 3.10+** (standard library only — zero `pip` dependencies).
 ## Quickstart from a Clean Checkout
 
 ```bash
-git clone <repo-url> daily-news-crossword
+git clone https://github.com/TheGoodDevil00/daily-news-crossword.git
 cd daily-news-crossword
 ```
 
