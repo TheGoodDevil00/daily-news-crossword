@@ -2,24 +2,94 @@
   "puzzle_id": "final-2",
   "news_date": "2026-12-29",
   "grid": [
-    "###POSTS#",
-    "######R##",
-    "######A#T",
-    "B##H##D#E",
-    "I#BATTERS",
-    "R##M####T",
-    "DRILLING#",
-    "S##E#####",
-    "##STRIKES"
+    "T########",
+    "ADIEU###S",
+    "P###N#Y#Y",
+    "E#J#I#O#D",
+    "S#UMBER#N",
+    "T#D#R#K#E",
+    "R#GROCERY",
+    "Y#E#W#R##",
+    "#########"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "POSTS",
-      "clue": "Market-moving messages on Truth Social fed to Wall Street firms",
+      "col": 1,
+      "answer": "TAPESTRY",
+      "clue": "Bayeux textile that gave the British Museum a recent boost",
+      "topic": "entertainment",
+      "source": {
+        "title": "The British Museum Had a Bayeux Tapestry Bounce. Now What?",
+        "url": "https://www.nytimes.com/2026/12/29/arts/design/british-museum-george-osborne-nick-cullinan.html",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "ADIEU",
+      "clue": "French farewell bid by the series \"Emily in Paris",
+      "topic": "entertainment",
+      "source": {
+        "title": "As ‘Emily in Paris’ Bids Adieu, Is It a Fond Farewell or Good Riddance?",
+        "url": "https://www.nytimes.com/2026/12/29/arts/television/emily-in-paris-season-6.html",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "UNIBROW",
+      "clue": "Distinctive facial feature that spawned a nickname for Anthony Davis",
+      "topic": "sports",
+      "source": {
+        "title": "Can Anthony Davis give Steph Curry and the Warriors one last shot at an NBA title?",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/anthony-davis-trade-golden-state-warriors-steph-curry-draymond-green-nba-analysis",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "SYDNEY",
+      "clue": "City hosting the New Year's Test that will be Maxwell's last",
+      "topic": "sports",
+      "source": {
+        "title": "Jim Maxwell, ‘voice of the summer’, to retire from lead commentary role with ABC radio",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/jim-maxwell-retire-abc-radio-cricket-commentator-voice-of-the-summer",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "YORKER",
+      "clue": "Type of ball bowled by Green that almost sneaks through",
+      "topic": "sports",
+      "source": {
+        "title": "Australia v New Zealand: third men’s Test, day four – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/29/australia-v-new-zealand-third-test-boxing-day-four-cricket-mcg-live-updates",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "JUDGE",
+      "clue": "Legal official who rebuked the President over Truth Social posts",
       "topic": "current_affairs",
       "source": {
         "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
@@ -28,100 +98,30 @@
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "TRADE",
-      "clue": "Blockbuster deal sending Draymond Green from Golden State to Washington",
-      "topic": "sports",
-      "source": {
-        "title": "Warriors reportedly agree to trade Draymond Green to Wizards for Anthony Davis in blockbuster deal",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/warriors-reportedly-agree-to-trade-draymond-green-to-wizards-for-anthony-davis-in-blockbuster-deal",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "TEST",
-      "clue": "Five-day international cricket match won by South Africa against England",
-      "topic": "sports",
-      "source": {
-        "title": "England reduced to rubble as South Africa win second Test to level series",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/south-africa-england-second-test-day-four-match-report-cricket",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 4,
-      "col": 1,
-      "answer": "BIRDS",
-      "clue": "Wildlife observation objects for a gamer skipping crimes in Grand Theft Auto",
-      "topic": "entertainment",
-      "source": {
-        "title": "I thought GTA VI would make me a criminal mastermind, not a birdwatcher | Harriet Mogie",
-        "url": "https://www.theguardian.com/games/2026/dec/29/grand-theft-auto-gta-vi-birds-wildlife",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "HAMLET",
-      "clue": "Shakespearean title role played by dying Chariots of Fire star Ian Charleson",
-      "topic": "entertainment",
-      "source": {
-        "title": "Elsinore’s invented reconciliation between Ian Charleson and Derek Jarman is an abuse of artistic licence",
-        "url": "https://www.theguardian.com/film/2026/dec/29/elsinore-biopics-derek-jarman-hiv",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "6A",
+      "id": "7A",
       "direction": "across",
       "row": 5,
       "col": 3,
-      "answer": "BATTERS",
-      "clue": "England cricket team members criticised by Stephen Fleming for lacking application",
-      "topic": "sports",
-      "source": {
-        "title": "‘We’re better than that’: Stephen Fleming ‘annoyed’ by England’s batting in Test defeat",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/were-better-than-that-stephen-fleming-annoyed-by-englands-batting-in-test-defeat",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "DRILLING",
-      "clue": "North Sea extraction activity facing a policy-defining decision at Rosebank",
+      "answer": "UMBER",
+      "clue": "First word of the tool name that quietly scanned Claude accounts",
       "topic": "current_affairs",
       "source": {
-        "title": "UK determined to ‘break link’ with fossil fuels, energy minister says as Rosebank decision looms",
-        "url": "https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister",
+        "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+        "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
         "published_date": "2026-12-29"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 9,
+      "row": 7,
       "col": 3,
-      "answer": "STRIKES",
-      "clue": "Military attacks launched by Donald Trump on Cuba that the UK cannot support",
+      "answer": "GROCERY",
+      "clue": "Type of stores where everyday Americans faced higher prices",
       "topic": "current_affairs",
       "source": {
-        "title": "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
-        "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+        "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
+        "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
         "published_date": "2026-12-29"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "TRADE"
-        },
-        {
           "word": "3D",
-          "guess": "TEST"
-        },
-        {
-          "word": "6A",
-          "guess": "BATTERS"
-        },
-        {
-          "word": "7A",
-          "guess": "ROSEBANK"
-        },
-        {
-          "word": "1A",
-          "guess": "POSTS"
+          "guess": "UNIBROW"
         },
         {
           "word": "4D",
-          "guess": "BINOC"
-        },
-        {
-          "word": "8A",
-          "guess": "STRIKES"
+          "guess": "SYDNEY"
         },
         {
           "word": "5D",
-          "guess": "HAMLET"
+          "guess": "YORKER"
+        },
+        {
+          "word": "1D",
+          "guess": "TAPESTRY"
+        },
+        {
+          "word": "2A",
+          "guess": "ADIEU"
+        },
+        {
+          "word": "6D",
+          "guess": "JUDGE"
+        },
+        {
+          "word": "8A",
+          "guess": "GROCERY"
+        },
+        {
+          "word": "7A",
+          "guess": "UBER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TAPESTRY"
+        },
+        {
+          "word": "2A",
+          "guess": "ADIEU"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "JUDGE"
+        },
+        {
+          "word": "4D",
+          "guess": "SYDNEY"
+        },
+        {
+          "word": "8A",
+          "guess": "GROCERY"
+        },
+        {
+          "word": "7A",
+          "guess": "USBCN"
+        },
+        {
+          "word": "5D",
+          "guess": "YORKER"
         }
       ],
       "gave_up": false,
       "words_solved": 6
     },
     {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "4D",
-          "guess": "BIRDS"
-        },
-        {
-          "word": "5D",
-          "guess": "HAMLET"
-        },
-        {
-          "word": "2D",
-          "guess": "TRADE"
-        },
-        {
-          "word": "1A",
-          "guess": "POSTS"
-        },
-        {
-          "word": "3D",
-          "guess": "TEST"
-        },
-        {
-          "word": "7A",
-          "guess": "DRILLING"
-        },
-        {
-          "word": "6A",
-          "guess": "BATTERS"
-        },
-        {
-          "word": "8A",
-          "guess": "STRIKES"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 8
-    },
-    {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "POSTS"
+          "word": "7A",
+          "guess": "UMBER"
         },
         {
           "word": "8A",
-          "guess": "STRIKES"
+          "guess": "GROCERY"
         },
         {
-          "word": "7A",
-          "guess": "DRILLING"
+          "word": "6D",
+          "guess": "JUDGE"
         },
         {
-          "word": "2D",
-          "guess": "TRADE"
+          "word": "2A",
+          "guess": "ADIEU"
+        },
+        {
+          "word": "1D",
+          "guess": "TAPESTRY"
         },
         {
           "word": "3D",
-          "guess": "TEST"
+          "guess": ""
         },
         {
           "word": "4D",
-          "guess": "BINDS"
+          "guess": "SYDNEY"
         },
         {
           "word": "5D",
-          "guess": "HAMLET"
-        },
-        {
-          "word": "6A",
-          "guess": "BATTERS"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     }
   ]
 }

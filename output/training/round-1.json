@@ -2,28 +2,28 @@
   "puzzle_id": "round-1",
   "news_date": "2026-12-23",
   "grid": [
-    "SATIRICAL",
-    "#L#######",
-    "#TRUMP#B#",
-    "#M##A##L#",
-    "#A##DEBUT",
-    "#N##I##E#",
-    "##COSMOS#",
-    "####O####",
-    "##PENALTY"
+    "#ISLAND##",
+    "##C######",
+    "##A#WAGES",
+    "##R#E###C",
+    "##STRIKER",
+    "####W###O",
+    "#ALBUMS#O",
+    "####L#P#G",
+    "####F#Y#E"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "SATIRICAL",
-      "clue": "Descriptive style of Fascinating Aïda's TikTok-popular songs",
-      "topic": "entertainment",
+      "col": 2,
+      "answer": "ISLAND",
+      "clue": "Remote Welsh location where farmers share life with 300 sheep",
+      "topic": "other",
       "source": {
-        "title": "‘Old wrecks in specs still like to have lots of sex’: Fascinating Aïda’s fabulously funny Bawdacious!",
-        "url": "https://www.theguardian.com/stage/2026/dec/23/old-wrecks-in-specs-still-like-to-have-lots-of-sex-fascinating-aida-fabulously-funny-bawdacious",
+        "title": "Christmas on the island will just be us … and the dog, 300 sheep and hundreds of Atlantic grey seals",
+        "url": "https://www.theguardian.com/environment/2026/dec/23/bardsey-ynys-enlli-wales-christmas-georgina-rannard-gwyndaf-hughes-aoe",
         "published_date": "2026-12-23"
       }
     },
@@ -31,65 +31,9 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "ALTMAN",
-      "clue": "OpenAI founder portrayed by Andrew Garfield",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘He certainly doesn’t fit the tech bro description’: who is the real Sam Altman?",
-        "url": "https://www.theguardian.com/film/2026/dec/23/sam-altman-artificial-movie",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "TRUMP",
-      "clue": "Last name of presidential sons facing congressional scrutiny",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Family values: Trump sons’ business dealings in Democrats’ sights in 2027",
-        "url": "https://www.theguardian.com/us-news/2026/dec/23/don-jr-eric-trump-investigations-democrats",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "MADISON",
-      "clue": "New York retail avenue where shopping bags glitter",
-      "topic": "current_affairs",
-      "source": {
-        "title": "This Christmas, Americans are spending like Santa but feeling like Scrooge",
-        "url": "https://www.theguardian.com/business/2026/dec/23/christmas-shopping-income-inequality",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 8,
-      "answer": "BLUES",
-      "clue": "Winter condition that daylight illumination devices aim to lift",
-      "topic": "other",
-      "source": {
-        "title": "‘Felt like a benevolent sun’: the best Sad therapy lamps in the UK to beat the winter blues – tested",
-        "url": "https://www.theguardian.com/thefilter/2026/dec/23/best-sad-light-lamp-therapy-lamp-tested-uk",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 5,
-      "answer": "DEBUT",
-      "clue": "First-time novel release about troubled teens",
+      "col": 3,
+      "answer": "SCARS",
+      "clue": "Physical and emotional marks carried by the boys at Hope House",
       "topic": "other",
       "source": {
         "title": "Hope House by Joe Bond review – an uplifting debut of troubled teens",
@@ -98,12 +42,12 @@
       }
     },
     {
-      "id": "7A",
+      "id": "3A",
       "direction": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "COSMOS",
-      "clue": "New York soccer club that suspended operations",
+      "row": 3,
+      "col": 5,
+      "answer": "WAGES",
+      "clue": "Unpaid earnings cited in the New York Cosmos collapse",
       "topic": "sports",
       "source": {
         "title": "New York Cosmos to cease operations amid unpaid wages and ownership breakdown",
@@ -112,16 +56,72 @@
       }
     },
     {
-      "id": "8A",
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "WERWULF",
+      "clue": "Title of the Robert Eggers folk-horror film set in medieval England",
+      "topic": "entertainment",
+      "source": {
+        "title": "Werwulf review – Robert Eggers’ muddy, bloody folk-horror rampages through medieval England",
+        "url": "https://www.theguardian.com/film/2026/dec/23/werwulf-movie-review-robert-eggers-aaron-taylor-johnson-lily-rose-depp-willem-dafoe",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "SCROOGE",
+      "clue": "Literary character Americans are feeling like this Christmas despite high spending",
+      "topic": "current_affairs",
+      "source": {
+        "title": "This Christmas, Americans are spending like Santa but feeling like Scrooge",
+        "url": "https://www.theguardian.com/business/2026/dec/23/christmas-shopping-income-inequality",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
       "direction": "across",
-      "row": 9,
+      "row": 5,
       "col": 3,
-      "answer": "PENALTY",
-      "clue": "Drought stat mentioned in Roberto De Zerbi's comments",
+      "answer": "STRIKER",
+      "clue": "Position played by Sam Kerr, known for her trademark feigned runs",
       "topic": "sports",
       "source": {
-        "title": "'I prefer to lose than be dishonest' - Roberto De Zerbi refuses to tell Tottenham players to dive despite 19-month Premier League penalty drought",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMUJ6U29VM19qYXNoWV9FZm1PVE9WN3F6ZUtVR3hna1BLY3pKWlRwSGZSWDBRdTNVSzZzVzdKM2VUbFNrb2hpZk42TkowenBneS1GbHZYc0Y1Zm5jTTdHamcwZFdFOE9wV3VSblNoOW93UEJTYjVnZ2JEZEFpaTJWcFptYTFDbjdVY2RmVDZXWlZQU0hCOHc?oc=5",
+        "title": "Chelsea decide the best option to replace Sam Kerr … is to sign Sam Kerr",
+        "url": "https://www.theguardian.com/football/2026/dec/23/chelsea-women-sam-kerr-re-signs-gotham-fc-womens-super-league",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "ALBUMS",
+      "clue": "The year's ten best global music collections, according to a list",
+      "topic": "entertainment",
+      "source": {
+        "title": "The 10 best global albums of 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/23/the-10-best-global-albums-of-2026",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "SPY",
+      "clue": "Alleged role of the Chinese woman linked to Nvidia's CEO",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+        "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
         "published_date": "2026-12-23"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "COSMOS"
-        },
-        {
-          "word": "8A",
-          "guess": "PENALTY"
-        },
-        {
-          "word": "5D",
-          "guess": "BLUES"
-        },
-        {
-          "word": "2D",
-          "guess": "ALTMAN"
+          "word": "5A",
+          "guess": "STRIKER"
         },
         {
           "word": "3A",
-          "guess": "TRUMP"
+          "guess": "WAGES"
+        },
+        {
+          "word": "3D",
+          "guess": "WERWULF"
+        },
+        {
+          "word": "4D",
+          "guess": "SCROOGE"
         },
         {
           "word": "6A",
-          "guess": "BONDS"
+          "guess": "ALBUMS"
         },
         {
           "word": "1A",
           "guess": ""
         },
         {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "WERWULF"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "WAGES"
+        },
+        {
+          "word": "5A",
+          "guess": "STRIKER"
+        },
+        {
+          "word": "6A",
+          "guess": "ALBUMS"
+        },
+        {
+          "word": "2D",
+          "guess": "SCARS"
+        },
+        {
           "word": "4D",
-          "guess": "MADISON"
+          "guess": "SCROOGE"
+        },
+        {
+          "word": "7D",
+          "guess": ""
         }
       ],
       "gave_up": false,
       "words_solved": 6
     },
     {
-      "persona": "entertainment_fan",
+      "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "ALTMAN"
+          "word": "4D",
+          "guess": "SCROOGE"
+        },
+        {
+          "word": "3D",
+          "guess": "WERWULF"
         },
         {
           "word": "3A",
-          "guess": "TRUMP"
+          "guess": "WAGES"
+        },
+        {
+          "word": "5A",
+          "guess": "STRIKER"
         },
         {
           "word": "1A",
-          "guess": "SATIRICAL"
-        },
-        {
-          "word": "5D",
-          "guess": "BLUES"
+          "guess": "ISLAND"
         },
         {
           "word": "6A",
-          "guess": "DEBUT"
+          "guess": "ALBUMS"
         },
         {
-          "word": "7A",
-          "guess": "COSMOS"
+          "word": "7D",
+          "guess": "SPY"
         },
         {
-          "word": "4D",
-          "guess": "MADISON"
-        },
-        {
-          "word": "8A",
-          "guess": "PENALTY"
+          "word": "2D",
+          "guess": "SCARS"
         }
       ],
       "gave_up": false,
       "words_solved": 8
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
-        {
-          "word": "3A",
-          "guess": "TRUMP"
-        },
-        {
-          "word": "4D",
-          "guess": "MADISON"
-        },
-        {
-          "word": "5D",
-          "guess": "BLUES"
-        },
-        {
-          "word": "8A",
-          "guess": "PENALTY"
-        },
-        {
-          "word": "7A",
-          "guess": "COSMOS"
-        },
-        {
-          "word": "6A",
-          "guess": "DEBUT"
-        },
-        {
-          "word": "2D",
-          "guess": "ALTMAN"
-        },
-        {
-          "word": "1A",
-          "guess": ""
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 7
     }
   ]
 }

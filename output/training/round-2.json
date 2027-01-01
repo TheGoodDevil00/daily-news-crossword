@@ -2,42 +2,28 @@
   "puzzle_id": "round-2",
   "news_date": "2026-12-24",
   "grid": [
-    "INCOME#C#",
-    "N######Y#",
-    "DIESEL#C#",
-    "E##T#E#L#",
-    "X#BAVARIA",
-    "###D#G#N#",
-    "###I#U#G#",
-    "###U#E###",
-    "DRAMA####"
+    "##HEARING",
+    "########L",
+    "####T#N#A",
+    "SUPERSUBS",
+    "E#I#A#M#S",
+    "Q#C#F#B#E",
+    "U#K#F#E#S",
+    "E#E#I#R##",
+    "L#D#CASH#"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "INCOME",
-      "clue": "Disposable metric depicted in a fiscal institute's analytical chart",
-      "topic": "current_affairs",
+      "col": 3,
+      "answer": "HEARING",
+      "clue": "Legal proceeding where a Manchester club will propose its own punishment",
+      "topic": "sports",
       "source": {
-        "title": "Chris Mason: How a chart about disposable income helps explain politics now",
-        "url": "https://www.bbc.co.uk/news/articles/crz66w6djndjo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 1,
-      "answer": "INDEX",
-      "clue": "Share measurement tracking the biggest listed companies in the UK",
-      "topic": "current_affairs",
-      "source": {
-        "title": "What is a Santa rally and why does it happen?",
-        "url": "https://www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
+        "title": "Manchester City to Suggest Their Own Punishment at Potential Premier League Sanctions Hearing Following Guilty Verdict",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaXdNR01uWWFTSTVqenFhMjh1eVFBM3JqbzA5MmRMNmI2eElldkZXUlZQclFNaWhFa01wTklpZC03UUJTTVQtQ2VHckVRTWdDZHdwVS15bkFhb29fWXhkY29iRjlWSkdxUGc3RE14am9aNUZmcW4yTG9OLTVKY2hWd2VoZmJvVEhOWTl6NFhUTzZuZ0gwM19Ub1BB?oc=5",
         "published_date": "2026-12-24"
       }
     },
@@ -45,27 +31,27 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "CYCLING",
-      "clue": "Activity dissected in Philip Byron's documentary about studio scandals",
-      "topic": "entertainment",
+      "col": 9,
+      "answer": "GLASSES",
+      "clue": "Meta smart products whose sale was recently banned in the Netherlands",
+      "topic": "current_affairs",
       "source": {
-        "title": "‘Spin Wars’ Review: A Vicious Cycle",
-        "url": "https://www.nytimes.com/2026/12/24/movies/spin-wars-review-a-vicious-cycle.html",
+        "title": "Sale of Meta smart glasses banned in Netherlands",
+        "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-24"
       }
     },
     {
-      "id": "3A",
-      "direction": "across",
+      "id": "3D",
+      "direction": "down",
       "row": 3,
-      "col": 1,
-      "answer": "DIESEL",
-      "clue": "Fuel whose prices dipped below five dollars for the first time",
+      "col": 5,
+      "answer": "TRAFFIC",
+      "clue": "Huge volume of web activity that accidentally crashed an Oxford research site",
       "topic": "current_affairs",
       "source": {
-        "title": "Diesel Prices Dip Below $5 for First Time in Months",
-        "url": "https://www.nytimes.com/2026/12/24/business/diesel-prices-5-dollars.html",
+        "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
+        "url": "https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives",
         "published_date": "2026-12-24"
       }
     },
@@ -73,37 +59,9 @@
       "id": "4D",
       "direction": "down",
       "row": 3,
-      "col": 4,
-      "answer": "STADIUM",
-      "clue": "Landmark arena that Brighton hopes to build for its women's team",
-      "topic": "sports",
-      "source": {
-        "title": "Moving the Goalposts | Brighton plot landmark women’s stadium with hope that ‘others follow suit’",
-        "url": "https://www.theguardian.com/football/2026/dec/24/brighton-womens-stadium-moving-the-goalposts-newsletter",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 6,
-      "answer": "LEAGUE",
-      "clue": "Top-flight English competition with quirky statistical trends for 2026",
-      "topic": "sports",
-      "source": {
-        "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
-        "url": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "BAVARIA",
-      "clue": "German region where a star English striker's career reached new heights",
+      "col": 7,
+      "answer": "NUMBERS",
+      "clue": "Astonishing statistical figures that helped Harry Kane top the 2026 world list",
       "topic": "sports",
       "source": {
         "title": "Harry Kane and the gamble that paid off to make him the best in the world",
@@ -112,16 +70,58 @@
       }
     },
     {
-      "id": "7A",
+      "id": "5A",
       "direction": "across",
-      "row": 9,
+      "row": 4,
       "col": 1,
-      "answer": "DRAMA",
-      "clue": "Sports film starring David Corenswet as a player who died at 25",
+      "answer": "SUPERSUBS",
+      "clue": "Quirky statistical category for bench players in a sideways glance at 2026",
+      "topic": "sports",
+      "source": {
+        "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
+        "url": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "SEQUEL",
+      "clue": "The Further Mis-Adventures of Cliff Booth, which repeated a 2021 literary trick",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film",
+        "url": "https://www.theguardian.com/books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "PICKED",
+      "clue": "The status of being last in a draft, as explored in 'Mr. Irrelevant'",
       "topic": "entertainment",
       "source": {
         "title": "‘Mr. Irrelevant’ Review: The Last One Picked",
         "url": "https://www.nytimes.com/2026/12/24/movies/mr-irrelevant-review.html",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "CASH",
+      "clue": "Currency Canadians are keeping on hand following a cyber-attack warning",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Demand for cash jumps in Canada after cyber-attack warning",
+        "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-24"
       }
     }
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": "HEARING"
+        },
+        {
           "word": "4D",
-          "guess": "STADIUM"
-        },
-        {
-          "word": "6A",
-          "guess": "BAVARIA"
-        },
-        {
-          "word": "5D",
-          "guess": "LEAGUE"
-        },
-        {
-          "word": "3A",
-          "guess": "DIESEL"
+          "guess": "NUMBERS"
         },
         {
           "word": "7A",
-          "guess": "ADAMS"
+          "guess": "CASH"
         },
         {
-          "word": "1A",
-          "guess": "INCOME"
-        },
-        {
-          "word": "1D",
-          "guess": "FTSEI"
+          "word": "5A",
+          "guess": "SUPERSUBS"
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "GLASSES"
+        },
+        {
+          "word": "3D",
+          "guess": "TRAFFIC"
+        },
+        {
+          "word": "5D",
+          "guess": "SEQUEL"
+        },
+        {
+          "word": "6D",
+          "guess": "PAYDAY"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": ""
+          "word": "5D",
+          "guess": "SEQUEL"
         },
         {
           "word": "2D",
-          "guess": "CYCLING"
+          "guess": "GLASSES"
         },
         {
-          "word": "3A",
-          "guess": "DIESEL"
+          "word": "7A",
+          "guess": "CASH"
+        },
+        {
+          "word": "6D",
+          "guess": "LASTEN"
         },
         {
           "word": "1A",
-          "guess": "INCOME"
+          "guess": "HEARING"
         },
         {
-          "word": "1D",
-          "guess": "FTSEI"
+          "word": "5A",
+          "guess": "SUPERSUBS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
         },
         {
           "word": "4D",
-          "guess": "STADIUM"
-        },
-        {
-          "word": "5D",
-          "guess": "LIGAIS"
-        },
-        {
-          "word": "6A",
-          "guess": "BAVARIA"
+          "guess": ""
         }
       ],
       "gave_up": false,
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "INCOME"
-        },
-        {
-          "word": "1D",
-          "guess": "FTSEE"
-        },
-        {
-          "word": "3A",
-          "guess": "DIESEL"
-        },
-        {
-          "word": "5D",
-          "guess": "LALIGA"
-        },
-        {
-          "word": "4D",
-          "guess": "STADIUM"
-        },
-        {
           "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "6A",
-          "guess": "BAVARIA"
+          "guess": "GLASSES"
         },
         {
           "word": "7A",
-          "guess": "ARENA"
+          "guess": "CASH"
+        },
+        {
+          "word": "3D",
+          "guess": "TRAFFIC"
+        },
+        {
+          "word": "1A",
+          "guess": "HEARING"
+        },
+        {
+          "word": "6D",
+          "guess": "SQUIDD"
+        },
+        {
+          "word": "4D",
+          "guess": "RECORDS"
+        },
+        {
+          "word": "5A",
+          "guess": "SUPERSUBS"
+        },
+        {
+          "word": "5D",
+          "guess": "SEQUEL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6
     }
   ]
 }

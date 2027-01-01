@@ -11,7 +11,7 @@ An autonomous, self-improving daily-news crossword engine that converts a single
 | `news_crossword/grid_builder.py` | Intersection-indexed, multi-start backtracking solver that packs 8 connected words (from 8 unique articles whenever available) into a valid `9×9` crossword grid maximizing policy alignment, tier spread across beats, and crossing density. |
 | `news_crossword/player.py` | Stateless, unchanging, answer-blind Player Agent simulating three personas (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) with strict context isolation (full articles on beat, headlines only elsewhere), crossing-pattern checks, and iterative multi-pass solving. |
 | `news_crossword/improver.py` | Reflective LLM Optimizer that analyzes play diagnostics, realized-vs-target composition mismatches, and per-word solve matrices after each round, updating structured policy parameters (with damped discrete slot transfers, unified bounds, and final-round smoothing) and incremental editorial guidelines in `creator_state.json`, while writing `improvement_log.md`. |
-| `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), fallback chains (`LLM_<ROLE>_FALLBACK_MODELS`), session 429 quota circuit-breaking, retry/backoff, and truncated-array recovery. |
+| `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), multi-key round-robin rotation with per-key 429 cooldown/failover, fallback chains (`LLM_<ROLE>_FALLBACK_MODELS`), session quota circuit-breaking, retry/backoff, and truncated-array recovery. |
 | `main.py` & `web/` | Local interactive studio to play generated puzzles, replay persona turns step by step, inspect calibration trajectories, and review learned guidelines. |
 
 ## Setup
@@ -30,10 +30,12 @@ Supported providers and active defaults:
 - **Anthropic**: `ANTHROPIC_API_KEY` (`claude-sonnet-5-6` / `claude-haiku-5-5`)
 - **Groq**: `GROQ_API_KEY` (`openai/gpt-oss-120b` / `openai/gpt-oss-20b`)
 
-You can also mix providers or models per role in `.env` (for example, `gemini-3-flash-preview` for `creator`/`optimizer` and a fixed `gemini-3.5-flash-lite` model for `player`):
+You can also mix providers or models per role in `.env` (for example, `gemini-3-flash-preview` for `creator`/`optimizer` and a fixed `gemini-3.5-flash-lite` model for `player`), and supply multiple keys per provider for round-robin rotation and automatic 429 failover (`<PROVIDER>_API_KEYS=k1,k2,...`, comma-separated `<PROVIDER>_API_KEY`, or `<PROVIDER>_API_KEY_1`, `<PROVIDER>_API_KEY_2`, ...):
 
 ```env
 GEMINI_API_KEY=...
+# Optional comma-separated key pool for round-robin rotation:
+GEMINI_API_KEYS=key1,key2,key3
 LLM_CREATOR_PROVIDER=gemini
 LLM_CREATOR_MODEL=gemini-3-flash-preview
 LLM_OPTIMIZER_PROVIDER=gemini
@@ -74,7 +76,13 @@ python -m news_crossword.cli run-all --refresh
 Validate any generated puzzle JSON against the structural and grounding specification:
 
 ```bash
+# macOS / Linux (bash/zsh)
 python check_puzzle.py output/training/*.json output/final/*.json
+```
+
+```powershell
+# Windows PowerShell (does not auto-expand * for native commands)
+python check_puzzle.py (Get-Item output\training\*.json, output\final\*.json)
 ```
 
 Run the unit and offline integration test suite:

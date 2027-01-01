@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 # Verified active production model defaults (December 2026)
 PROVIDER_DEFAULTS: Dict[str, Dict[str, str]] = {
@@ -87,6 +87,164 @@ class RoleEndpoint:
     fallback_models: Tuple[str, ...] = ()
 
 
+def _parse_key_list(raw: Optional[str]) -> List[str]:
+    """Split a comma/semicolon/whitespace-separated API key string into clean keys."""
+    if not raw:
+        return []
+    parts = re.split(r"[\s,;]+", raw.strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _collect_provider_keys(provider: str, explicit_keys: Optional[Sequence[str]] = None) -> Tuple[str, ...]:
+    """Collect deduplicated API keys for `provider` from args or env vars.
+
+    Supports:
+    - `<ENV_KEY>` (single key or comma/whitespace-separated list)
+    - `<ENV_KEY>S` (plural, e.g. `GEMINI_API_KEYS=k1,k2,k3`)
+    - `<ENV_KEY>_1`, `<ENV_KEY>_2`, ... (numbered keys)
+    """
+    ordered: List[str] = []
+    seen: set[str] = set()
+
+    def _add(values: Sequence[str]) -> None:
+        for val in values:
+            for item in _parse_key_list(val):
+                if item and item not in seen:
+                    seen.add(item)
+                    ordered.append(item)
+
+    if explicit_keys:
+        _add(explicit_keys)
+
+    base_env = PROVIDER_DEFAULTS[provider]["env_key"]
+    _add([os.environ.get(base_env, ""), os.environ.get(f"{base_env}S", "")])
+
+    numbered: List[Tuple[int, str]] = []
+    prefix = f"{base_env}_"
+    for k, v in os.environ.items():
+        if k.startswith(prefix):
+            suffix = k[len(prefix) :]
+            if suffix.isdigit() and v.strip():
+                numbered.append((int(suffix), v))
+    numbered.sort(key=lambda pair: pair[0])
+    _add([v for _, v in numbered])
+
+    return tuple(ordered)
+
+
+class APIKeyPool:
+    """Thread-safe round-robin API key pool with per-(key, model) cooldown and exhaustion tracking."""
+
+    def __init__(self, provider: str, keys: Sequence[str]) -> None:
+        if not keys:
+            raise RuntimeError(f"APIKeyPool for '{provider}' requires at least one key.")
+        self.provider = provider
+        self.keys: Tuple[str, ...] = tuple(keys)
+        self._lock = threading.Lock()
+        self._cursor: int = 0
+        self._cooldowns: Dict[Tuple[int, str], float] = {}
+        self._exhausted: set[Tuple[int, str]] = set()
+
+    def __len__(self) -> int:
+        return len(self.keys)
+
+    def acquire(self, model_key: str, now: Optional[float] = None) -> Optional[Tuple[int, str, float]]:
+        """Return `(key_index, api_key, wait_seconds)` using round-robin, skipping cooling/exhausted keys.
+
+        Returns `None` only when every key in the pool is marked exhausted for `model_key`.
+        """
+        t = time.monotonic() if now is None else now
+        n = len(self.keys)
+        with self._lock:
+            best_wait: Optional[Tuple[float, int]] = None
+            for offset in range(n):
+                idx = (self._cursor + offset) % n
+                slot = (idx, model_key)
+                if slot in self._exhausted:
+                    continue
+                until = self._cooldowns.get(slot, 0.0)
+                if until <= t:
+                    self._cursor = (idx + 1) % n
+                    return idx, self.keys[idx], 0.0
+                wait = until - t
+                if best_wait is None or wait < best_wait[0]:
+                    best_wait = (wait, idx)
+
+            if best_wait is None:
+                return None
+            wait_sec, idx = best_wait
+            self._cursor = (idx + 1) % n
+            return idx, self.keys[idx], wait_sec
+
+    def has_ready_key(self, model_key: str, now: Optional[float] = None) -> bool:
+        """True if at least one key is neither exhausted nor cooling down for `model_key`."""
+        t = time.monotonic() if now is None else now
+        with self._lock:
+            for idx in range(len(self.keys)):
+                slot = (idx, model_key)
+                if slot in self._exhausted:
+                    continue
+                if self._cooldowns.get(slot, 0.0) <= t:
+                    return True
+            return False
+
+    def mark_cooldown(self, key_idx: int, model_key: str, seconds: float, now: Optional[float] = None) -> None:
+        t = time.monotonic() if now is None else now
+        with self._lock:
+            slot = (key_idx, model_key)
+            self._cooldowns[slot] = max(self._cooldowns.get(slot, 0.0), t + max(0.0, seconds))
+
+    def mark_exhausted(self, key_idx: int, model_key: str) -> None:
+        with self._lock:
+            self._exhausted.add((key_idx, model_key))
+
+    def mark_key_dead(self, key_idx: int, model_key: str) -> None:
+        """Mark a key unusable (e.g. 401/402/403) so subsequent calls route to healthy keys."""
+        with self._lock:
+            self._exhausted.add((key_idx, model_key))
+
+    def all_exhausted(self, model_key: str) -> bool:
+        with self._lock:
+            return all((idx, model_key) in self._exhausted for idx in range(len(self.keys)))
+
+
+def _parse_retry_after(headers: Any) -> Optional[float]:
+    """Parse standard Retry-After (seconds) or retry-after-ms (OpenAI/Groq) headers."""
+    if not headers:
+        return None
+    ms_val = headers.get("retry-after-ms") or headers.get("Retry-After-Ms")
+    if ms_val:
+        try:
+            return max(0.5, float(ms_val) / 1000.0)
+        except ValueError:
+            pass
+    sec_val = headers.get("Retry-After") or headers.get("retry-after")
+    if sec_val:
+        try:
+            return max(0.5, float(sec_val))
+        except ValueError:
+            pass
+    return None
+
+
+def _is_daily_quota_error(err_body: str) -> bool:
+    """Detect unmistakable daily/per-day/credit quota exhaustion in provider 429 error bodies."""
+    low = err_body.lower()
+    return any(
+        marker in low
+        for marker in (
+            "perday",
+            "per-day",
+            "per day",
+            "free-models-per-day",
+            "daily limit",
+            "daily quota",
+            "requests_per_day",
+            "insufficient_quota",
+        )
+    )
+
+
 def extract_json_object(text: str) -> Any:
     """Parse a JSON object or array from raw LLM text, tolerating code fences and truncated arrays."""
     cleaned = text.strip()
@@ -151,12 +309,13 @@ def extract_json_object(text: str) -> Any:
 
 
 class LLMClient:
-    """Thread-safe multi-provider LLM JSON client with per-role routing, retry, and usage tracking."""
+    """Thread-safe multi-provider LLM JSON client with per-role routing, multi-key round-robin, retry, and usage tracking."""
 
     def __init__(
         self,
         provider: Optional[str] = None,
         api_key: Optional[str] = None,
+        api_keys: Optional[Sequence[str]] = None,
         creator_model: Optional[str] = None,
         player_model: Optional[str] = None,
         optimizer_model: Optional[str] = None,
@@ -165,9 +324,21 @@ class LLMClient:
         optimizer_provider: Optional[str] = None,
         timeout: int = 150,
         max_retries: int = 6,
+        load_env: bool = True,
     ) -> None:
-        load_dotenv()
-        self.provider, self.api_key = self._resolve_provider(provider, api_key)
+        if load_env:
+            load_dotenv()
+        explicit_keys: List[str] = []
+        if api_key:
+            explicit_keys.append(api_key)
+        if api_keys:
+            explicit_keys.extend(api_keys)
+
+        self._lock = threading.Lock()
+        self._key_pools: Dict[str, APIKeyPool] = {}
+        self.provider, primary_keys = self._resolve_provider(provider, explicit_keys or None)
+        self._key_pools[self.provider] = APIKeyPool(self.provider, primary_keys)
+        self.api_key = primary_keys[0]
         self.base_url = os.environ.get("LLM_BASE_URL") or PROVIDER_DEFAULTS[self.provider].get("base_url", "")
 
         role_provider_args = {
@@ -187,9 +358,11 @@ class LLMClient:
             env_prov = os.environ.get(f"LLM_{role.upper()}_PROVIDER", "").strip().lower() or None
             req_prov = role_provider_args[role] or env_prov
             if req_prov:
-                ep_prov, ep_key = self._resolve_provider(req_prov, None)
+                ep_prov = req_prov
+                ep_pool = self._get_or_create_pool(ep_prov)
             else:
-                ep_prov, ep_key = self.provider, self.api_key
+                ep_prov = self.provider
+                ep_pool = self._key_pools[self.provider]
 
             ep_defaults = PROVIDER_DEFAULTS[ep_prov]
             ep_model = (
@@ -207,7 +380,7 @@ class LLMClient:
             fb_models = tuple(m.strip() for m in raw_fb.split(",") if m.strip() and m.strip() != ep_model)
             self.endpoints[role] = RoleEndpoint(
                 provider=ep_prov,
-                api_key=ep_key,
+                api_key=ep_pool.keys[0],
                 model=ep_model,
                 base_url=ep_base,
                 fallback_models=fb_models,
@@ -216,36 +389,51 @@ class LLMClient:
         self.models: Dict[str, str] = {r: self.endpoints[r].model for r in ROLES}
         self.timeout = timeout
         self.max_retries = max_retries
-        self._lock = threading.Lock()
         self.usage = LLMUsage()
         self.used_models: Dict[str, Dict[str, int]] = {r: {} for r in ROLES}
+        self.key_usage: Dict[str, Dict[int, int]] = {}
         self._exhausted_models: set[str] = set()
 
+    def _get_or_create_pool(self, provider: str) -> APIKeyPool:
+        with self._lock:
+            existing = self._key_pools.get(provider)
+            if existing is not None:
+                return existing
+        prov, keys = self._resolve_provider(provider, None)
+        pool = APIKeyPool(prov, keys)
+        with self._lock:
+            self._key_pools.setdefault(prov, pool)
+            return self._key_pools[prov]
+
     @staticmethod
-    def _resolve_provider(provider: Optional[str], api_key: Optional[str]) -> Tuple[str, str]:
+    def _resolve_provider(
+        provider: Optional[str],
+        explicit_keys: Optional[Sequence[str]] = None,
+    ) -> Tuple[str, Tuple[str, ...]]:
         req_provider = (provider or os.environ.get("LLM_PROVIDER") or "").strip().lower()
         if req_provider:
             if req_provider not in PROVIDER_DEFAULTS:
                 raise ValueError(
                     f"Unsupported LLM_PROVIDER={req_provider!r}. Choose from {list(PROVIDER_DEFAULTS)}."
                 )
-            key = api_key or os.environ.get(PROVIDER_DEFAULTS[req_provider]["env_key"], "").strip()
-            if not key:
+            keys = _collect_provider_keys(req_provider, explicit_keys)
+            if not keys:
+                env_key = PROVIDER_DEFAULTS[req_provider]["env_key"]
                 raise RuntimeError(
-                    f"Missing {PROVIDER_DEFAULTS[req_provider]['env_key']} for provider '{req_provider}'. "
+                    f"Missing {env_key} (or {env_key}S) for provider '{req_provider}'. "
                     f"Set it in .env or your environment."
                 )
-            return req_provider, key
+            return req_provider, keys
 
         for name in PROVIDER_PRIORITY:
-            env_key = PROVIDER_DEFAULTS[name]["env_key"]
-            key = os.environ.get(env_key, "").strip()
-            if key:
-                return name, key
+            keys = _collect_provider_keys(name, explicit_keys if name == PROVIDER_PRIORITY[0] else None)
+            if keys:
+                return name, keys
 
         raise RuntimeError(
             "No LLM API key found. Set one of GEMINI_API_KEY, OPENAI_API_KEY, "
-            "ANTHROPIC_API_KEY, OPENROUTER_API_KEY, or GROQ_API_KEY in .env or your environment."
+            "ANTHROPIC_API_KEY, OPENROUTER_API_KEY, or GROQ_API_KEY (or their plural *_API_KEYS) "
+            "in .env or your environment."
         )
 
     def describe(self) -> Dict[str, str]:
@@ -255,8 +443,10 @@ class LLMClient:
             if p not in providers:
                 providers.append(p)
         prov_label = "+".join(providers)
+        key_counts = ", ".join(f"{p}={len(self._key_pools[p])}" for p in providers if p in self._key_pools)
         return {
             "provider": prov_label,
+            "api_keys": key_counts,
             "creator_provider": self.endpoints["creator"].provider,
             "player_provider": self.endpoints["player"].provider,
             "optimizer_provider": self.endpoints["optimizer"].provider,
@@ -286,32 +476,47 @@ class LLMClient:
 
         for m_idx, candidate_spec in enumerate(model_chain):
             if ":" in candidate_spec and candidate_spec.split(":", 1)[0] in PROVIDER_DEFAULTS:
-                fb_prov, fb_model = candidate_spec.split(":", 1)
-                fb_prov, fb_key = self._resolve_provider(fb_prov, None)
-                cur_ep = RoleEndpoint(
-                    provider=fb_prov,
-                    api_key=fb_key,
-                    model=fb_model,
-                    base_url=PROVIDER_DEFAULTS[fb_prov].get("base_url", ""),
-                )
+                cur_prov, cur_model = candidate_spec.split(":", 1)
+                cur_base = PROVIDER_DEFAULTS[cur_prov].get("base_url", "")
             else:
-                cur_ep = RoleEndpoint(
-                    provider=ep.provider,
-                    api_key=ep.api_key,
-                    model=candidate_spec,
-                    base_url=ep.base_url,
-                )
-            model_key = f"{cur_ep.provider}:{cur_ep.model}"
+                cur_prov, cur_model = ep.provider, candidate_spec
+                cur_base = ep.base_url
+
+            pool = self._get_or_create_pool(cur_prov)
+            model_key = f"{cur_prov}:{cur_model}"
+            has_fallback = m_idx < len(model_chain) - 1
+
             # Session-level circuit breaker: skip models that already hit daily 429 quota when a fallback exists
             with self._lock:
-                skip_exhausted = (model_key in self._exhausted_models) and (m_idx < len(model_chain) - 1)
+                skip_exhausted = has_fallback and (
+                    (model_key in self._exhausted_models) or pool.all_exhausted(model_key)
+                )
             if skip_exhausted:
                 continue
 
-            # Give primary model 3 tries with backoff on transient 429/503 before failing over
-            retries = 3 if (m_idx < len(model_chain) - 1) else self.max_retries
+            # Ensure every key in the pool gets tried before falling back; preserve 3-try default for single-key pools
+            retries = max(3, len(pool)) if has_fallback else max(self.max_retries, len(pool) * 2)
 
             for attempt in range(retries):
+                slot = pool.acquire(model_key)
+                if slot is None:
+                    if has_fallback:
+                        with self._lock:
+                            self._exhausted_models.add(model_key)
+                        break
+                    raise RuntimeError(f"All {len(pool)} API keys exhausted for {model_key}: {last_err}")
+
+                key_idx, active_key, wait_sec = slot
+                if wait_sec > 0.0:
+                    time.sleep(min(45.0, wait_sec))
+
+                cur_ep = RoleEndpoint(
+                    provider=cur_prov,
+                    api_key=active_key,
+                    model=cur_model,
+                    base_url=cur_base,
+                )
+
                 try:
                     raw_text, p_tok, c_tok = self._dispatch(
                         role=role,
@@ -325,9 +530,10 @@ class LLMClient:
                         self.usage.calls += 1
                         self.usage.prompt_tokens += p_tok
                         self.usage.completion_tokens += c_tok
-                        key = f"{cur_ep.provider}:{cur_ep.model}"
                         bucket = self.used_models.setdefault(role, {})
-                        bucket[key] = bucket.get(key, 0) + 1
+                        bucket[model_key] = bucket.get(model_key, 0) + 1
+                        kbucket = self.key_usage.setdefault(cur_prov, {})
+                        kbucket[key_idx + 1] = kbucket.get(key_idx + 1, 0) + 1
                     return extract_json_object(raw_text)
                 except urllib.error.HTTPError as exc:
                     err_body = ""
@@ -335,28 +541,57 @@ class LLMClient:
                         err_body = exc.read().decode("utf-8", errors="replace")[:400]
                     except Exception:
                         pass
-                    last_err = RuntimeError(f"HTTP {exc.code} from {cur_ep.provider} ({cur_ep.model}): {err_body}")
-                    if exc.code in (429, 500, 502, 503, 504):
-                        if attempt < retries - 1:
-                            retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                            try:
-                                delay = float(retry_after) if retry_after else min(30.0, 2.0 * (2 ** attempt))
-                            except ValueError:
-                                delay = min(30.0, 2.0 * (2 ** attempt))
-                            time.sleep(max(1.0, min(45.0, delay)))
+                    finally:
+                        try:
+                            exc.close()
+                        except Exception:
+                            pass
+                    last_err = RuntimeError(
+                        f"HTTP {exc.code} from {cur_ep.provider} ({cur_ep.model}, key #{key_idx + 1}/{len(pool)}): {err_body}"
+                    )
+                    if exc.code == 429:
+                        header_wait = _parse_retry_after(exc.headers)
+                        cooldown = header_wait if header_wait is not None else (
+                            20.0 if len(pool) > 1 else min(30.0, 2.0 * (2 ** attempt))
+                        )
+                        if _is_daily_quota_error(err_body):
+                            pool.mark_exhausted(key_idx, model_key)
+                        else:
+                            pool.mark_cooldown(key_idx, model_key, max(1.0, min(45.0, cooldown)))
+
+                        if attempt < retries - 1 and not pool.all_exhausted(model_key):
+                            # Immediately rotate to the next ready key without sleeping; acquire() sleeps only if all keys are cooling
                             continue
-                        if m_idx < len(model_chain) - 1:
-                            if exc.code == 429:
-                                with self._lock:
-                                    self._exhausted_models.add(model_key)
-                            break  # Try next fallback model in chain
+                        if has_fallback:
+                            with self._lock:
+                                self._exhausted_models.add(model_key)
+                            break
+                        raise last_err from exc
+                    if exc.code in (401, 402, 403) and len(pool) > 1:
+                        pool.mark_key_dead(key_idx, model_key)
+                        if attempt < retries - 1 and not pool.all_exhausted(model_key):
+                            continue
+                        if has_fallback:
+                            with self._lock:
+                                self._exhausted_models.add(model_key)
+                            break
+                        raise last_err from exc
+                    if exc.code in (500, 502, 503, 504):
+                        if len(pool) > 1:
+                            pool.mark_cooldown(key_idx, model_key, 2.0)
+                        if attempt < retries - 1:
+                            if not pool.has_ready_key(model_key):
+                                time.sleep(min(30.0, 2.0 * (2 ** attempt)))
+                            continue
+                        if has_fallback:
+                            break
                     raise last_err from exc
                 except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as exc:
                     last_err = exc
                     if attempt < retries - 1:
                         time.sleep(min(12.0, 1.5 * (2 ** attempt)))
                         continue
-                    if m_idx < len(model_chain) - 1:
+                    if has_fallback:
                         break
                     raise
 

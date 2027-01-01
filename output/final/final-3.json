@@ -2,28 +2,28 @@
   "puzzle_id": "final-3",
   "news_date": "2026-12-30",
   "grid": [
-    "########P",
-    "FRANCISCO",
-    "####H###L",
-    "#CHRIST#L",
-    "E###E###S",
-    "F###S###T",
-    "INDIA#E#E",
-    "R#####M#R",
-    "A#COWBOYS"
+    "#######B#",
+    "GLITCH#O#",
+    "####A##U#",
+    "#COWS##N#",
+    "#L##I##C#",
+    "JAPANESE#",
+    "#U##O#P##",
+    "#D####I##",
+    "MERCY#N##"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 9,
-      "answer": "POLLSTERS",
-      "clue": "Survey researchers who asked the British public to make predictions on fourteen issues",
-      "topic": "current_affairs",
+      "col": 8,
+      "answer": "BOUNCE",
+      "clue": "Nasty physical trait of Kyle Jamieson's bowling that troubled Steve Smith",
+      "topic": "sports",
       "source": {
-        "title": "Asked to forecast 2026, the British public were almost 100% correct. We demand better in 2027 | Zoe Williams",
-        "url": "https://www.theguardian.com/commentisfree/2026/dec/30/british-public-predictions-2026-bleakly-predictable",
+        "title": "Australia v New Zealand: rain on day five forces draw in third men’s Test – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/30/australia-v-new-zealand-third-test-boxing-day-five-cricket-mcg-live-updates",
         "published_date": "2026-12-30"
       }
     },
@@ -32,8 +32,8 @@
       "direction": "across",
       "row": 2,
       "col": 1,
-      "answer": "FRANCISCO",
-      "clue": "City where job seekers navigate an AI-transformed tech economy",
+      "answer": "GLITCH",
+      "clue": "Software issue that caused a robot makeup session to be canceled",
       "topic": "current_affairs",
       "source": {
         "title": "Gigs, AI and the hellish job hunt in today’s San Francisco",
@@ -46,12 +46,12 @@
       "direction": "down",
       "row": 2,
       "col": 5,
-      "answer": "CHIESA",
-      "clue": "Federico who scored with his first touch to cap a wild comeback against Aston Villa",
-      "topic": "sports",
+      "answer": "CASINO",
+      "clue": "Wigan venue where Russ Winstanley founded famous soul all-nighters",
+      "topic": "entertainment",
       "source": {
-        "title": "Liverpool show no mercy with five-goal fightback as Mings red costs Aston Villa",
-        "url": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
+        "title": "Russ Winstanley, pioneering northern soul DJ, dies aged 74",
+        "url": "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies",
         "published_date": "2026-12-30"
       }
     },
@@ -60,22 +60,36 @@
       "direction": "across",
       "row": 4,
       "col": 2,
-      "answer": "CHRIST",
-      "clue": "Figure depicted in a bizarre artificial intelligence image alongside a robot kicking a child",
+      "answer": "COWS",
+      "clue": "Animals that high-spending customers were compared to by a CEO",
       "topic": "current_affairs",
       "source": {
-        "title": "Trump as Christ and a robot kicking a child: seven dumb AI moments in 2026",
-        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-wrap-2026",
+        "title": "Luxury group Kering’s CEO ‘truly sorry’ after saying top Gucci customers are milked like cows – business live",
+        "url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
         "published_date": "2026-12-30"
       }
     },
     {
-      "id": "5D",
+      "id": "4D",
       "direction": "down",
-      "row": 5,
+      "row": 4,
+      "col": 2,
+      "answer": "CLAUDE",
+      "clue": "Chatbot developed by Anthropic mentioned in disinformation warnings",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI agents could be tasked with running disinformation drives, experts warn",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
       "col": 1,
-      "answer": "EFIRA",
-      "clue": "Award-winning actor and former Pop Idol presenter discussing risk-taking",
+      "answer": "JAPANESE",
+      "clue": "Language being learned by award-winning actor Virginie Efira",
       "topic": "entertainment",
       "source": {
         "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
@@ -84,12 +98,12 @@
       }
     },
     {
-      "id": "6A",
-      "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "INDIA",
-      "clue": "Nation that humbled England in the inaugural women's Test at Lord's",
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "SPIN",
+      "clue": "Cricket column that selected the 2026 women's World XI",
       "topic": "sports",
       "source": {
         "title": "The women’s cricket team of the year",
@@ -98,30 +112,16 @@
       }
     },
     {
-      "id": "7D",
-      "direction": "down",
-      "row": 7,
-      "col": 7,
-      "answer": "EMO",
-      "clue": "Musical genre whose journey from 80s DC punk roots was explored over the summer",
-      "topic": "entertainment",
-      "source": {
-        "title": "Midwest emo, jazz manouche and innards-wobbling metal: the best old music we discovered in 2026",
-        "url": "https://www.theguardian.com/music/2026/dec/30/the-best-old-music-we-discovered-in-2026",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "8A",
+      "id": "7A",
       "direction": "across",
       "row": 9,
-      "col": 3,
-      "answer": "COWBOYS",
-      "clue": "NFL franchise enduring a disastrous season with just five wins under Jerry Jones",
+      "col": 1,
+      "answer": "MERCY",
+      "clue": "What Liverpool failed to show during their five-goal fightback",
       "topic": "sports",
       "source": {
-        "title": "Who is to blame for the Cowboys’ disastrous season? All roads lead to Jerry Jones",
-        "url": "https://www.theguardian.com/sport/2026/dec/30/dallas-cowboys-disaster-season-blame-jerry-jones-dak-prescott",
+        "title": "Liverpool show no mercy with five-goal fightback as Mings red costs Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
         "published_date": "2026-12-30"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "8A",
-          "guess": "COWBOYS"
+          "word": "7A",
+          "guess": "MERCY"
         },
         {
-          "word": "3D",
-          "guess": "CHIESA"
-        },
-        {
-          "word": "6A",
-          "guess": "INDIA"
-        },
-        {
-          "word": "2A",
-          "guess": "FRANCISCO"
-        },
-        {
-          "word": "7D",
-          "guess": "EMO"
-        },
-        {
-          "word": "4A",
-          "guess": "CHRIST"
+          "word": "6D",
+          "guess": "SPIN"
         },
         {
           "word": "1D",
-          "guess": "YOUGOVICS"
+          "guess": "BOUNCE"
         },
         {
-          "word": "5D",
-          "guess": "ASTON"
+          "word": "5A",
+          "guess": "JAPANESE"
+        },
+        {
+          "word": "4A",
+          "guess": "COWS"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 6
+      "gave_up": true,
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "EFIRA"
+          "word": "5A",
+          "guess": "JAPANESE"
         },
         {
-          "word": "7D",
-          "guess": "EMO"
-        },
-        {
-          "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "COWBOYS"
+          "word": "3D",
+          "guess": "CASINO"
         },
         {
           "word": "4A",
-          "guess": "CHRIST"
+          "guess": "COWS"
         },
         {
-          "word": "6A",
-          "guess": "INDIA"
+          "word": "7A",
+          "guess": "MERCY"
+        },
+        {
+          "word": "2A",
+          "guess": "GLITCH"
+        },
+        {
+          "word": "4D",
+          "guess": "CLAUDE"
+        },
+        {
+          "word": "6D",
+          "guess": "SPIN"
         },
         {
           "word": "1D",
           "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": "CHIESA"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "COWBOYS"
-        },
-        {
           "word": "4A",
-          "guess": "CHRIST"
+          "guess": "COWS"
+        },
+        {
+          "word": "2A",
+          "guess": "GLITCH"
+        },
+        {
+          "word": "4D",
+          "guess": "CLAUDE"
+        },
+        {
+          "word": "7A",
+          "guess": "MERCY"
+        },
+        {
+          "word": "5A",
+          "guess": "JAPANESE"
+        },
+        {
+          "word": "6D",
+          "guess": "SPIN"
         },
         {
           "word": "3D",
-          "guess": "CHIESA"
+          "guess": "CASINO"
         },
         {
-          "word": "5D",
-          "guess": ""
-        },
-        {
-          "word": "6A",
-          "guess": "INDIA"
-        },
-        {
-          "word": "7D",
-          "guess": "EMO"
+          "word": "1D",
+          "guess": "BOUNCE"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     }
   ]
 }

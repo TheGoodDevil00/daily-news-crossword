@@ -2,108 +2,24 @@
   "puzzle_id": "round-3",
   "news_date": "2026-12-25",
   "grid": [
-    "PITCH####",
-    "H########",
-    "O###G##M#",
-    "T##PANTO#",
-    "O#F#M##V#",
-    "SERBIA#I#",
-    "##I#N##E#",
-    "##EGGS#S#",
-    "##S######"
+    "##BLAST##",
+    "####M#H##",
+    "####B#R##",
+    "FOG#I#E##",
+    "O#ALTMAN#",
+    "R#P#I#D##",
+    "E#S#O####",
+    "S###N####",
+    "T#CUSHION"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "PITCH",
-      "clue": "Playing surface where a forgotten goalie remained long after the whistle",
-      "topic": "sports",
-      "source": {
-        "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
-        "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 1,
-      "answer": "PHOTOS",
-      "clue": "Visual images capturing high-speed racing moments",
-      "topic": "sports",
-      "source": {
-        "title": "The 26 best sports photos of 2026 - and the stories behind them",
-        "url": "https://www.bbc.co.uk/sport/articles/cq0k667pn4lmo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "GAMING",
-      "clue": "Interactive hobby featured in Dominik Diamond's family retrospective",
-      "topic": "entertainment",
-      "source": {
-        "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
-        "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 8,
-      "answer": "MOVIES",
-      "clue": "Feature films currently recommended by arts reviewers",
-      "topic": "entertainment",
-      "source": {
-        "title": "6 New Movies Our Critics Are Talking About This Week",
-        "url": "https://www.nytimes.com/2026/12/25/movies/6-new-movies-our-critics-are-talking-about-this-week.html",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 4,
-      "col": 4,
-      "answer": "PANTO",
-      "clue": "Festive theatrical show put on by touring England cricketers",
-      "topic": "sports",
-      "source": {
-        "title": "When England's players held a Christmas panto",
-        "url": "https://www.bbc.co.uk/sport/cricket/articles/cq622m64gd85o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 5,
       "col": 3,
-      "answer": "FRIES",
-      "clue": "Fried potato side produced by the company facing a family lawsuit",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Feuds and a Fortune: A French Fry Heiress Takes the Family Firm to Court",
-        "url": "https://www.nytimes.com/2026/12/25/world/canada/eleanor-mccain-court-new-brunswick.html",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "SERBIA",
-      "clue": "Balkan nation shaken by a deadly blast",
+      "answer": "BLAST",
+      "clue": "Deadly event in Serbia that heightened energy infrastructure concerns",
       "topic": "current_affairs",
       "source": {
         "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
@@ -112,16 +28,100 @@
       }
     },
     {
-      "id": "7A",
-      "direction": "across",
-      "row": 8,
-      "col": 3,
-      "answer": "EGGS",
-      "clue": "Breakfast food featured in culinary advice on avoiding overbeating",
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "AMBITIONS",
+      "clue": "The Gulf's goals for artificial intelligence tested by U.S. politics",
       "topic": "current_affairs",
       "source": {
-        "title": "A Spoiler-Filled Guide to ‘You Can See Everything’ [Re-Air]",
-        "url": "https://www.nytimes.com/2026/12/25/podcasts/hardfork-you-can-see-everything-reair.html",
+        "title": "Iranian Drones and U.S. Politics Test the Gulf’s A.I. Ambitions",
+        "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "THREAD",
+      "clue": "Imminent AI-accelerated creative collapse mentioned in the gaming review",
+      "topic": "entertainment",
+      "source": {
+        "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
+        "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "FOG",
+      "clue": "Weather condition that left a Charlton goalkeeper alone on the pitch",
+      "topic": "sports",
+      "source": {
+        "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
+        "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "FOREST",
+      "clue": "Second word of the Nottingham-based opponent for United's vital clash",
+      "topic": "sports",
+      "source": {
+        "title": "No Christmas Day off for Man Utd! Mauricio Pochettino calls bottom-of-the-table squad into Carrington ahead of vital Nottingham Forest clash",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWHozbDFKVl9mS2hURmFWODZZQ2tsWjc1R25idmtKdVg1bW9IRFdoNWJnU0plNm01anRnbUV5MzlmX1hyeFB4a2tlS0hrZnFyejJNX0lBSXNLRGdiakZMWU41cll4V3JtUXk4NUd0TEJfMTVJWUpJdzZfN0VZVlNrYjR0eDF6OE0?oc=5",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "GAPS",
+      "clue": "Shortfalls in public services that protesters want the rich to plug",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Could an exit tax end Italy’s position as a haven for the super-rich?",
+        "url": "https://www.theguardian.com/world/2026/dec/25/italy-exit-tax-super-rich-giorgia-meloni",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "ALTMAN",
+      "clue": "OpenAI figure portrayed by Andrew Garfield in the film \"Artificial",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
+        "url": "https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "CUSHION",
+      "clue": "Six-point lead held by a Premier League fan's team at mid-season",
+      "topic": "sports",
+      "source": {
+        "title": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
+        "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far",
         "published_date": "2026-12-25"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "PITCH"
-        },
-        {
-          "word": "1D",
-          "guess": "PHOTOS"
-        },
-        {
           "word": "4A",
-          "guess": "PANTO"
+          "guess": "FOG"
         },
         {
-          "word": "3D",
-          "guess": "MOVIES"
-        },
-        {
-          "word": "2D",
-          "guess": "GAMING"
-        },
-        {
-          "word": "5D",
-          "guess": "FRIES"
-        },
-        {
-          "word": "6A",
-          "guess": "SERBIA"
+          "word": "4D",
+          "guess": "FOREST"
         },
         {
           "word": "7A",
+          "guess": "CUSHION"
+        },
+        {
+          "word": "6A",
+          "guess": "ALTMAN"
+        },
+        {
+          "word": "5D",
+          "guess": "GAPS"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
           "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 7
+      "gave_up": true,
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "GAMING"
+          "word": "6A",
+          "guess": "ALTMAN"
         },
         {
           "word": "3D",
-          "guess": "MOVIES"
+          "guess": "THREAT"
         },
         {
           "word": "4A",
-          "guess": "PANTO"
+          "guess": "FOG"
         },
         {
-          "word": "1A",
-          "guess": "PITCH"
-        },
-        {
-          "word": "1D",
-          "guess": "PHOTOS"
+          "word": "4D",
+          "guess": "FOREST"
         },
         {
           "word": "5D",
-          "guess": "FRIES"
-        },
-        {
-          "word": "6A",
-          "guess": "BOSNIA"
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "EGGY"
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 6
+      "gave_up": true,
+      "words_solved": 3
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "FRIES"
-        },
-        {
-          "word": "6A",
-          "guess": "SERBIA"
-        },
-        {
-          "word": "7A",
-          "guess": "EGGS"
-        },
-        {
-          "word": "4A",
-          "guess": "PANTO"
-        },
-        {
           "word": "1A",
-          "guess": "PITCH"
-        },
-        {
-          "word": "1D",
-          "guess": "PHOTOS"
+          "guess": "BLAST"
         },
         {
           "word": "2D",
-          "guess": "GAMING"
+          "guess": "AMBITIONS"
+        },
+        {
+          "word": "5D",
+          "guess": "GAPS"
+        },
+        {
+          "word": "6A",
+          "guess": "ALTMAN"
+        },
+        {
+          "word": "4A",
+          "guess": "FOG"
+        },
+        {
+          "word": "4D",
+          "guess": "FOREST"
+        },
+        {
+          "word": "7A",
+          "guess": "ARSENAL"
         },
         {
           "word": "3D",
-          "guess": "MOVIES"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 6
     }
   ]
 }

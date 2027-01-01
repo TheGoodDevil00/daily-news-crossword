@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 from unittest import mock
 
 import check_puzzle
@@ -16,6 +16,7 @@ from news_crossword.creator import (
     CREATOR_SYSTEM_PROMPT,
     EDITORIAL_POLISH_SYSTEM_PROMPT,
     _audit_beat_deep_giveaways,
+    _clean_clue_text,
     _polish_placed_clues,
     _verify_candidates,
     create_puzzle,
@@ -197,7 +198,7 @@ class CrosswordEngineTests(unittest.TestCase):
             "LLM_PLAYER_MODEL": "gemini-3.5-flash-lite",
         }
         with mock.patch.dict(os.environ, env, clear=True):
-            client = LLMClient()
+            client = LLMClient(load_env=False)
             self.assertEqual(client.endpoints["creator"].provider, "openrouter")
             self.assertEqual(client.endpoints["creator"].model, "prime-intellect/intellect-4:free")
             self.assertEqual(client.endpoints["player"].provider, "gemini")
@@ -228,7 +229,7 @@ class CrosswordEngineTests(unittest.TestCase):
             return '{"ok": true}', 10, 5
 
         with mock.patch.dict(os.environ, env, clear=True):
-            client = LLMClient()
+            client = LLMClient(load_env=False)
             with mock.patch.object(LLMClient, "_dispatch", fake_dispatch), mock.patch("time.sleep", return_value=None):
                 res1 = client.generate_json("creator", "sys", "usr")
                 res2 = client.generate_json("creator", "sys", "usr")
@@ -237,6 +238,126 @@ class CrosswordEngineTests(unittest.TestCase):
         # First call tried primary 3 times then fell back; second call skipped exhausted primary immediately!
         self.assertEqual(called_models.count("gemini-3-flash-preview"), 3)
         self.assertEqual(called_models.count("gemini-3.5-flash-lite"), 2)
+
+    def test_multi_key_round_robin_and_429_failover(self) -> None:
+        env = {
+            "GEMINI_API_KEY": "key-alpha",
+            "GEMINI_API_KEYS": "key-alpha,key-beta, key-gamma",
+            "GEMINI_API_KEY_2": "key-delta",
+            "GEMINI_API_KEY_1": "key-beta",  # duplicate should be deduplicated
+            "LLM_PROVIDER": "gemini",
+            "LLM_CREATOR_MODEL": "gemini-3-flash-preview",
+            "LLM_CREATOR_FALLBACK_MODELS": "gemini:gemini-3.5-flash-lite",
+        }
+        seen_keys: List[str] = []
+
+        def ok_dispatch(self_client: Any, role: str, endpoint: Any, *args: Any, **kwargs: Any) -> Any:
+            seen_keys.append(endpoint.api_key)
+            return '{"ok": true}', 5, 5
+
+        with mock.patch.dict(os.environ, env, clear=True):
+            client = LLMClient(load_env=False)
+            desc = client.describe()
+            self.assertEqual(desc["api_keys"], "gemini=4")
+            # Ensure actual secrets never leak into describe()
+            for secret in ("key-alpha", "key-beta", "key-gamma", "key-delta"):
+                self.assertNotIn(secret, json.dumps(desc))
+
+            with mock.patch.object(LLMClient, "_dispatch", ok_dispatch):
+                for _ in range(6):
+                    self.assertEqual(client.generate_json("creator", "sys", "usr"), {"ok": True})
+
+        self.assertEqual(
+            seen_keys,
+            ["key-alpha", "key-beta", "key-gamma", "key-delta", "key-alpha", "key-beta"],
+        )
+        self.assertEqual(client.key_usage["gemini"], {1: 2, 2: 2, 3: 1, 4: 1})
+
+        # Now test zero-sleep instant failover when key-alpha hits HTTP 429 and key-beta hits daily quota
+        failover_calls: List[Tuple[str, str]] = []
+        sleep_calls: List[float] = []
+
+        def flaky_dispatch(self_client: Any, role: str, endpoint: Any, *args: Any, **kwargs: Any) -> Any:
+            failover_calls.append((endpoint.model, endpoint.api_key))
+            if endpoint.model == "gemini-3-flash-preview" and endpoint.api_key == "key-alpha":
+                raise urllib.error.HTTPError(
+                    url="https://example.com",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={},
+                    fp=io.BytesIO(b"rate limit exceeded"),
+                )
+            if endpoint.model == "gemini-3-flash-preview" and endpoint.api_key == "key-beta":
+                raise urllib.error.HTTPError(
+                    url="https://example.com",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={},
+                    fp=io.BytesIO(b"GenerateRequestsPerDayPerProjectPerModel exhausted"),
+                )
+            return '{"ok": true}', 5, 5
+
+        with mock.patch.dict(os.environ, env, clear=True):
+            client2 = LLMClient(load_env=False)
+            with (
+                mock.patch.object(LLMClient, "_dispatch", flaky_dispatch),
+                mock.patch("time.sleep", side_effect=lambda s: sleep_calls.append(s)),
+            ):
+                # Call 1: key-alpha 429 -> key-beta daily 429 -> key-gamma succeeds with ZERO sleeps!
+                self.assertEqual(client2.generate_json("creator", "sys", "usr"), {"ok": True})
+                # Call 2: next round-robin is key-delta -> succeeds immediately
+                self.assertEqual(client2.generate_json("creator", "sys", "usr"), {"ok": True})
+                # Call 3: key-alpha is cooling down, key-beta is exhausted -> skips both to key-gamma!
+                self.assertEqual(client2.generate_json("creator", "sys", "usr"), {"ok": True})
+
+        self.assertEqual(sleep_calls, [])
+        self.assertEqual(
+            failover_calls,
+            [
+                ("gemini-3-flash-preview", "key-alpha"),
+                ("gemini-3-flash-preview", "key-beta"),
+                ("gemini-3-flash-preview", "key-gamma"),
+                ("gemini-3-flash-preview", "key-delta"),
+                ("gemini-3-flash-preview", "key-gamma"),
+            ],
+        )
+
+    def test_multi_key_round_robin_is_provider_agnostic(self) -> None:
+        # Verify OpenRouter, OpenAI, Anthropic, and Groq all support multi-key round-robin & 402/429 failover
+        for prov, plural_var, single_var in (
+            ("openrouter", "OPENROUTER_API_KEYS", "OPENROUTER_API_KEY"),
+            ("openai", "OPENAI_API_KEYS", "OPENAI_API_KEY"),
+            ("anthropic", "ANTHROPIC_API_KEYS", "ANTHROPIC_API_KEY"),
+            ("groq", "GROQ_API_KEYS", "GROQ_API_KEY"),
+        ):
+            env = {
+                "LLM_PROVIDER": prov,
+                single_var: f"{prov}-k1",
+                plural_var: f"{prov}-k1,{prov}-k2,{prov}-k3",
+            }
+            seen: List[str] = []
+
+            def dispatch_stub(self_client: Any, role: str, endpoint: Any, *args: Any, **kwargs: Any) -> Any:
+                seen.append(endpoint.api_key)
+                if endpoint.api_key.endswith("-k1"):
+                    raise urllib.error.HTTPError(
+                        url="https://example.com",
+                        code=402 if prov == "openrouter" else 429,
+                        msg="Limit",
+                        hdrs={},
+                        fp=io.BytesIO(b"insufficient_quota"),
+                    )
+                return '{"ok": true}', 4, 4
+
+            with mock.patch.dict(os.environ, env, clear=True):
+                client = LLMClient(load_env=False)
+                self.assertEqual(client.describe()["api_keys"], f"{prov}=3")
+                with mock.patch.object(LLMClient, "_dispatch", dispatch_stub), mock.patch("time.sleep", return_value=None):
+                    self.assertEqual(client.generate_json("creator", "sys", "usr"), {"ok": True})
+                    self.assertEqual(client.generate_json("player", "sys", "usr"), {"ok": True})
+                    self.assertEqual(client.generate_json("optimizer", "sys", "usr"), {"ok": True})
+            # k1 failed over immediately to k2, then rotated k3 -> k2 (skipping dead/exhausted k1)
+            self.assertEqual(seen, [f"{prov}-k1", f"{prov}-k2", f"{prov}-k3", f"{prov}-k2"])
 
     def test_validation_guards(self) -> None:
         self.assertTrue(contains_answer_leak("Global internet outage", "NET"))
@@ -251,6 +372,9 @@ class CrosswordEngineTests(unittest.TestCase):
         self.assertFalse(word_in_text("NET", "Internet outage hits region"))
         self.assertTrue(is_clean_answer("MERGER"))
         self.assertFalse(is_clean_answer("UNABLE"))
+        # Preserve trailing title quotes while stripping balanced outer quotes
+        self.assertEqual(_clean_clue_text('French farewell bid by "Emily in Paris"'), 'French farewell bid by "Emily in Paris"')
+        self.assertEqual(_clean_clue_text('"Wrapped outer quote clue"'), "Wrapped outer quote clue")
 
     def test_url_date_and_topic_normalization(self) -> None:
         self.assertTrue(_url_date_mismatch("https://example.com/sport/2026/jun/14/match", "2026-06-15"))

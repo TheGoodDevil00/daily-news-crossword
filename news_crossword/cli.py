@@ -90,7 +90,8 @@ def main(argv: List[str] | None = None) -> int:
         f"\nLLM usage: {llm.usage.calls} calls | "
         f"{llm.usage.prompt_tokens:,} prompt tokens | "
         f"{llm.usage.completion_tokens:,} completion tokens\n"
-        f"Models served: {llm.used_models}"
+        f"Models served: {llm.used_models}\n"
+        f"Key slots used: {llm.key_usage}"
     )
     return 0
 

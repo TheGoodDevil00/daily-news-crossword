@@ -2,42 +2,28 @@
   "puzzle_id": "round-5",
   "news_date": "2026-12-27",
   "grid": [
-    "SEQUEL###",
-    "H#####F##",
-    "O###C#R#L",
-    "R#DURGA#A",
-    "T###U#C#W",
-    "ASHES#T#Y",
-    "G###H#U#E",
-    "E#####R#R",
-    "S#PLAYERS"
+    "#########",
+    "B#S######",
+    "ATTACK###",
+    "T#A###P#B",
+    "T#DURGA#O",
+    "L#I###L#N",
+    "E#U#FRAUD",
+    "##M###C##",
+    "####GREDE"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "SEQUEL",
-      "clue": "Marvel release that held the top box office spot despite a steep drop",
-      "topic": "current_affairs",
-      "source": {
-        "title": "‘Avengers: Doomsday’ Is Again No. 1 at Box Office Despite Slowing Sales",
-        "url": "https://www.nytimes.com/2026/12/27/business/media/avengers-doomsday-movies-box-office-sales.html",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
       "id": "1D",
       "direction": "down",
-      "row": 1,
+      "row": 2,
       "col": 1,
-      "answer": "SHORTAGES",
-      "clue": "RAM and processor deficits driven by AI datacentre expansion",
-      "topic": "current_affairs",
+      "answer": "BATTLE",
+      "clue": "Surname of the first Tulalip Tribes member to play college basketball",
+      "topic": "sports",
       "source": {
-        "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
-        "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
@@ -45,23 +31,9 @@
       "id": "2D",
       "direction": "down",
       "row": 2,
-      "col": 7,
-      "answer": "FRACTURE",
-      "clue": "Facial injury sustained by a Big Bash spinner during a match",
-      "topic": "sports",
-      "source": {
-        "title": "Chohan to have surgery on facial fracture after team-mate collision",
-        "url": "https://www.bbc.co.uk/sport/cricket/articles/cvwyy4k056plo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "CRUSH",
-      "clue": "Tragic stadium crowd disaster before a show by French rapper Tiakola",
+      "col": 3,
+      "answer": "STADIUM",
+      "clue": "Yaoundé venue where a tragic crowd surge occurred during a concert",
       "topic": "entertainment",
       "source": {
         "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
@@ -70,26 +42,54 @@
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
+      "id": "3A",
+      "direction": "across",
       "row": 3,
-      "col": 9,
-      "answer": "LAWYERS",
-      "clue": "Legal counsel who withdrew representation from Elizabeth Holmes",
-      "topic": "current_affairs",
+      "col": 1,
+      "answer": "ATTACK",
+      "clue": "Manchester United squad unit that Pochettino is credited with revitalizing",
+      "topic": "sports",
       "source": {
-        "title": "Elizabeth Holmes’s Longtime Lawyers Will No Longer Represent Her",
-        "url": "https://www.nytimes.com/2026/12/27/business/elizabeth-holmes-legal-team.html",
+        "title": "Freedom and desire: Pochettino instils new belief in Manchester United attack | Will Unwin",
+        "url": "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
         "published_date": "2026-12-27"
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
+      "id": "4D",
+      "direction": "down",
       "row": 4,
+      "col": 7,
+      "answer": "PALACE",
+      "clue": "London club that fought back for a draw at Selhurst Park",
+      "topic": "sports",
+      "source": {
+        "title": "Arsenal goal was handball",
+        "url": "https://www.bbc.co.uk/sport/football/videos/cqkggnrgrx58o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "BOND",
+      "clue": "Type of volatile markets that battered the UK economy in 2026",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Five reasons to be cheerful about a UK economy defying the pessimists | Heather Stewart",
+        "url": "https://www.theguardian.com/business/2026/dec/27/five-reasons-cheerful-about-uk-economy-defying-pessimists",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
       "col": 3,
       "answer": "DURGA",
-      "clue": "Hindu deity whose imagery was worn by women in a removed fight sequence",
+      "clue": "Hindu goddess whose depiction in the film \"King\" sparked protests",
       "topic": "entertainment",
       "source": {
         "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
@@ -98,30 +98,30 @@
       }
     },
     {
-      "id": "6A",
+      "id": "7A",
       "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "ASHES",
-      "clue": "Cricket series for which Gus Atkinson secured his place",
-      "topic": "sports",
+      "row": 7,
+      "col": 5,
+      "answer": "FRAUD",
+      "clue": "Conviction the Theranos founder is challenging over claims of hidden evidence",
+      "topic": "current_affairs",
       "source": {
-        "title": "Captain's dream Atkinson a true all-rounder",
-        "url": "https://www.bbc.co.uk/sport/cricket/articles/ckz66p30z2gpo?at_medium=RSS&at_campaign=rss",
+        "title": "Elizabeth Holmes’s Longtime Lawyers Will No Longer Represent Her",
+        "url": "https://www.nytimes.com/2026/12/27/business/elizabeth-holmes-legal-team.html",
         "published_date": "2026-12-27"
       }
     },
     {
-      "id": "7A",
+      "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 3,
-      "answer": "PLAYERS",
-      "clue": "Athletes in the Women's Super League highlighted by BBC Sport",
-      "topic": "sports",
+      "col": 5,
+      "answer": "GREDE",
+      "clue": "Skims co-founder and entrepreneur who is \"not a people pleaser",
+      "topic": "current_affairs",
       "source": {
-        "title": "Five WSL players we should all know about for 2027",
-        "url": "https://www.bbc.co.uk/sport/football/articles/c3x228dq14n7o?at_medium=RSS&at_campaign=rss",
+        "title": "Emma Grede Is Not a ‘People Pleaser’",
+        "url": "https://www.nytimes.com/2026/12/27/business/emma-grede-skims-good-american.html",
         "published_date": "2026-12-27"
       }
     }
@@ -131,118 +131,114 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "1D",
+          "guess": "BATTLE"
+        },
+        {
+          "word": "3A",
+          "guess": "ATTACK"
+        },
+        {
+          "word": "4D",
+          "guess": "PALACE"
+        },
+        {
           "word": "2D",
-          "guess": "FRACTURE"
+          "guess": "STADIUM"
+        },
+        {
+          "word": "5D",
+          "guess": ""
         },
         {
           "word": "6A",
-          "guess": "ASHES"
-        },
-        {
-          "word": "1A",
           "guess": ""
         },
         {
           "word": "7A",
-          "guess": "PLAYERS"
-        },
-        {
-          "word": "3D",
-          "guess": "CRUSH"
-        },
-        {
-          "word": "1D",
-          "guess": "SHORTAGES"
-        },
-        {
-          "word": "4D",
-          "guess": "LAWYERS"
-        },
-        {
-          "word": "5A",
-          "guess": "SHIVA"
+          "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 6
+      "gave_up": true,
+      "words_solved": 4
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "CRUSH"
-        },
-        {
-          "word": "5A",
-          "guess": "DURGA"
-        },
-        {
-          "word": "1A",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": "LAWYERS"
-        },
-        {
           "word": "2D",
-          "guess": "FRACTURE"
+          "guess": "STADIUM"
         },
         {
           "word": "6A",
-          "guess": "ASHES"
+          "guess": "DURGA"
+        },
+        {
+          "word": "8A",
+          "guess": "GREDE"
+        },
+        {
+          "word": "3A",
+          "guess": "ATTACK"
         },
         {
           "word": "7A",
-          "guess": "PLAYERS"
+          "guess": "FRAUD"
+        },
+        {
+          "word": "5D",
+          "guess": "BOND"
+        },
+        {
+          "word": "4D",
+          "guess": "PALACE"
         },
         {
           "word": "1D",
-          "guess": ""
+          "guess": "BAATZ"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
+          "word": "8A",
+          "guess": "GREDE"
+        },
+        {
+          "word": "7A",
+          "guess": "FRAUD"
+        },
+        {
+          "word": "3A",
+          "guess": "ATTACK"
+        },
+        {
+          "word": "2D",
+          "guess": "STADIUM"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
           "guess": ""
         },
         {
           "word": "1D",
-          "guess": "SHORTAGES"
-        },
-        {
-          "word": "3D",
-          "guess": "CRUSH"
-        },
-        {
-          "word": "2D",
-          "guess": "FRACTURE"
+          "guess": ""
         },
         {
           "word": "4D",
-          "guess": "LAWYERS"
-        },
-        {
-          "word": "5A",
-          "guess": "SHIVA"
-        },
-        {
-          "word": "6A",
-          "guess": "ASHES"
-        },
-        {
-          "word": "7A",
-          "guess": "PLAYERS"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     }
   ]
 }

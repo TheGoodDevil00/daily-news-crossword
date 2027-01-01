@@ -355,7 +355,7 @@ def reflect_and_update_policy(
         system_prompt=OPTIMIZER_SYSTEM_PROMPT,
         user_prompt=user_prompt,
         temperature=0.2,
-        max_tokens=2048,
+        max_tokens=4096,
     )
     if not isinstance(resp, dict):
         resp = {}

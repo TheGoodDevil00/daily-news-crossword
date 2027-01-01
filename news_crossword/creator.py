@@ -168,6 +168,14 @@ TODAY'S VERIFIED NEWS EDITION ({len(articles)} articles):
     return prompt
 
 
+def _clean_clue_text(raw: Any) -> str:
+    """Collapse whitespace and strip only balanced outer double quotes."""
+    text = re.sub(r"\s+", " ", str(raw or "")).strip()
+    if len(text) >= 2 and text.startswith('"') and text.endswith('"'):
+        text = text[1:-1].strip()
+    return text
+
+
 def _verify_candidates(
     raw_items: Any,
     articles_by_id: Dict[str, NewsArticle],
@@ -195,7 +203,7 @@ def _verify_candidates(
         if not word_in_text(raw_ans, _visible_article_text(art)):
             continue
 
-        clue = re.sub(r"\s+", " ", str(item.get("clue", ""))).strip().strip('"')
+        clue = _clean_clue_text(item.get("clue", ""))
         if not is_clean_clue(clue, raw_ans):
             continue
 
@@ -462,7 +470,7 @@ def _polish_placed_clues(
     updates: Dict[str, str] = {}
     for row in raw_clues:
         if isinstance(row, dict) and row.get("id") and row.get("clue"):
-            updates[str(row["id"]).strip().upper()] = re.sub(r"\s+", " ", str(row["clue"])).strip().strip('"')
+            updates[str(row["id"]).strip().upper()] = _clean_clue_text(row["clue"])
 
     for w in placed:
         new_clue = updates.get(w.id)
