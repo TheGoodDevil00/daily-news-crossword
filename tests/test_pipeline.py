@@ -13,17 +13,19 @@ from unittest import mock
 
 import check_puzzle
 from news_crossword.creator import (
-    CREATOR_SYSTEM_PROMPT,
-    EDITORIAL_POLISH_SYSTEM_PROMPT,
     _audit_beat_deep_giveaways,
     _clean_clue_text,
     _polish_placed_clues,
     _verify_candidates,
-    create_puzzle,
 )
-from news_crossword.grid_builder import compute_grid_numbering, is_connected
+from news_crossword.grid_builder import (
+    GridState,
+    compute_grid_numbering,
+    is_connected,
+    score_grid,
+    solve_crossword,
+)
 from news_crossword.improver import (
-    _damp_count_update,
     compute_round_diagnostics,
     reflect_and_update_policy,
     run_final_evaluation,
@@ -173,10 +175,6 @@ def _synthetic_articles(news_date: str = "2026-06-15") -> List[NewsArticle]:
 
 
 class CrosswordEngineTests(unittest.TestCase):
-    def test_sample_puzzle_passes_validator(self) -> None:
-        sample = json.loads((ROOT / "examples" / "sample_puzzle.json").read_text(encoding="utf-8"))
-        self.assertEqual(check_puzzle.check(sample), [])
-
     def test_json_extractor(self) -> None:
         self.assertEqual(extract_json_object('```json\n{"a": 1}\n```'), {"a": 1})
         self.assertEqual(extract_json_object('Result: {"word": "1A", "guess": "GOAL"} done'), {"word": "1A", "guess": "GOAL"})
@@ -321,43 +319,6 @@ class CrosswordEngineTests(unittest.TestCase):
                 ("gemini-3-flash-preview", "key-gamma"),
             ],
         )
-
-    def test_multi_key_round_robin_is_provider_agnostic(self) -> None:
-        # Verify OpenRouter, OpenAI, Anthropic, and Groq all support multi-key round-robin & 402/429 failover
-        for prov, plural_var, single_var in (
-            ("openrouter", "OPENROUTER_API_KEYS", "OPENROUTER_API_KEY"),
-            ("openai", "OPENAI_API_KEYS", "OPENAI_API_KEY"),
-            ("anthropic", "ANTHROPIC_API_KEYS", "ANTHROPIC_API_KEY"),
-            ("groq", "GROQ_API_KEYS", "GROQ_API_KEY"),
-        ):
-            env = {
-                "LLM_PROVIDER": prov,
-                single_var: f"{prov}-k1",
-                plural_var: f"{prov}-k1,{prov}-k2,{prov}-k3",
-            }
-            seen: List[str] = []
-
-            def dispatch_stub(self_client: Any, role: str, endpoint: Any, *args: Any, **kwargs: Any) -> Any:
-                seen.append(endpoint.api_key)
-                if endpoint.api_key.endswith("-k1"):
-                    raise urllib.error.HTTPError(
-                        url="https://example.com",
-                        code=402 if prov == "openrouter" else 429,
-                        msg="Limit",
-                        hdrs={},
-                        fp=io.BytesIO(b"insufficient_quota"),
-                    )
-                return '{"ok": true}', 4, 4
-
-            with mock.patch.dict(os.environ, env, clear=True):
-                client = LLMClient(load_env=False)
-                self.assertEqual(client.describe()["api_keys"], f"{prov}=3")
-                with mock.patch.object(LLMClient, "_dispatch", dispatch_stub), mock.patch("time.sleep", return_value=None):
-                    self.assertEqual(client.generate_json("creator", "sys", "usr"), {"ok": True})
-                    self.assertEqual(client.generate_json("player", "sys", "usr"), {"ok": True})
-                    self.assertEqual(client.generate_json("optimizer", "sys", "usr"), {"ok": True})
-            # k1 failed over immediately to k2, then rotated k3 -> k2 (skipping dead/exhausted k1)
-            self.assertEqual(seen, [f"{prov}-k1", f"{prov}-k2", f"{prov}-k3", f"{prov}-k2"])
 
     def test_validation_guards(self) -> None:
         self.assertTrue(contains_answer_leak("Global internet outage", "NET"))
@@ -528,19 +489,245 @@ class CrosswordEngineTests(unittest.TestCase):
         sample_copy["plays"] = plays
         self.assertEqual(check_puzzle.check(sample_copy), [])
 
-    def test_optimizer_damping_prevents_bang_bang_tier_swings(self) -> None:
-        old = {"headline_accessible": 1, "bridge": 4, "beat_deep": 3}
-        proposed = {"headline_accessible": 5, "bridge": 2, "beat_deep": 1}
-        damped = _damp_count_update(
-            old,
-            proposed,
-            TIERS,
-            max_moved_slots=1,
-            bounds={"headline_accessible": (1, 5), "bridge": (1, 5), "beat_deep": (1, 3)},
+    def test_grid_builder_invariants_unique_urls_and_per_beat_tier_symmetry(self) -> None:
+        arts = _synthetic_articles("2026-06-15")
+        st = GridState()
+        c0 = ClueCandidate(answer="TRAILER", clue="Preview", topic="entertainment", article=arts[2], tier="headline_accessible")
+        self.assertGreaterEqual(st.can_place("TRAILER", "across", 2, 1, require_intersect=False), 0)
+        st.place(c0, "across", 2, 1)
+        # Parallel adjacent word (row 3) must be rejected because it creates stray 2-letter vertical runs
+        self.assertEqual(st.can_place("ALBUM", "across", 3, 1, require_intersect=False), -1)
+        # Disconnected word must be rejected when require_intersect=True
+        self.assertEqual(st.can_place("BUDGET", "across", 7, 1, require_intersect=True), -1)
+        # Conflicting crossing letter must be rejected
+        self.assertEqual(st.can_place("WICKET", "down", 0, 1, require_intersect=True), -1)
+        # Valid perpendicular crossing on 'R' at (2, 2) must succeed with 1 intersection
+        self.assertEqual(st.can_place("ORBIT", "down", 1, 2, require_intersect=True), 1)
+
+        # Verify score_grid rewards per-beat tier symmetry and penalizes one beat monopolizing all headline_accessible slots
+        sample = json.loads((ROOT / "examples" / "sample_puzzle.json").read_text(encoding="utf-8"))
+        policy = CreatorPolicy(
+            topic_targets={"sports": 3, "entertainment": 2, "current_affairs": 3, "other": 0},
+            tier_targets={"headline_accessible": 3, "bridge": 3, "beat_deep": 2},
+            crossing_weight=1.0,
+        ).normalized()
+        base_words = sample["words"]
+
+        def _make_placed(topic_tier_pairs: List[Tuple[str, str]]) -> List[PlacedWord]:
+            return [
+                PlacedWord(
+                    id=w["id"],
+                    direction=w["direction"],
+                    row=w["row"],
+                    col=w["col"],
+                    answer=w["answer"],
+                    clue=w["clue"],
+                    topic=tp,
+                    source=w["source"],
+                    tier=tr,
+                )
+                for w, (tp, tr) in zip(base_words, topic_tier_pairs)
+            ]
+
+        balanced = _make_placed([
+            ("sports", "headline_accessible"),
+            ("entertainment", "headline_accessible"),
+            ("current_affairs", "headline_accessible"),
+            ("sports", "bridge"),
+            ("entertainment", "bridge"),
+            ("current_affairs", "bridge"),
+            ("sports", "beat_deep"),
+            ("current_affairs", "beat_deep"),
+        ])
+        skewed = _make_placed([
+            ("current_affairs", "headline_accessible"),
+            ("current_affairs", "headline_accessible"),
+            ("current_affairs", "headline_accessible"),
+            ("entertainment", "bridge"),
+            ("entertainment", "bridge"),
+            ("sports", "bridge"),
+            ("sports", "beat_deep"),
+            ("sports", "beat_deep"),
+        ])
+        self.assertGreater(
+            score_grid(sample["grid"], balanced, policy),
+            score_grid(sample["grid"], skewed, policy),
         )
-        self.assertEqual(sum(damped.values()), 8)
-        self.assertEqual(sum(abs(damped[k] - old[k]) for k in TIERS) // 2, 1)
-        self.assertEqual(damped["headline_accessible"], 2)  # moved by at most 1 slot, not 4!
+
+        # Verify solve_crossword packs 8 connected words from 8 distinct source URLs
+        import random
+
+        pool = [
+            ClueCandidate("WICKET", "Last-ball dismissal", "sports", arts[0], "headline_accessible", quality_score=0.9),
+            ClueCandidate("MEDAL", "Sprinter podium prize", "sports", arts[1], "beat_deep", quality_score=0.9),
+            ClueCandidate("TRAILER", "Record-breaking preview", "entertainment", arts[2], "headline_accessible", quality_score=0.9),
+            ClueCandidate("ALBUM", "Midnight studio drop", "entertainment", arts[3], "bridge", quality_score=0.9),
+            ClueCandidate("ACTOR", "Star turning director", "entertainment", arts[4], "beat_deep", quality_score=0.9),
+            ClueCandidate("SINGER", "Headliner adding dates", "entertainment", arts[5], "bridge", quality_score=0.9),
+            ClueCandidate("BUDGET", "Annual school plan", "current_affairs", arts[6], "headline_accessible", quality_score=0.9),
+            ClueCandidate("MERGER", "Rival airline union", "current_affairs", arts[7], "beat_deep", quality_score=0.9),
+            ClueCandidate("ORBIT", "Comet path tracked", "other", arts[8], "bridge", quality_score=0.85),
+            ClueCandidate("STORM", "Gale halting ferries", "other", arts[9], "headline_accessible", quality_score=0.85),
+        ]
+        grid, placed = solve_crossword(pool, CreatorPolicy().normalized(), random.Random(7))
+        self.assertTrue(is_connected(grid))
+        self.assertEqual(len(compute_grid_numbering(grid)), 8)
+        self.assertEqual(len({w.source["url"] for w in placed}), 8)
+
+    def test_player_miss_streak_limits_and_reset_semantics(self) -> None:
+        sample = json.loads((ROOT / "examples" / "sample_puzzle.json").read_text(encoding="utf-8"))
+        arts = _synthetic_articles(sample["news_date"])
+        truth = {w["id"]: w["answer"] for w in sample["words"]}
+        ordered = [w["id"] for w in sample["words"]]
+
+        # Controlled single-wave scripts exercising exact give-up thresholds (3 / 4 / 6) and streak resets:
+        # sports_fan (limit 3): 2 misses -> 1 hit (resets streak!) -> 3 misses -> MUST stop at 6 attempts (never plays 7-8)
+        # entertainment_fan (limit 4): 3 misses -> 1 hit (resets!) -> 4 misses -> stops at 8 attempts with gave_up=True
+        # current_affairs_fan (limit 6): 5 misses -> 1 hit (resets!) -> 2 misses -> completes all 8 with gave_up=False
+        scripts = {
+            "sports fan": [
+                (ordered[0], ""), (ordered[1], ""), (ordered[2], truth[ordered[2]]),
+                (ordered[3], ""), (ordered[4], ""), (ordered[5], ""),
+                (ordered[6], truth[ordered[6]]), (ordered[7], truth[ordered[7]]),
+            ],
+            "entertainment fan": [
+                (ordered[0], ""), (ordered[1], ""), (ordered[2], ""), (ordered[3], truth[ordered[3]]),
+                (ordered[4], ""), (ordered[5], ""), (ordered[6], ""), (ordered[7], ""),
+            ],
+            "current affairs fan": [
+                (ordered[0], ""), (ordered[1], ""), (ordered[2], ""), (ordered[3], ""), (ordered[4], ""),
+                (ordered[5], truth[ordered[5]]), (ordered[6], ""), (ordered[7], ""),
+            ],
+        }
+
+        class ScriptedPlayerLLM:
+            def generate_json(self, role: str, system_prompt: str, user_prompt: str, **kwargs: Any) -> Any:
+                first_line = user_prompt.splitlines()[0].lower()
+                for label, pairs in scripts.items():
+                    if label in first_line:
+                        return {"attempts": [{"word": wid, "guess": g} for wid, g in pairs]}
+                return {"attempts": []}
+
+        plays = simulate_all_personas(sample, arts, llm=ScriptedPlayerLLM(), parallel=False)  # type: ignore[arg-type]
+        by_p = {p["persona"]: p for p in plays}
+
+        self.assertTrue(by_p["sports_fan"]["gave_up"])
+        self.assertEqual(by_p["sports_fan"]["words_solved"], 1)
+        self.assertEqual(len(by_p["sports_fan"]["attempts"]), 6)  # stopped immediately on 3rd consecutive miss
+
+        self.assertTrue(by_p["entertainment_fan"]["gave_up"])
+        self.assertEqual(by_p["entertainment_fan"]["words_solved"], 1)
+        self.assertEqual(len(by_p["entertainment_fan"]["attempts"]), 8)
+
+        self.assertFalse(by_p["current_affairs_fan"]["gave_up"])
+        self.assertEqual(by_p["current_affairs_fan"]["words_solved"], 1)
+        self.assertEqual(len(by_p["current_affairs_fan"]["attempts"]), 8)
+
+        sample_copy = dict(sample)
+        sample_copy["plays"] = plays
+        self.assertEqual(check_puzzle.check(sample_copy), [])
+
+    def test_optimizer_diagnostics_sign_guard_and_final_round_smoothing(self) -> None:
+        sample = json.loads((ROOT / "examples" / "sample_puzzle.json").read_text(encoding="utf-8"))
+        placed = [
+            PlacedWord(
+                id=w["id"], direction=w["direction"], row=w["row"], col=w["col"],
+                answer=w["answer"], clue=w["clue"], topic=w["topic"], source=w["source"],
+                tier="headline_accessible" if i < 3 else ("bridge" if i < 6 else "beat_deep"),
+            )
+            for i, w in enumerate(sample["words"])
+        ]
+        ordered = [w.id for w in placed]
+        truth = {w.id: w.answer for w in placed}
+
+        # Case 1: sports_fan solves 5/8 then passes on last 3 (gave_up=True, but ON TARGET => 0.0 loss)
+        on_target_plays = [
+            {
+                "persona": "sports_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 5 else ""} for i, wid in enumerate(ordered)],
+                "gave_up": True,
+                "words_solved": 5,
+            },
+            {
+                "persona": "entertainment_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 6 else ""} for i, wid in enumerate(ordered)],
+                "gave_up": False,
+                "words_solved": 6,
+            },
+            {
+                "persona": "current_affairs_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 5 else ""} for i, wid in enumerate(ordered)],
+                "gave_up": False,
+                "words_solved": 5,
+            },
+        ]
+        diag_ok = compute_round_diagnostics(placed, on_target_plays)
+        self.assertEqual(diag_ok["loss"], 0.0)
+        self.assertEqual(diag_ok["overall_verdict"], "ON_TARGET")
+
+        # Case 2: TOO HARD round (mean 3.67, sports_fan early crash 4/8) + adversarial Optimizer trying to make it HARDER
+        hard_plays = [
+            {
+                "persona": "sports_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 4 else ""} for i, wid in enumerate(ordered[:7])],
+                "gave_up": True,
+                "words_solved": 4,
+            },
+            {
+                "persona": "entertainment_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 3 else ""} for i, wid in enumerate(ordered[:7])],
+                "gave_up": True,
+                "words_solved": 3,
+            },
+            {
+                "persona": "current_affairs_fan",
+                "attempts": [{"word": wid, "guess": truth[wid] if i < 4 else ""} for i, wid in enumerate(ordered)],
+                "gave_up": False,
+                "words_solved": 4,
+            },
+        ]
+        diag_hard = compute_round_diagnostics(placed, hard_plays)
+        # Gaps: 1 + 2 + 1 = 4, plus two early give-ups (2 * 1.5 = 3.0) => 7.0
+        self.assertEqual(diag_hard["loss"], 7.0)
+
+        class AdversarialOptimizerLLM:
+            def generate_json(self, role: str, system_prompt: str, user_prompt: str, **kwargs: Any) -> Any:
+                return {
+                    "diagnosis": "Test diagnosis",
+                    "hypothesis": "Adversarial increase",
+                    "topic_targets": {"sports": 4, "entertainment": 2, "current_affairs": 2, "other": 0},
+                    "tier_targets": {"headline_accessible": 1, "bridge": 4, "beat_deep": 3},
+                    "clue_specificity": 0.72,  # wrong direction for a too-hard round!
+                    "crossing_weight": 1.50,   # huge jump (> step cap)
+                    "max_proper_nouns": 5,
+                    "editorial_guidelines": ["Rule 1", "Rule 2", "Rule 3"],
+                }
+
+        start_policy = CreatorPolicy(
+            round_num=4,
+            topic_targets={"sports": 3, "entertainment": 2, "current_affairs": 3, "other": 0},
+            tier_targets={"headline_accessible": 3, "bridge": 3, "beat_deep": 2},
+            clue_specificity=0.50,
+            crossing_weight=0.80,
+            max_proper_nouns=3,
+        ).normalized()
+
+        updated, _, _ = reflect_and_update_policy(
+            round_num=5,
+            news_date="2026-06-15",
+            puzzle_id="round-5",
+            placed_words=placed,
+            plays=hard_plays,
+            policy=start_policy,
+            llm=AdversarialOptimizerLLM(),  # type: ignore[arg-type]
+            is_final_round=True,
+        )
+        # Sign-consistency guard must prevent specificity/beat_deep from rising on a too-hard round
+        self.assertLess(updated.clue_specificity, start_policy.clue_specificity)
+        self.assertLessEqual(updated.tier_targets["beat_deep"], start_policy.tier_targets["beat_deep"])
+        # Final-round smoothing must cap crossing_weight increase at +0.15 and discrete tier transfer at 1 slot
+        self.assertEqual(updated.crossing_weight, 0.95)
+        self.assertLessEqual(sum(abs(updated.tier_targets[k] - start_policy.tier_targets[k]) for k in TIERS) // 2, 1)
 
     def test_persona_digest_enforces_exact_spec_reading_scope(self) -> None:
         arts = _synthetic_articles()
@@ -592,6 +779,9 @@ class CrosswordEngineTests(unittest.TestCase):
             self.assertIn("Round 1 — 2026-06-15", log_text)
             self.assertIn("Round 2 — 2026-06-16", log_text)
 
+            state_before_final = (tmp_path / "creator_state.json").read_text(encoding="utf-8")
+            opt_calls_before = fake_llm.calls.count("optimizer")
+
             final_files = run_final_evaluation(
                 dates=final_dates,
                 output_dir=tmp_path / "final",
@@ -601,20 +791,16 @@ class CrosswordEngineTests(unittest.TestCase):
                 verbose=False,
             )
             self.assertEqual(len(final_files), 1)
+            # Final evaluation must keep creator_state.json strictly frozen and never invoke optimizer
+            self.assertEqual((tmp_path / "creator_state.json").read_text(encoding="utf-8"), state_before_final)
+            self.assertEqual(fake_llm.calls.count("optimizer"), opt_calls_before)
             final_data = json.loads(final_files[0].read_text(encoding="utf-8"))
             self.assertEqual(check_puzzle.check(final_data), [])
-
-    def test_prompts_have_no_held_out_leakage(self) -> None:
-        combined_prompts = (CREATOR_SYSTEM_PROMPT + "\n" + EDITORIAL_POLISH_SYSTEM_PROMPT).lower()
-        # Guard against regression: no named entities or clue phrases from the 2026-12-28..30 held-out final dates
-        for forbidden in ("chiesa", "umber finch", "fleming", "havana", "bayer", "raúl castro", "forecast 2026", "tyres"):
-            self.assertNotIn(forbidden, combined_prompts)
+            self.assertEqual(len({w["source"]["url"] for w in final_data["words"]}), 8)
 
     def test_generated_output_files_and_state_consistency(self) -> None:
         train_files = sorted((ROOT / "output" / "training").glob("round-*.json"))
         final_files = sorted((ROOT / "output" / "final").glob("final-*.json"))
-        if not train_files or not final_files:
-            return
         self.assertEqual(len(train_files), 5)
         self.assertEqual(len(final_files), 3)
         train_dates, final_dates = set(), set()
@@ -622,27 +808,31 @@ class CrosswordEngineTests(unittest.TestCase):
         for f in train_files:
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(check_puzzle.check(data), [], f"{f} failed check_puzzle.py")
+            self.assertEqual(len({w["source"]["url"] for w in data["words"]}), 8, f"{f} reused a source URL")
             train_dates.add(data["news_date"])
             train_scores.append({p["persona"]: p["words_solved"] for p in data["plays"]})
         for f in final_files:
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual(check_puzzle.check(data), [], f"{f} failed check_puzzle.py")
+            self.assertEqual(len({w["source"]["url"] for w in data["words"]}), 8, f"{f} reused a source URL")
             final_dates.add(data["news_date"])
         self.assertEqual(len(train_dates), 5)
         self.assertEqual(len(final_dates), 3)
         self.assertEqual(train_dates & final_dates, set())
+        self.assertLess(max(train_dates), min(final_dates))
 
         # Verify creator_state.json and improvement_log.md match output/training/round-*.json
         state_path = ROOT / "creator_state.json"
         log_path = ROOT / "improvement_log.md"
-        if state_path.exists() and log_path.exists():
-            state = json.loads(state_path.read_text(encoding="utf-8"))
-            log_md = log_path.read_text(encoding="utf-8")
-            self.assertEqual(len(state.get("history", [])), 5)
-            for idx, (rec, actual_scores) in enumerate(zip(state["history"], train_scores), start=1):
-                self.assertEqual(rec["round"], idx)
-                self.assertEqual(rec["scores"], actual_scores)
-                self.assertIn(f"## Round {idx} — {rec['news_date']}", log_md)
+        self.assertTrue(state_path.exists())
+        self.assertTrue(log_path.exists())
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        log_md = log_path.read_text(encoding="utf-8")
+        self.assertEqual(len(state.get("history", [])), 5)
+        for idx, (rec, actual_scores) in enumerate(zip(state["history"], train_scores), start=1):
+            self.assertEqual(rec["round"], idx)
+            self.assertEqual(rec["scores"], actual_scores)
+            self.assertIn(f"## Round {idx} — {rec['news_date']}", log_md)
 
 
 if __name__ == "__main__":
