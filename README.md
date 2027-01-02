@@ -8,7 +8,7 @@ An autonomous, self-improving daily-news crossword engine that converts a single
 |---|---|
 | `news_crossword/news_fetcher.py` | Fetches and caches live RSS news articles, enforces strict UTC `published_date == news_date` and URL-date checks, normalizes topic tags, and selects a deterministic daily edition. |
 | `news_crossword/creator.py` | LLM-backed Creator Agent that proposes grounded `(answer, clue, tier)` candidates across `headline_accessible`, `bridge`, and `beat_deep` tiers, verifies verbatim grounding and `not in_headline` on `beat_deep`, runs a Creator-side headline-only giveaway audit to demote dictionary giveaways before packing, and runs a final copy-edit pass over the 8 placed clues. |
-| `news_crossword/grid_builder.py` | Intersection-indexed, multi-start backtracking solver that packs 8 connected words (from 8 unique articles whenever available) into a valid `9×9` crossword grid maximizing policy alignment, tier spread across beats, and crossing density. |
+| `news_crossword/grid_builder.py` | Intersection-indexed, multi-start backtracking solver that packs 8 connected words (from 8 unique articles whenever available) into a valid `9×9` crossword grid maximizing policy alignment, per-beat tier symmetry (with beat-monopoly penalties), and crossing density. |
 | `news_crossword/player.py` | Stateless, unchanging, answer-blind Player Agent simulating three personas (`sports_fan`, `entertainment_fan`, `current_affairs_fan`) with strict context isolation (full articles on beat, headlines only elsewhere), crossing-pattern checks, and iterative multi-pass solving. |
 | `news_crossword/improver.py` | Reflective LLM Optimizer that analyzes play diagnostics, realized-vs-target composition mismatches, and per-word solve matrices after each round, updating structured policy parameters (with damped discrete slot transfers, unified bounds, and final-round smoothing) and incremental editorial guidelines in `creator_state.json`, while writing `improvement_log.md`. |
 | `news_crossword/llm_client.py` | Multi-provider JSON LLM client supporting per-role provider/model routing (`gemini`, `openrouter`, `openai`, `anthropic`, `groq`), multi-key round-robin rotation with per-key 429 cooldown/failover, fallback chains (`LLM_<ROLE>_FALLBACK_MODELS`), session quota circuit-breaking, retry/backoff, and truncated-array recovery. |
@@ -49,7 +49,7 @@ LLM_OPTIMIZER_FALLBACK_MODELS=gemini:gemini-3.5-flash-lite
 
 ## Running the Pipeline
 
-Run all 5 autonomous training rounds (`2026-12-23` to `2026-12-27`) followed by the frozen final evaluation on 3 unseen days (`2026-12-28` to `2026-12-30`) in a single command:
+Run all 5 autonomous training rounds (`2026-12-25` to `2026-12-29`) followed by the frozen final evaluation on 3 unseen days (`2026-12-30` to `2027-01-01`) in a single command:
 
 ```bash
 python -m news_crossword.cli run-all

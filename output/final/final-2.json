@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-2",
-  "news_date": "2026-12-29",
+  "news_date": "2026-12-31",
   "grid": [
-    "T########",
-    "ADIEU###S",
-    "P###N#Y#Y",
-    "E#J#I#O#D",
-    "S#UMBER#N",
-    "T#D#R#K#E",
-    "R#GROCERY",
-    "Y#E#W#R##",
-    "#########"
+    "########R",
+    "######C#O",
+    "####GLASS",
+    "##F###S#E",
+    "#VALOREM#",
+    "B#D###Y##",
+    "U#I#F####",
+    "SINGER###",
+    "H#G#E####"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "TAPESTRY",
-      "clue": "Bayeux textile that gave the British Museum a recent boost",
-      "topic": "entertainment",
-      "source": {
-        "title": "The British Museum Had a Bayeux Tapestry Bounce. Now What?",
-        "url": "https://www.nytimes.com/2026/12/29/arts/design/british-museum-george-osborne-nick-cullinan.html",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "2A",
-      "direction": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "ADIEU",
-      "clue": "French farewell bid by the series \"Emily in Paris",
-      "topic": "entertainment",
-      "source": {
-        "title": "As ‘Emily in Paris’ Bids Adieu, Is It a Fond Farewell or Good Riddance?",
-        "url": "https://www.nytimes.com/2026/12/29/arts/television/emily-in-paris-season-6.html",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "UNIBROW",
-      "clue": "Distinctive facial feature that spawned a nickname for Anthony Davis",
+      "col": 9,
+      "answer": "ROSE",
+      "clue": "German coach Marco who is juggling competitions for Bournemouth",
       "topic": "sports",
       "source": {
-        "title": "Can Anthony Davis give Steph Curry and the Warriors one last shot at an NBA title?",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/anthony-davis-trade-golden-state-warriors-steph-curry-draymond-green-nba-analysis",
-        "published_date": "2026-12-29"
+        "title": "Retention and rotation the challenges for Marco Rose as Bournemouth end year on a high",
+        "url": "https://www.theguardian.com/football/2026/dec/31/marco-rose-bournemouth-premier-league-tactics",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "CASEY",
+      "clue": "Surname of Louise who criticized the social care system",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The Guardian view on social care: the cruel lottery of growing old | Editorial",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/31/the-guardian-view-on-social-care-the-cruel-lottery-of-growing-old",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "GLASS",
+      "clue": "Minimalist composer Philip whose music is described as soothing",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip Glass’s music’",
+        "url": "https://www.theguardian.com/music/2026/dec/31/ive-spent-a-good-portion-of-my-life-seeking-out-the-particular-ecstasy-of-philip-glasss-music",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "SYDNEY",
-      "clue": "City hosting the New Year's Test that will be Maxwell's last",
-      "topic": "sports",
+      "row": 4,
+      "col": 3,
+      "answer": "FADING",
+      "clue": "Losing strength or disappearing, as said of the ANC's domination",
+      "topic": "current_affairs",
       "source": {
-        "title": "Jim Maxwell, ‘voice of the summer’, to retire from lead commentary role with ABC radio",
-        "url": "https://www.theguardian.com/sport/2026/dec/29/jim-maxwell-retire-abc-radio-cricket-commentator-voice-of-the-summer",
-        "published_date": "2026-12-29"
+        "title": "After 30 years, is the ANC’s domination of South African politics fading?",
+        "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "YORKER",
-      "clue": "Type of ball bowled by Green that almost sneaks through",
-      "topic": "sports",
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "VALOREM",
+      "clue": "Latin term in the phrase for a specific type of tariff",
+      "topic": "current_affairs",
       "source": {
-        "title": "Australia v New Zealand: third men’s Test, day four – as it happened",
-        "url": "https://www.theguardian.com/sport/live/2026/dec/29/australia-v-new-zealand-third-test-boxing-day-four-cricket-mcg-live-updates",
-        "published_date": "2026-12-29"
+        "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+        "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "JUDGE",
-      "clue": "Legal official who rebuked the President over Truth Social posts",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 1,
+      "answer": "BUSH",
+      "clue": "Shrub where a fan might vomit after drinking five pints",
+      "topic": "sports",
       "source": {
-        "title": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
-        "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
-        "published_date": "2026-12-29"
+        "title": "From the Azteca to AI: football delivered again in 2026, if only I could remember it | Max Rushden",
+        "url": "https://www.theguardian.com/football/2026/dec/31/football-2026-england-mexico-argentina-azteca-world-cup-arsenal-premier-league",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "7A",
-      "direction": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "UMBER",
-      "clue": "First word of the tool name that quietly scanned Claude accounts",
-      "topic": "current_affairs",
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "FEE",
+      "clue": "Cost or charge not paid for a freebie player",
+      "topic": "sports",
       "source": {
-        "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
-        "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
-        "published_date": "2026-12-29"
+        "title": "Five great Premier League free transfers, from Gullit to Okocha",
+        "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 7,
-      "col": 3,
-      "answer": "GROCERY",
-      "clue": "Type of stores where everyday Americans faced higher prices",
-      "topic": "current_affairs",
+      "row": 8,
+      "col": 1,
+      "answer": "SINGER",
+      "clue": "Vocalist D’Leesa who is breaking out of her bedroom",
+      "topic": "entertainment",
       "source": {
-        "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
-        "url": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
-        "published_date": "2026-12-29"
+        "title": "The musicians you need to know in 2027: D’Leesa, the ‘soft sapphic soul’ star breaking out of her bedroom",
+        "url": "https://www.theguardian.com/culture/2026/dec/31/the-musicians-you-need-to-know-in-2027-dleesa",
+        "published_date": "2026-12-31"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "UNIBROW"
-        },
-        {
-          "word": "4D",
-          "guess": "SYDNEY"
-        },
-        {
-          "word": "5D",
-          "guess": "YORKER"
-        },
-        {
           "word": "1D",
-          "guess": "TAPESTRY"
-        },
-        {
-          "word": "2A",
-          "guess": "ADIEU"
+          "guess": "ROSE"
         },
         {
           "word": "6D",
-          "guess": "JUDGE"
+          "guess": "BUSH"
+        },
+        {
+          "word": "3A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "7D",
+          "guess": "FEE"
+        },
+        {
+          "word": "2D",
+          "guess": "CASEY"
+        },
+        {
+          "word": "4D",
+          "guess": "FADING"
+        },
+        {
+          "word": "5A",
+          "guess": "ADVALOR"
         },
         {
           "word": "8A",
-          "guess": "GROCERY"
-        },
-        {
-          "word": "7A",
-          "guess": "UBER"
+          "guess": "SOULED"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "TAPESTRY"
-        },
-        {
-          "word": "2A",
-          "guess": "ADIEU"
-        },
-        {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "JUDGE"
-        },
-        {
-          "word": "4D",
-          "guess": "SYDNEY"
+          "word": "3A",
+          "guess": "GLASS"
         },
         {
           "word": "8A",
-          "guess": "GROCERY"
+          "guess": "DLEESA"
         },
         {
-          "word": "7A",
-          "guess": "USBCN"
+          "word": "1D",
+          "guess": "ROSE"
         },
         {
-          "word": "5D",
-          "guess": "YORKER"
+          "word": "7D",
+          "guess": "FEE"
+        },
+        {
+          "word": "2D",
+          "guess": "DAVIS"
+        },
+        {
+          "word": "4D",
+          "guess": "FADING"
+        },
+        {
+          "word": "6D",
+          "guess": "GSLO"
+        },
+        {
+          "word": "5A",
+          "guess": "LACUNA"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "UMBER"
-        },
-        {
-          "word": "8A",
-          "guess": "GROCERY"
-        },
-        {
-          "word": "6D",
-          "guess": "JUDGE"
-        },
-        {
-          "word": "2A",
-          "guess": "ADIEU"
+          "word": "2D",
+          "guess": "CASEY"
         },
         {
           "word": "1D",
-          "guess": "TAPESTRY"
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "guess": "ROSE"
         },
         {
           "word": "4D",
-          "guess": "SYDNEY"
+          "guess": "FADING"
         },
         {
-          "word": "5D",
-          "guess": ""
+          "word": "5A",
+          "guess": "VALOREM"
+        },
+        {
+          "word": "3A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "7D",
+          "guess": "FEE"
+        },
+        {
+          "word": "6D",
+          "guess": "BUSH"
+        },
+        {
+          "word": "8A",
+          "guess": "SONGUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     }
   ]
 }

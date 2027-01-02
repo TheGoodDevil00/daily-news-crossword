@@ -38,17 +38,17 @@ PERSONA_BEAT: Dict[str, str] = {
 PERSONA_ORDER = ("sports_fan", "entertainment_fan", "current_affairs_fan")
 
 DEFAULT_TRAIN_DATES = [
-    "2026-12-23",
-    "2026-12-24",
     "2026-12-25",
     "2026-12-26",
     "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
 ]
 
 DEFAULT_FINAL_DATES = [
-    "2026-12-28",
-    "2026-12-29",
     "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
 ]
 
 

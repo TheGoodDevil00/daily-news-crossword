@@ -1,128 +1,128 @@
 {
   "puzzle_id": "round-3",
-  "news_date": "2026-12-25",
+  "news_date": "2026-12-27",
   "grid": [
-    "##BLAST##",
-    "####M#H##",
-    "####B#R##",
-    "FOG#I#E##",
-    "O#ALTMAN#",
-    "R#P#I#D##",
-    "E#S#O####",
-    "S###N####",
-    "T#CUSHION"
+    "#########",
+    "MEMORY###",
+    "##I######",
+    "#ALBUMS#P",
+    "C#I###H#E",
+    "L#T#FRAUD",
+    "E#A###W#R",
+    "ARREST##O",
+    "R#Y######"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
-      "row": 1,
-      "col": 3,
-      "answer": "BLAST",
-      "clue": "Deadly event in Serbia that heightened energy infrastructure concerns",
+      "row": 2,
+      "col": 1,
+      "answer": "MEMORY",
+      "clue": "Computer component facing shortages due to AI expansion",
       "topic": "current_affairs",
       "source": {
-        "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
-        "url": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
-        "published_date": "2026-12-25"
+        "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
+        "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "AMBITIONS",
-      "clue": "The Gulf's goals for artificial intelligence tested by U.S. politics",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Iranian Drones and U.S. Politics Test the Gulf’s A.I. Ambitions",
-        "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "THREAD",
-      "clue": "Imminent AI-accelerated creative collapse mentioned in the gaming review",
+      "row": 2,
+      "col": 3,
+      "answer": "MILITARY",
+      "clue": "Type of stadium in Yaoundé where a fatal crush occurred",
       "topic": "entertainment",
       "source": {
-        "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
-        "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
-        "published_date": "2026-12-25"
+        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+        "published_date": "2026-12-27"
       }
     },
     {
-      "id": "4A",
+      "id": "3A",
       "direction": "across",
       "row": 4,
-      "col": 1,
-      "answer": "FOG",
-      "clue": "Weather condition that left a Charlton goalkeeper alone on the pitch",
-      "topic": "sports",
+      "col": 2,
+      "answer": "ALBUMS",
+      "clue": "Deluxe music collections that are keeping listeners hooked",
+      "topic": "entertainment",
       "source": {
-        "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
-        "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
-        "published_date": "2026-12-25"
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 4,
-      "col": 1,
-      "answer": "FOREST",
-      "clue": "Second word of the Nottingham-based opponent for United's vital clash",
+      "col": 7,
+      "answer": "SHAW",
+      "clue": "Sydney Sixers teammate who collided with Jafer Chohan",
       "topic": "sports",
       "source": {
-        "title": "No Christmas Day off for Man Utd! Mauricio Pochettino calls bottom-of-the-table squad into Carrington ahead of vital Nottingham Forest clash",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWHozbDFKVl9mS2hURmFWODZZQ2tsWjc1R25idmtKdVg1bW9IRFdoNWJnU0plNm01anRnbUV5MzlmX1hyeFB4a2tlS0hrZnFyejJNX0lBSXNLRGdiakZMWU41cll4V3JtUXk4NUd0TEJfMTVJWUpJdzZfN0VZVlNrYjR0eDF6OE0?oc=5",
-        "published_date": "2026-12-25"
+        "title": "Chohan to have surgery on facial fracture after team-mate collision",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/cvwyy4k056plo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "5D",
       "direction": "down",
       "row": 4,
-      "col": 3,
-      "answer": "GAPS",
-      "clue": "Shortfalls in public services that protesters want the rich to plug",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "PEDRO",
+      "clue": "First name of the Chelsea player who scored a hat trick",
+      "topic": "sports",
       "source": {
-        "title": "Could an exit tax end Italy’s position as a haven for the super-rich?",
-        "url": "https://www.theguardian.com/world/2026/dec/25/italy-exit-tax-super-rich-giorgia-meloni",
-        "published_date": "2026-12-25"
+        "title": "Premier League: Joao Pedro goes from joy of hat trick to pain of injury in Chelsea’s win at Coventry - The Daily Reporter",
+        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPaXZycklua1hvQ1d4NVpyWTN0cXZXSFZ5R2hIRUJfcGNGanpNUmZUN0hhWnNtNVpDU3FOSE9SNG10T2E5dmZrcUFkNzRzQ3hhX0JXeFhTVWZLbC15QURDU0tfWnFqWFJfS0JkZTZSVWVJVWE3bldpNjA3MEtJNzJXdXhQNGk0OFhxbWV1TTFrQU9VN0ROdlNMSmRMVmRYRDNRbDl6d1dac0ZnMGV2R0JzeG1uMjU0ck5UQm9PTzdURlVsMXQ0b09RbnVVdTJDYnlGY0FmRUptLXIwYVNYbGc?oc=5",
+        "published_date": "2026-12-27"
       }
     },
     {
-      "id": "6A",
-      "direction": "across",
+      "id": "6D",
+      "direction": "down",
       "row": 5,
-      "col": 3,
-      "answer": "ALTMAN",
-      "clue": "OpenAI figure portrayed by Andrew Garfield in the film \"Artificial",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "CLEAR",
+      "clue": "Adjective Thomas Frank used to describe the Arsenal handball",
+      "topic": "sports",
       "source": {
-        "title": "‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More",
-        "url": "https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html",
-        "published_date": "2026-12-25"
+        "title": "Arsenal goal was handball",
+        "url": "https://www.bbc.co.uk/sport/football/videos/cqkggnrgrx58o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "CUSHION",
-      "clue": "Six-point lead held by a Premier League fan's team at mid-season",
-      "topic": "sports",
+      "row": 6,
+      "col": 5,
+      "answer": "FRAUD",
+      "clue": "Deceptive crime for which Elizabeth Holmes was convicted",
+      "topic": "current_affairs",
       "source": {
-        "title": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
-        "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far",
-        "published_date": "2026-12-25"
+        "title": "Elizabeth Holmes’s Longtime Lawyers Will No Longer Represent Her",
+        "url": "https://www.nytimes.com/2026/12/27/business/elizabeth-holmes-legal-team.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "ARREST",
+      "clue": "Legal detention facing Sheikh Hasina upon her return",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
+        "url": "https://www.theguardian.com/world/2026/dec/27/bangladesh-sheikh-hasina-return-immediate-arrest-prosecutor",
+        "published_date": "2026-12-27"
       }
     }
   ],
@@ -131,24 +131,28 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "FOG"
-        },
-        {
           "word": "4D",
-          "guess": "FOREST"
-        },
-        {
-          "word": "7A",
-          "guess": "CUSHION"
-        },
-        {
-          "word": "6A",
-          "guess": "ALTMAN"
+          "guess": "SHAW"
         },
         {
           "word": "5D",
-          "guess": "GAPS"
+          "guess": "PEDRO"
+        },
+        {
+          "word": "3A",
+          "guess": "ALBUMS"
+        },
+        {
+          "word": "6D",
+          "guess": "CLEAR"
+        },
+        {
+          "word": "7A",
+          "guess": "FRAUD"
+        },
+        {
+          "word": "8A",
+          "guess": "ARREST"
         },
         {
           "word": "1A",
@@ -157,40 +161,36 @@
         {
           "word": "2D",
           "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 5
+      "gave_up": false,
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "ALTMAN"
+          "word": "2D",
+          "guess": "MILITARY"
         },
         {
-          "word": "3D",
-          "guess": "THREAT"
-        },
-        {
-          "word": "4A",
-          "guess": "FOG"
-        },
-        {
-          "word": "4D",
-          "guess": "FOREST"
-        },
-        {
-          "word": "5D",
-          "guess": ""
+          "word": "3A",
+          "guess": "ALBUMS"
         },
         {
           "word": "7A",
+          "guess": "FRAUD"
+        },
+        {
+          "word": "8A",
+          "guess": "ARREST"
+        },
+        {
+          "word": "5D",
+          "guess": "JOAOP"
+        },
+        {
+          "word": "4D",
           "guess": ""
         },
         {
@@ -198,51 +198,51 @@
           "guess": ""
         },
         {
-          "word": "2D",
-          "guess": ""
+          "word": "6D",
+          "guess": "MESSY"
         }
       ],
       "gave_up": true,
-      "words_solved": 3
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "1A",
-          "guess": "BLAST"
-        },
-        {
-          "word": "2D",
-          "guess": "AMBITIONS"
-        },
-        {
-          "word": "5D",
-          "guess": "GAPS"
-        },
-        {
-          "word": "6A",
-          "guess": "ALTMAN"
-        },
-        {
-          "word": "4A",
-          "guess": "FOG"
-        },
-        {
-          "word": "4D",
-          "guess": "FOREST"
+          "guess": "RAMADA"
         },
         {
           "word": "7A",
-          "guess": "ARSENAL"
+          "guess": "FRAUD"
         },
         {
-          "word": "3D",
+          "word": "8A",
+          "guess": "ARREST"
+        },
+        {
+          "word": "3A",
+          "guess": "DELUXE"
+        },
+        {
+          "word": "4D",
           "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "MESSI"
+        },
+        {
+          "word": "5D",
+          "guess": "PEDRO"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 3
     }
   ]
 }

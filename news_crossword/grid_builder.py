@@ -192,9 +192,20 @@ def score_grid(grid: Sequence[str], placed: Sequence[PlacedWord], policy: Creato
         score -= 8.5 * abs(actual_tiers[tr] - policy.tier_targets.get(tr, 0))
 
     # 2b. Per-beat balance of beat_deep AND headline_accessible words (symmetric footholds & deep clues across beats)
-    deep_topics = {w.topic for w in placed if w.tier == "beat_deep" and w.topic != "other"}
-    hl_topics = {w.topic for w in placed if w.tier == "headline_accessible" and w.topic != "other"}
-    score += 2.5 * len(deep_topics) + 2.0 * len(hl_topics)
+    active_beats = [t for t in ("sports", "entertainment", "current_affairs") if policy.topic_targets.get(t, 0) > 0]
+    deep_by_beat = {t: sum(1 for w in placed if w.tier == "beat_deep" and w.topic == t) for t in active_beats}
+    hl_by_beat = {t: sum(1 for w in placed if w.tier == "headline_accessible" and w.topic == t) for t in active_beats}
+    deep_topics = sum(1 for c in deep_by_beat.values() if c > 0)
+    hl_topics = sum(1 for c in hl_by_beat.values() if c > 0)
+    score += 5.0 * deep_topics + 5.0 * hl_topics
+    # Penalize stacking multiple beat_deep or headline_accessible words in one beat while another active beat gets 0
+    if active_beats:
+        if actual_tiers["beat_deep"] <= len(active_beats):
+            score -= 6.0 * sum(max(0, c - 1) for c in deep_by_beat.values())
+        if actual_tiers["headline_accessible"] <= len(active_beats):
+            score -= 6.0 * sum(max(0, c - 1) for c in hl_by_beat.values())
+        elif hl_topics < len(active_beats):
+            score -= 6.0 * (len(active_beats) - hl_topics)
 
     # 3. Crossing density
     intersections = count_intersections(placed)

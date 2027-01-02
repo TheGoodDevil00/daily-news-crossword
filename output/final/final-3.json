@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-3",
-  "news_date": "2026-12-30",
+  "news_date": "2027-01-01",
   "grid": [
-    "#######B#",
-    "GLITCH#O#",
-    "####A##U#",
-    "#COWS##N#",
-    "#L##I##C#",
-    "JAPANESE#",
-    "#U##O#P##",
-    "#D####I##",
-    "MERCY#N##"
+    "#B#######",
+    "#U#W#C###",
+    "TRAITORS#",
+    "#G#D#M##G",
+    "#E#OVEN#R",
+    "#R#W#B##I",
+    "####BARBS",
+    "#####C##T",
+    "##FARKE##"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "BOUNCE",
-      "clue": "Nasty physical trait of Kyle Jamieson's bowling that troubled Steve Smith",
-      "topic": "sports",
+      "col": 2,
+      "answer": "BURGER",
+      "clue": "Vegan food item eaten by Mothin Ali at Leeds indoor market",
+      "topic": "current_affairs",
       "source": {
-        "title": "Australia v New Zealand: rain on day five forces draw in third men’s Test – as it happened",
-        "url": "https://www.theguardian.com/sport/live/2026/dec/30/australia-v-new-zealand-third-test-boxing-day-five-cricket-mcg-live-updates",
-        "published_date": "2026-12-30"
+        "title": "‘You’d think I’m some kind of monster’: Green party’s Mothin Ali on being a rightwing target",
+        "url": "https://www.theguardian.com/politics/2027/jan/01/green-party-mothin-ali-rightwing-target",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
+      "id": "2D",
+      "direction": "down",
       "row": 2,
-      "col": 1,
-      "answer": "GLITCH",
-      "clue": "Software issue that caused a robot makeup session to be canceled",
-      "topic": "current_affairs",
+      "col": 4,
+      "answer": "WIDOW",
+      "clue": "Grieving character played by Sarah Greene in a Marian Keyes adaptation",
+      "topic": "entertainment",
       "source": {
-        "title": "Gigs, AI and the hellish job hunt in today’s San Francisco",
-        "url": "https://www.theguardian.com/technology/2026/dec/30/job-hunt-ai-san-francisco",
-        "published_date": "2026-12-30"
+        "title": "‘Bawling, I told my husband: I’m gonna get fired’: Sarah Greene, the Bad Sisters badass, on explosive new show Grown Ups",
+        "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/sarah-greene-marian-keyes-adaptation-grown-ups-badass-bad-sisters",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "3D",
       "direction": "down",
       "row": 2,
-      "col": 5,
-      "answer": "CASINO",
-      "clue": "Wigan venue where Russ Winstanley founded famous soul all-nighters",
-      "topic": "entertainment",
+      "col": 6,
+      "answer": "COMEBACK",
+      "clue": "Political return that Reform UK is bidding to make in 2027",
+      "topic": "current_affairs",
       "source": {
-        "title": "Russ Winstanley, pioneering northern soul DJ, dies aged 74",
-        "url": "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies",
-        "published_date": "2026-12-30"
+        "title": "How £72m from crypto billionaires is transforming Reform UK’s gameplan",
+        "url": "https://www.theguardian.com/politics/2027/jan/01/how-72m-from-crypto-billionaires-is-transforming-reforms-gameplan",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "4A",
       "direction": "across",
-      "row": 4,
-      "col": 2,
-      "answer": "COWS",
-      "clue": "Animals that high-spending customers were compared to by a CEO",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Luxury group Kering’s CEO ‘truly sorry’ after saying top Gucci customers are milked like cows – business live",
-        "url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "CLAUDE",
-      "clue": "Chatbot developed by Anthropic mentioned in disinformation warnings",
-      "topic": "current_affairs",
-      "source": {
-        "title": "AI agents could be tasked with running disinformation drives, experts warn",
-        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 6,
+      "row": 3,
       "col": 1,
-      "answer": "JAPANESE",
-      "clue": "Language being learned by award-winning actor Virginie Efira",
+      "answer": "TRAITORS",
+      "clue": "Reality show set in Scotland where contestants are secretly shackled",
       "topic": "entertainment",
       "source": {
-        "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
-        "url": "https://www.theguardian.com/film/2026/dec/30/i-like-taking-risks-im-not-scared-at-all-virginie-efira-on-sex-scenes-insecurity-and-learning-japanese",
-        "published_date": "2026-12-30"
+        "title": "The Traitors review – the nation’s favourite bloodsport is back ... and someone’s dropped a Richard E Grant",
+        "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-traitors-review-bbc-season-5",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "6D",
+      "id": "5D",
       "direction": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "SPIN",
-      "clue": "Cricket column that selected the 2026 women's World XI",
+      "row": 4,
+      "col": 9,
+      "answer": "GRIST",
+      "clue": "Material for the mill, or nickname for transfer gossip providers",
       "topic": "sports",
       "source": {
-        "title": "The women’s cricket team of the year",
-        "url": "https://www.theguardian.com/sport/2026/dec/30/the-womens-cricket-team-of-the-year-spin",
-        "published_date": "2026-12-30"
+        "title": "Football transfer rumours: Manchester United to move for Quansah or Stones?",
+        "url": "https://www.theguardian.com/football/2027/jan/01/football-transfer-rumours-manchester-united-jarrell-quansah-john-stones",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "OVEN",
+      "clue": "Kitchen appliance some British households stopped using to save money",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘I’ve completely stopped using the oven’: how British households cope with ever-higher energy bills",
+        "url": "https://www.theguardian.com/money/2027/jan/01/how-readers-cope-with-ever-higher-energy-bills",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "MERCY",
-      "clue": "What Liverpool failed to show during their five-goal fightback",
+      "row": 7,
+      "col": 5,
+      "answer": "BARBS",
+      "clue": "Sharp criticisms from pundits like Roy Keane directed at a team",
       "topic": "sports",
       "source": {
-        "title": "Liverpool show no mercy with five-goal fightback as Mings red costs Aston Villa",
-        "url": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
-        "published_date": "2026-12-30"
+        "title": "Pochettino thanks Pogba for defence of Manchester United squad from pundit barbs",
+        "url": "https://www.theguardian.com/football/2027/jan/01/pochettino-thanks-pogba-for-defence-of-manchester-united-squad-from-pundit-barbs",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "FARKE",
+      "clue": "Leeds manager playing down European football hopes for West Yorkshire",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League: 10 things to look out for this weekend",
+        "url": "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+        "published_date": "2027-01-01"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "MERCY"
-        },
-        {
-          "word": "6D",
-          "guess": "SPIN"
-        },
-        {
-          "word": "1D",
-          "guess": "BOUNCE"
-        },
-        {
-          "word": "5A",
-          "guess": "JAPANESE"
-        },
-        {
-          "word": "4A",
-          "guess": "COWS"
-        },
-        {
-          "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": ""
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 5
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "5A",
-          "guess": "JAPANESE"
-        },
-        {
-          "word": "3D",
-          "guess": "CASINO"
-        },
-        {
-          "word": "4A",
-          "guess": "COWS"
+          "word": "8A",
+          "guess": "FARKE"
         },
         {
           "word": "7A",
-          "guess": "MERCY"
+          "guess": "BARBS"
         },
         {
-          "word": "2A",
-          "guess": "GLITCH"
+          "word": "6A",
+          "guess": "OVEN"
         },
         {
-          "word": "4D",
-          "guess": "CLAUDE"
+          "word": "5D",
+          "guess": "GRIST"
         },
         {
-          "word": "6D",
-          "guess": "SPIN"
+          "word": "4A",
+          "guess": "TRAITORS"
+        },
+        {
+          "word": "3D",
+          "guess": "COMEBACK"
         },
         {
           "word": "1D",
-          "guess": ""
+          "guess": "SEITAN"
+        },
+        {
+          "word": "2D",
+          "guess": "WIDOW"
         }
       ],
       "gave_up": false,
       "words_solved": 7
     },
     {
-      "persona": "current_affairs_fan",
+      "persona": "entertainment_fan",
       "attempts": [
         {
           "word": "4A",
-          "guess": "COWS"
+          "guess": "TRAITORS"
         },
         {
-          "word": "2A",
-          "guess": "GLITCH"
+          "word": "2D",
+          "guess": "JESSI"
         },
         {
-          "word": "4D",
-          "guess": "CLAUDE"
+          "word": "6A",
+          "guess": "OVEN"
         },
         {
           "word": "7A",
-          "guess": "MERCY"
-        },
-        {
-          "word": "5A",
-          "guess": "JAPANESE"
-        },
-        {
-          "word": "6D",
-          "guess": "SPIN"
+          "guess": "BARBS"
         },
         {
           "word": "3D",
-          "guess": "CASINO"
+          "guess": "COMEBACK"
+        },
+        {
+          "word": "8A",
+          "guess": "FARKE"
         },
         {
           "word": "1D",
-          "guess": "BOUNCE"
+          "guess": "BURGER"
+        },
+        {
+          "word": "5D",
+          "guess": "MILLS"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BURGER"
+        },
+        {
+          "word": "6A",
+          "guess": "OVEN"
+        },
+        {
+          "word": "3D",
+          "guess": "COMEBACK"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "TRAITORS"
+        },
+        {
+          "word": "7A",
+          "guess": "BARBS"
+        },
+        {
+          "word": "5D",
+          "guess": "MILLS"
+        },
+        {
+          "word": "8A",
+          "guess": "FAGAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
     }
   ]
 }

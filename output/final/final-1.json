@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-1",
-  "news_date": "2026-12-28",
+  "news_date": "2026-12-30",
   "grid": [
-    "#CHAOS###",
-    "#H#######",
-    "#E##G#S#H",
-    "#S##U#T#A",
-    "#T#ALBUMS",
-    "#N##F#M#I",
-    "BUMPS#P#N",
-    "#T####S#A",
-    "#STORM###"
+    "##S######",
+    "##O###R##",
+    "#PUZZLE##",
+    "C#L###F#B",
+    "L##H##E#O",
+    "A##I#DRUM",
+    "U##K##E#B",
+    "DEFENSE#S",
+    "E##S#####"
   ],
   "words": [
-    {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 2,
-      "answer": "CHAOS",
-      "clue": "Second word of the 'controlled' phrase describing South African spinning",
-      "topic": "sports",
-      "source": {
-        "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
-        "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
-        "published_date": "2026-12-28"
-      }
-    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "CHESTNUTS",
-      "clue": "Roasting treats unironically enjoyed by some at Christmas",
+      "col": 3,
+      "answer": "SOUL",
+      "clue": "Music genre associated with DJ Russ Winstanley and the Wigan Casino",
       "topic": "entertainment",
       "source": {
-        "title": "Frank Ocean’s first song in six years stunningly evokes Christmas heartache – and new year’s resolve",
-        "url": "https://www.theguardian.com/music/2026/dec/28/frank-ocean-first-song-in-six-years-untitled-review",
-        "published_date": "2026-12-28"
+        "title": "Russ Winstanley, pioneering northern soul DJ, dies aged 74",
+        "url": "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "GULFS",
-      "clue": "Great gaps in quality between top and bottom clubs",
+      "row": 2,
+      "col": 7,
+      "answer": "REFEREE",
+      "clue": "Official role for Kathryn Nesbitt in a historic all-female crew",
       "topic": "sports",
       "source": {
-        "title": "Why does the Premier League season so far feel like a mess? | Jonathan Wilson",
-        "url": "https://www.theguardian.com/football/2026/dec/28/why-does-the-premier-league-season-feel-like-a-mess",
-        "published_date": "2026-12-28"
+        "title": "‘It still shocks me to think about’: Kathryn Nesbitt on making World Cup history with all-female referee crew",
+        "url": "https://www.theguardian.com/football/2026/dec/30/kathryn-nesbitt-world-cup-female-referees",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "3D",
-      "direction": "down",
+      "id": "3A",
+      "direction": "across",
       "row": 3,
-      "col": 7,
-      "answer": "STUMPS",
-      "clue": "Point in play reached when South Africa were 405-9",
-      "topic": "sports",
+      "col": 2,
+      "answer": "PUZZLE",
+      "clue": "Type of esoteric boxes celebrated in the game Queen’s Domain",
+      "topic": "entertainment",
       "source": {
-        "title": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
-        "url": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
-        "published_date": "2026-12-28"
+        "title": "3 Enchanting Games You May Have Missed in 2026",
+        "url": "https://www.nytimes.com/2026/12/30/arts/queens-domain-review.html",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "HASINA",
-      "clue": "Ousted ex-PM who arrived at the India border",
+      "row": 4,
+      "col": 1,
+      "answer": "CLAUDE",
+      "clue": "Name of the chatbot developed by the company Anthropic",
       "topic": "current_affairs",
       "source": {
-        "title": "Sheikh ⁠Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh",
-        "url": "https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return",
-        "published_date": "2026-12-28"
+        "title": "AI agents could be tasked with running disinformation drives, experts warn",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-agents-artificial-intelligence-automated-disinformation",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "BOMBS",
+      "clue": "Projectiles sent by US fighter jets into a Cuban military base",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘The focus on the family is intentional’: the Castros who could be key to how Cuba crisis plays out",
+        "url": "https://www.theguardian.com/world/2026/dec/30/the-focus-on-the-family-is-intentional-the-castros-who-could-be-key-to-how-cuba-crisis-plays-out",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
       "row": 5,
       "col": 4,
-      "answer": "ALBUMS",
-      "clue": "Five-star music collections you may have missed this year",
-      "topic": "entertainment",
-      "source": {
-        "title": "Shoegaze rippers, raw gay anthems – and is this Dexys’ last stand? Five-star albums you may have missed this year",
-        "url": "https://www.theguardian.com/music/2026/dec/28/five-star-albums-2026-dexys-star-moles-alewya",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "BUMPS",
-      "clue": "Potential obstacles in the road for welfare changes",
+      "answer": "HIKES",
+      "clue": "Increases in interest rates planned by Federal Reserve officials",
       "topic": "current_affairs",
       "source": {
-        "title": "Disability rights activist Marie Tidball on the PM’s welfare reforms – podcast",
-        "url": "https://www.theguardian.com/politics/audio/2026/dec/28/disability-rights-activist-marie-tidball-welfare-reforms-podcast",
-        "published_date": "2026-12-28"
+        "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+        "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 2,
-      "answer": "STORM",
-      "clue": "Weather event that begins in the Mediterranean before sweeping into Kashmir",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 6,
+      "answer": "DRUM",
+      "clue": "Instrument used to describe the hollow nature of a victory lap",
+      "topic": "sports",
       "source": {
-        "title": "Extreme snowfall kills at least nine in Kashmir region",
-        "url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
-        "published_date": "2026-12-28"
+        "title": "There is a sense of Australian cricket falling apart after miserable year to forget | Geoff Lemon",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/australia-new-zealand-cricket-analysis",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "DEFENSE",
+      "clue": "Unit of the Dallas team described as the NFL's worst",
+      "topic": "sports",
+      "source": {
+        "title": "Who is to blame for the Cowboys’ disastrous season? All roads lead to Jerry Jones",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/dallas-cowboys-disaster-season-blame-jerry-jones-dak-prescott",
+        "published_date": "2026-12-30"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "CHAOS"
-        },
-        {
           "word": "2D",
-          "guess": "GULFS"
-        },
-        {
-          "word": "5A",
-          "guess": "ALBUMS"
-        },
-        {
-          "word": "4D",
-          "guess": "HASINA"
-        },
-        {
-          "word": "3D",
-          "guess": "STUMPS"
-        },
-        {
-          "word": "7A",
-          "guess": "SNOWS"
-        },
-        {
-          "word": "6A",
-          "guess": "TRAPS"
+          "guess": "REFEREE"
         },
         {
           "word": "1D",
-          "guess": "CHESTNUTS"
+          "guess": "SOUL"
+        },
+        {
+          "word": "6D",
+          "guess": "HIKES"
+        },
+        {
+          "word": "7A",
+          "guess": "DRUM"
+        },
+        {
+          "word": "8A",
+          "guess": "DEFENSE"
+        },
+        {
+          "word": "4D",
+          "guess": "CLAUDE"
+        },
+        {
+          "word": "3A",
+          "guess": "PUZZLE"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SOUL"
+        },
+        {
+          "word": "3A",
+          "guess": "PUZZLE"
+        },
+        {
+          "word": "6D",
+          "guess": "HIKES"
+        },
+        {
+          "word": "2D",
+          "guess": "REFEREE"
+        },
+        {
+          "word": "4D",
+          "guess": "CLAUDE"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "DEFENSE"
         }
       ],
       "gave_up": false,
       "words_solved": 6
     },
     {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "5A",
-          "guess": "ALBUMS"
-        },
-        {
-          "word": "1A",
-          "guess": ""
-        },
-        {
-          "word": "1D",
-          "guess": "CHESTNUTS"
-        },
-        {
-          "word": "3D",
-          "guess": "STUMPS"
-        },
-        {
-          "word": "2D",
-          "guess": "CHASM"
-        },
-        {
-          "word": "4D",
-          "guess": "HASINA"
-        },
-        {
-          "word": "6A",
-          "guess": "HURDLES"
-        },
-        {
-          "word": "7A",
-          "guess": "STORM"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 5
-    },
-    {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "4D",
-          "guess": "HASINA"
+          "guess": "CLAUDE"
         },
         {
-          "word": "6A",
-          "guess": "BUMPS"
+          "word": "6D",
+          "guess": "HIKES"
         },
         {
-          "word": "7A",
-          "guess": "STORM"
-        },
-        {
-          "word": "5A",
-          "guess": "ALBUMS"
-        },
-        {
-          "word": "1A",
-          "guess": "CHAOS"
-        },
-        {
-          "word": "2D",
-          "guess": "CHASM"
+          "word": "5D",
+          "guess": "BOMBS"
         },
         {
           "word": "1D",
-          "guess": "CHESTNUTS"
+          "guess": "SOUL"
         },
         {
-          "word": "3D",
-          "guess": "STUMPS"
+          "word": "8A",
+          "guess": "DEFENSE"
+        },
+        {
+          "word": "7A",
+          "guess": "DRUM"
+        },
+        {
+          "word": "2D",
+          "guess": "REFEREE"
+        },
+        {
+          "word": "3A",
+          "guess": "PUZZLE"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 8
     }
   ]
 }

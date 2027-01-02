@@ -15,34 +15,33 @@
   "crossing_weight": 1.0,
   "max_proper_nouns": 3,
   "editorial_guidelines": [
-    "Ensure headline_accessible clues use terms found directly in headlines to allow non-beat personas to solve them.",
-    "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-    "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-    "Avoid overly abstract or metaphorical clues for common nouns to prevent 0/3 unsolvable scenarios.",
-    "For Bridge clues, use specific context from the story that requires either the article's lead or at least two crossing letters."
+    "Prioritize intersections for bridge and beat_deep words to ensure at least 50% of letters are crossed.",
+    "Include categorical hints (e.g., 'Minister', 'City') in Bridge clues for proper nouns to assist out-of-beat players.",
+    "Ensure Beat Deep clues use terminology found only in the body of the article.",
+    "Add a secondary synonym to Bridge clues to allow solving via general vocabulary if the news context is unknown."
   ],
   "history": [
     {
       "round": 1,
       "puzzle_id": "round-1",
-      "news_date": "2026-12-23",
+      "news_date": "2026-12-25",
       "scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 8
+        "sports_fan": 6,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 5
       },
       "gave_up": {
-        "sports_fan": true,
+        "sports_fan": false,
         "entertainment_fan": false,
         "current_affairs_fan": false
       },
       "max_streaks": {
-        "sports_fan": 3,
-        "entertainment_fan": 1,
-        "current_affairs_fan": 0
+        "sports_fan": 2,
+        "entertainment_fan": 2,
+        "current_affairs_fan": 3
       },
-      "loss": 2.0,
-      "in_target_personas": 2,
+      "loss": 0.0,
+      "in_target_personas": 3,
       "topic_mix": {
         "sports": 2,
         "entertainment": 2,
@@ -59,40 +58,20 @@
       "total_intersections": 8,
       "in_beat_solve_rate": 1.0,
       "out_of_beat_solve_by_tier": {
-        "headline_accessible": "9/11",
-        "bridge": "2/5",
-        "beat_deep": "2/2"
+        "headline_accessible": "10/11",
+        "bridge": "0/5",
+        "beat_deep": "0/2"
       },
       "word_matrix": [
         {
-          "id": "1A",
-          "answer": "ISLAND",
-          "topic": "other",
+          "id": "1D",
+          "answer": "THREATS",
+          "topic": "current_affairs",
           "tier": "headline_accessible",
           "in_headline": true,
           "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "Remote Welsh location where farmers share life with 300 sheep",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "current_affairs_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "entertainment_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "2D",
-          "answer": "SCARS",
-          "topic": "other",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
           "crossings": 2,
-          "clue": "Physical and emotional marks carried by the boys at Hope House",
+          "clue": "Rising dangers in Europe causing worry for defense companies",
           "solved_count": 2,
           "signature": "bridge (2/3)",
           "solved_by": [
@@ -105,14 +84,14 @@
           "not_reached": []
         },
         {
-          "id": "3A",
-          "answer": "WAGES",
-          "topic": "sports",
+          "id": "2A",
+          "answer": "GAS",
+          "topic": "current_affairs",
           "tier": "headline_accessible",
           "in_headline": true,
           "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Unpaid earnings cited in the New York Cosmos collapse",
+          "crossings": 1,
+          "clue": "Resource Qatar is buying from America despite its own massive reservoir",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -125,13 +104,13 @@
         },
         {
           "id": "3D",
-          "answer": "WERWULF",
+          "answer": "ABYSS",
           "topic": "entertainment",
           "tier": "headline_accessible",
           "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 3,
-          "clue": "Title of the Robert Eggers folk-horror film set in medieval England",
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Metaphorical edge the gaming industry is teetering on, per Dominik Diamond",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -145,127 +124,143 @@
         {
           "id": "4D",
           "answer": "SCROOGE",
-          "topic": "current_affairs",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 2,
-          "clue": "Literary character Americans are feeling like this Christmas despite high spending",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "5A",
-          "answer": "STRIKER",
-          "topic": "sports",
-          "tier": "beat_deep",
+          "topic": "other",
+          "tier": "bridge",
           "in_headline": false,
-          "is_proper_noun": false,
+          "is_proper_noun": true,
           "crossings": 3,
-          "clue": "Position played by Sam Kerr, known for her trademark feigned runs",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
+          "clue": "Inner character that research says can emerge from forced festive cheer",
+          "solved_count": 0,
+          "signature": "unsolvable (0/3)",
+          "solved_by": [],
+          "missed_by": {
+            "sports_fan": "(pass)",
+            "entertainment_fan": "GROUCHY",
+            "current_affairs_fan": "MORBOSE"
+          },
           "not_reached": []
         },
         {
-          "id": "6A",
-          "answer": "ALBUMS",
-          "topic": "entertainment",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "The year's ten best global music collections, according to a list",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "7D",
-          "answer": "SPY",
-          "topic": "current_affairs",
+          "id": "5D",
+          "answer": "CHAOS",
+          "topic": "sports",
           "tier": "bridge",
           "in_headline": false,
           "is_proper_noun": false,
           "crossings": 1,
-          "clue": "Alleged role of the Chinese woman linked to Nvidia's CEO",
+          "clue": "State of the morning after a reassuring 1937 holiday weather forecast",
           "solved_count": 1,
           "signature": "selective (1/3)",
           "solved_by": [
-            "current_affairs_fan"
+            "sports_fan"
           ],
           "missed_by": {
-            "sports_fan": "(pass)",
-            "entertainment_fan": "(pass)"
+            "entertainment_fan": "FOGGY",
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "6A",
+          "answer": "STREAM",
+          "topic": "entertainment",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 3,
+          "clue": "How to watch five new action movies this month",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "7A",
+          "answer": "COAST",
+          "topic": "other",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Second word of the U.S. region facing a major winter storm",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "8A",
+          "answer": "STAKE",
+          "topic": "sports",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "The 28.94 percent ownership share Ineos holds in Manchester United",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "SHARE",
+            "current_affairs_fan": "(pass)"
           },
           "not_reached": []
         }
       ],
-      "diagnosis": "The puzzle was too easy (6.33 mean), with 5 universal solves and the Current Affairs fan scoring 8/8. The beat_deep word 'STRIKER' was solved by all personas, failing to provide beat-specific resistance, while the Sports fan gave up early due to a miss streak on 'other' and 'current_affairs' clues.",
-      "hypothesis": "Shifting the tier balance from 5 to 3 headline words and increasing clue specificity will reduce universal solves, while removing the 'other' topic will focus difficulty on the primary beats.",
+      "diagnosis": "All personas hit the 5-6 target (Mean 5.33), but bridge clues (0/5 out-of-beat) were too difficult, effectively acting as beat-deep barriers. SCROOGE (0/3) failed due to vague phrasing and lack of helpful intersections despite being a bridge word.",
+      "hypothesis": "Increasing crossing weight and clue specificity will help personas solve bridge words through intersections, maintaining the 5-6 solve range while reducing the risk of unsolvable words.",
       "diffs": [
-        "`topic_targets`: {'sports': 2, 'entertainment': 2, 'current_affairs': 2, 'other': 2} -> {'sports': 3, 'entertainment': 2, 'current_affairs': 3, 'other': 0}",
-        "`tier_targets`: {'headline_accessible': 5, 'bridge': 2, 'beat_deep': 1} -> {'headline_accessible': 4, 'bridge': 3, 'beat_deep': 1}",
+        "`topic_targets`: {'sports': 2, 'entertainment': 2, 'current_affairs': 2, 'other': 2} -> {'sports': 2, 'entertainment': 2, 'current_affairs': 3, 'other': 1}",
         "`clue_specificity`: 0.35 -> 0.45",
-        "`crossing_weight`: 0.45 -> 0.60",
-        "`max_proper_nouns`: 4 -> 3",
-        "Added guideline: \"Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.\"",
-        "Added guideline: \"Increase the difficulty of headline_accessible clues by referencing specific entities or quotes rather than generic definitions.\"",
-        "Added guideline: \"Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.\"",
-        "Added guideline: \"Avoid using common dictionary definitions for sports or entertainment roles when they are intended as beat-specific challenges.\"",
-        "Retired guideline: \"Focus on recognizable headline stories and familiar everyday vocabulary across all four topics.\"",
-        "Retired guideline: \"Keep every clue unambiguous so a reader who saw the source story lands on the exact target word.\""
+        "`crossing_weight`: 0.45 -> 0.65",
+        "Added guideline: \"Ensure bridge clues contain a secondary synonym to assist out-of-beat players.\"",
+        "Added guideline: \"Prioritize intersections for bridge and beat_deep words to ensure at least 30% of letters are crossed.\"",
+        "Added guideline: \"Avoid 'other' topic words that rely on obscure trivia; stick to universal general knowledge.\"",
+        "Retired guideline: \"Focus on recognizable headline stories and familiar everyday vocabulary across all four topics.\""
       ],
       "policy_after": {
         "topic_targets": {
-          "sports": 3,
+          "sports": 2,
           "entertainment": 2,
           "current_affairs": 3,
-          "other": 0
+          "other": 1
         },
         "tier_targets": {
-          "headline_accessible": 4,
-          "bridge": 3,
+          "headline_accessible": 5,
+          "bridge": 2,
           "beat_deep": 1
         },
         "clue_specificity": 0.45,
-        "crossing_weight": 0.6,
-        "max_proper_nouns": 3,
+        "crossing_weight": 0.65,
+        "max_proper_nouns": 4,
         "editorial_guidelines": [
-          "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-          "Increase the difficulty of headline_accessible clues by referencing specific entities or quotes rather than generic definitions.",
-          "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-          "Avoid using common dictionary definitions for sports or entertainment roles when they are intended as beat-specific challenges."
+          "Ensure bridge clues contain a secondary synonym to assist out-of-beat players.",
+          "Prioritize intersections for bridge and beat_deep words to ensure at least 30% of letters are crossed.",
+          "Avoid 'other' topic words that rely on obscure trivia; stick to universal general knowledge.",
+          "Keep every clue unambiguous so a reader who saw the source story lands on the exact target word."
         ]
       }
     },
     {
       "round": 2,
       "puzzle_id": "round-2",
-      "news_date": "2026-12-24",
+      "news_date": "2026-12-26",
       "scores": {
-        "sports_fan": 7,
-        "entertainment_fan": 5,
-        "current_affairs_fan": 6
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 7
       },
       "gave_up": {
         "sports_fan": false,
@@ -273,42 +268,42 @@
         "current_affairs_fan": false
       },
       "max_streaks": {
-        "sports_fan": 1,
+        "sports_fan": 2,
         "entertainment_fan": 2,
-        "current_affairs_fan": 2
+        "current_affairs_fan": 1
       },
       "loss": 1.0,
       "in_target_personas": 2,
       "topic_mix": {
-        "sports": 3,
+        "sports": 2,
         "entertainment": 2,
         "current_affairs": 3,
-        "other": 0
+        "other": 1
       },
       "tier_mix": {
-        "headline_accessible": 4,
-        "bridge": 3,
+        "headline_accessible": 5,
+        "bridge": 2,
         "beat_deep": 1
       },
       "unique_source_urls": 8,
       "composition_mismatch": [],
-      "total_intersections": 8,
-      "in_beat_solve_rate": 0.88,
+      "total_intersections": 7,
+      "in_beat_solve_rate": 0.86,
       "out_of_beat_solve_by_tier": {
-        "headline_accessible": "6/8",
-        "bridge": "4/6",
-        "beat_deep": "1/2"
+        "headline_accessible": "11/11",
+        "bridge": "2/4",
+        "beat_deep": "0/2"
       },
       "word_matrix": [
         {
-          "id": "1A",
-          "answer": "HEARING",
+          "id": "1D",
+          "answer": "DOKU",
           "topic": "sports",
-          "tier": "bridge",
+          "tier": "headline_accessible",
           "in_headline": true,
-          "is_proper_noun": false,
+          "is_proper_noun": true,
           "crossings": 1,
-          "clue": "Legal proceeding where a Manchester club will propose its own punishment",
+          "clue": "Manchester City player whose goal saved his goalkeeper's blushes",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -320,92 +315,74 @@
           "not_reached": []
         },
         {
-          "id": "2D",
-          "answer": "GLASSES",
+          "id": "2A",
+          "answer": "GONGS",
           "topic": "current_affairs",
-          "tier": "headline_accessible",
-          "in_headline": true,
+          "tier": "bridge",
+          "in_headline": false,
           "is_proper_noun": false,
           "crossings": 2,
-          "clue": "Meta smart products whose sale was recently banned in the Netherlands",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
+          "clue": "Informal term for awards given to politicians and celebs",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
           "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
             "current_affairs_fan"
           ],
-          "missed_by": {},
+          "missed_by": {
+            "sports_fan": "FLONC",
+            "entertainment_fan": "BONGO"
+          },
           "not_reached": []
         },
         {
           "id": "3D",
-          "answer": "TRAFFIC",
+          "answer": "SURVEY",
           "topic": "current_affairs",
-          "tier": "beat_deep",
-          "in_headline": false,
+          "tier": "headline_accessible",
+          "in_headline": true,
           "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Huge volume of web activity that accidentally crashed an Oxford research site",
+          "crossings": 3,
+          "clue": "International poll revealing deep distrust of artificial intelligence",
           "solved_count": 2,
           "signature": "bridge (2/3)",
           "solved_by": [
             "sports_fan",
-            "current_affairs_fan"
+            "entertainment_fan"
           ],
           "missed_by": {
-            "entertainment_fan": "(pass)"
+            "current_affairs_fan": "YOUGOV"
           },
           "not_reached": []
         },
         {
           "id": "4D",
-          "answer": "NUMBERS",
-          "topic": "sports",
-          "tier": "bridge",
+          "answer": "AGENTIC",
+          "topic": "current_affairs",
+          "tier": "beat_deep",
           "in_headline": false,
           "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Astonishing statistical figures that helped Harry Kane top the 2026 world list",
+          "crossings": 1,
+          "clue": "Type of AI capable of raising professional capabilities further",
           "solved_count": 1,
           "signature": "selective (1/3)",
           "solved_by": [
-            "sports_fan"
+            "current_affairs_fan"
           ],
           "missed_by": {
-            "entertainment_fan": "(pass)",
-            "current_affairs_fan": "RECORDS"
+            "sports_fan": "GENERIC",
+            "entertainment_fan": "GENAIUP"
           },
           "not_reached": []
         },
         {
           "id": "5A",
-          "answer": "SUPERSUBS",
-          "topic": "sports",
+          "answer": "DRIVER",
+          "topic": "entertainment",
           "tier": "headline_accessible",
           "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 5,
-          "clue": "Quirky statistical category for bench players in a sideways glance at 2026",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "5D",
-          "answer": "SEQUEL",
-          "topic": "entertainment",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "The Further Mis-Adventures of Cliff Booth, which repeated a 2021 literary trick",
+          "is_proper_noun": true,
+          "crossings": 2,
+          "clue": "Actress Minnie who finds absolute freedom while surfing",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -418,32 +395,51 @@
         },
         {
           "id": "6D",
-          "answer": "PICKED",
+          "answer": "MARIO",
           "topic": "entertainment",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "The status of being last in a draft, as explored in 'Mr. Irrelevant'",
-          "solved_count": 0,
-          "signature": "unsolvable (0/3)",
-          "solved_by": [],
-          "missed_by": {
-            "sports_fan": "PAYDAY",
-            "entertainment_fan": "LASTEN",
-            "current_affairs_fan": "SQUIDD"
-          },
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": true,
+          "crossings": 2,
+          "clue": "Nintendo plumber featured in a list of family play-along games",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
           "not_reached": []
         },
         {
           "id": "7A",
-          "answer": "CASH",
-          "topic": "current_affairs",
+          "answer": "SALES",
+          "topic": "sports",
           "tier": "headline_accessible",
           "in_headline": true,
           "is_proper_noun": false,
           "crossings": 2,
-          "clue": "Currency Canadians are keeping on hand following a cyber-attack warning",
+          "clue": "Boxing Day retail events facing lower high street predictions",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "8A",
+          "answer": "STORMS",
+          "topic": "other",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 1,
+          "clue": "Violent weather systems pausing before early week coastal impact",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -455,15 +451,486 @@
           "not_reached": []
         }
       ],
-      "diagnosis": "Sports_fan over-performed (7/8) by solving out-of-beat bridge and deep words (SEQUEL, TRAFFIC), while 6D (PICKED) was unsolvable (0/3) due to an oblique clue. Universal solves (5/8) remain too high, indicating headline and bridge clues are still too guessable for out-of-beat personas.",
-      "hypothesis": "Increasing beat_deep count to 2 and raising clue_specificity will convert universal solves into beat-specific ones, while higher crossing_weight will help personas navigate the harder grid without giving up.",
+      "diagnosis": "The Current Affairs fan solved 7/8, exceeding the 5-6 target, while others hit the ceiling at 6. Five words were solved by everyone (universal), indicating the headline_accessible count (5) is too high and the beat_deep count (1) is too low.",
+      "hypothesis": "Shifting one word from headline_accessible to beat_deep will lower the universal solve rate and bring the Current Affairs fan back into the 5-6 range.",
       "diffs": [
-        "`tier_targets`: {'headline_accessible': 4, 'bridge': 3, 'beat_deep': 1} -> {'headline_accessible': 3, 'bridge': 3, 'beat_deep': 2}",
-        "`clue_specificity`: 0.45 -> 0.52",
-        "`crossing_weight`: 0.60 -> 0.75",
-        "Added guideline: \"Ensure bridge and beat_deep clues for entertainment/sports avoid using globally famous titles that leak the answer to non-fans.\"",
-        "Added guideline: \"Verify that short, common words (like PICKED) have direct, non-oblique clues to avoid 0/3 unsolvable scenarios.\"",
-        "Retired guideline: \"Avoid using common dictionary definitions for sports or entertainment roles when they are intended as beat-specific challenges.\""
+        "`topic_targets`: {'sports': 2, 'entertainment': 2, 'current_affairs': 3, 'other': 1} -> {'sports': 3, 'entertainment': 2, 'current_affairs': 3, 'other': 0}",
+        "`tier_targets`: {'headline_accessible': 5, 'bridge': 2, 'beat_deep': 1} -> {'headline_accessible': 4, 'bridge': 2, 'beat_deep': 2}",
+        "`clue_specificity`: 0.45 -> 0.50",
+        "`crossing_weight`: 0.65 -> 0.75",
+        "`max_proper_nouns`: 4 -> 3",
+        "Added guideline: \"Limit proper nouns in the Bridge tier to those requiring specific beat knowledge rather than global icons.\"",
+        "Added guideline: \"Use specific phrasing from source headlines to prevent ambiguous synonyms for common nouns.\"",
+        "Retired guideline: \"Avoid 'other' topic words that rely on obscure trivia; stick to universal general knowledge.\"",
+        "Retired guideline: \"Keep every clue unambiguous so a reader who saw the source story lands on the exact target word.\""
+      ],
+      "policy_after": {
+        "topic_targets": {
+          "sports": 3,
+          "entertainment": 2,
+          "current_affairs": 3,
+          "other": 0
+        },
+        "tier_targets": {
+          "headline_accessible": 4,
+          "bridge": 2,
+          "beat_deep": 2
+        },
+        "clue_specificity": 0.5,
+        "crossing_weight": 0.75,
+        "max_proper_nouns": 3,
+        "editorial_guidelines": [
+          "Ensure bridge clues contain a secondary synonym to assist out-of-beat players.",
+          "Prioritize intersections for bridge and beat_deep words to ensure at least 30% of letters are crossed.",
+          "Limit proper nouns in the Bridge tier to those requiring specific beat knowledge rather than global icons.",
+          "Use specific phrasing from source headlines to prevent ambiguous synonyms for common nouns."
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "puzzle_id": "round-3",
+      "news_date": "2026-12-27",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 3
+      },
+      "gave_up": {
+        "sports_fan": false,
+        "entertainment_fan": true,
+        "current_affairs_fan": false
+      },
+      "max_streaks": {
+        "sports_fan": 2,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 4
+      },
+      "loss": 4.5,
+      "in_target_personas": 1,
+      "topic_mix": {
+        "sports": 3,
+        "entertainment": 2,
+        "current_affairs": 3,
+        "other": 0
+      },
+      "tier_mix": {
+        "headline_accessible": 3,
+        "bridge": 3,
+        "beat_deep": 2
+      },
+      "unique_source_urls": 8,
+      "composition_mismatch": [
+        "tiers actual={'headline_accessible': 3, 'bridge': 3, 'beat_deep': 2} vs target={'headline_accessible': 4, 'bridge': 2, 'beat_deep': 2}"
+      ],
+      "total_intersections": 7,
+      "in_beat_solve_rate": 0.88,
+      "out_of_beat_solve_by_tier": {
+        "headline_accessible": "4/6",
+        "bridge": "2/6",
+        "beat_deep": "0/4"
+      },
+      "word_matrix": [
+        {
+          "id": "1A",
+          "answer": "MEMORY",
+          "topic": "current_affairs",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 1,
+          "clue": "Computer component facing shortages due to AI expansion",
+          "solved_count": 0,
+          "signature": "unsolvable (0/3)",
+          "solved_by": [],
+          "missed_by": {
+            "sports_fan": "(pass)",
+            "entertainment_fan": "(pass)",
+            "current_affairs_fan": "RAMADA"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "2D",
+          "answer": "MILITARY",
+          "topic": "entertainment",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 3,
+          "clue": "Type of stadium in Yaoundé where a fatal crush occurred",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "entertainment_fan"
+          ],
+          "missed_by": {
+            "sports_fan": "(pass)",
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "3A",
+          "answer": "ALBUMS",
+          "topic": "entertainment",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Deluxe music collections that are keeping listeners hooked",
+          "solved_count": 2,
+          "signature": "bridge (2/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan"
+          ],
+          "missed_by": {
+            "current_affairs_fan": "DELUXE"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "4D",
+          "answer": "SHAW",
+          "topic": "sports",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": true,
+          "crossings": 2,
+          "clue": "Sydney Sixers teammate who collided with Jafer Chohan",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "(pass)",
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "5D",
+          "answer": "PEDRO",
+          "topic": "sports",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": true,
+          "crossings": 1,
+          "clue": "First name of the Chelsea player who scored a hat trick",
+          "solved_count": 2,
+          "signature": "bridge (2/3)",
+          "solved_by": [
+            "sports_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "JOAOP"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "6D",
+          "answer": "CLEAR",
+          "topic": "sports",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 1,
+          "clue": "Adjective Thomas Frank used to describe the Arsenal handball",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "MESSY",
+            "current_affairs_fan": "MESSI"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "7A",
+          "answer": "FRAUD",
+          "topic": "current_affairs",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Deceptive crime for which Elizabeth Holmes was convicted",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "8A",
+          "answer": "ARREST",
+          "topic": "current_affairs",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Legal detention facing Sheikh Hasina upon her return",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        }
+      ],
+      "diagnosis": "Entertainment (4/8) and Current Affairs (3/8) fans failed due to a composition mismatch (3 headline words vs 4 targeted) and low out-of-beat solve rates on bridge words (33%). 1A (MEMORY) was unsolvable even for its beat fan, indicating a clue clarity issue.",
+      "hypothesis": "Increasing crossing weight to 0.90 and adding direct definitions to bridge clues will stabilize out-of-beat performance while the 4-word headline floor is restored.",
+      "diffs": [
+        "`clue_specificity`: 0.50 -> 0.48",
+        "`crossing_weight`: 0.75 -> 0.90",
+        "Added guideline: \"Include a direct dictionary-style definition in Bridge clues to anchor the news-based context.\"",
+        "Added guideline: \"Prioritize intersections for bridge and beat_deep words to ensure at least 40% of letters are crossed.\"",
+        "Retired guideline: \"Ensure bridge clues contain a secondary synonym to assist out-of-beat players.\"",
+        "Retired guideline: \"Prioritize intersections for bridge and beat_deep words to ensure at least 30% of letters are crossed.\""
+      ],
+      "policy_after": {
+        "topic_targets": {
+          "sports": 3,
+          "entertainment": 2,
+          "current_affairs": 3,
+          "other": 0
+        },
+        "tier_targets": {
+          "headline_accessible": 4,
+          "bridge": 2,
+          "beat_deep": 2
+        },
+        "clue_specificity": 0.48,
+        "crossing_weight": 0.9,
+        "max_proper_nouns": 3,
+        "editorial_guidelines": [
+          "Include a direct dictionary-style definition in Bridge clues to anchor the news-based context.",
+          "Prioritize intersections for bridge and beat_deep words to ensure at least 40% of letters are crossed.",
+          "Limit proper nouns in the Bridge tier to those requiring specific beat knowledge rather than global icons.",
+          "Use specific phrasing from source headlines to prevent ambiguous synonyms for common nouns."
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "puzzle_id": "round-4",
+      "news_date": "2026-12-28",
+      "scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "gave_up": {
+        "sports_fan": false,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "max_streaks": {
+        "sports_fan": 1,
+        "entertainment_fan": 1,
+        "current_affairs_fan": 1
+      },
+      "loss": 3.0,
+      "in_target_personas": 0,
+      "topic_mix": {
+        "sports": 3,
+        "entertainment": 2,
+        "current_affairs": 3,
+        "other": 0
+      },
+      "tier_mix": {
+        "headline_accessible": 4,
+        "bridge": 3,
+        "beat_deep": 1
+      },
+      "unique_source_urls": 8,
+      "composition_mismatch": [
+        "tiers actual={'headline_accessible': 4, 'bridge': 3, 'beat_deep': 1} vs target={'headline_accessible': 4, 'bridge': 2, 'beat_deep': 2}"
+      ],
+      "total_intersections": 9,
+      "in_beat_solve_rate": 1.0,
+      "out_of_beat_solve_by_tier": {
+        "headline_accessible": "7/8",
+        "bridge": "6/6",
+        "beat_deep": "0/2"
+      },
+      "word_matrix": [
+        {
+          "id": "1D",
+          "answer": "BITCOIN",
+          "topic": "current_affairs",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": true,
+          "crossings": 1,
+          "clue": "Cryptocurrency that lost nearly half its value in 2026",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "2D",
+          "answer": "REFORMS",
+          "topic": "current_affairs",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 3,
+          "clue": "Welfare changes proposed by the PM and discussed by Marie Tidball",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "3A",
+          "answer": "CADRE",
+          "topic": "sports",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Small group of new soccer fans created by the 2026 tournament",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "CLIQUE",
+            "current_affairs_fan": "CLIQUE"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "3D",
+          "answer": "CHART",
+          "topic": "entertainment",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "Music ranking topped by Bing Crosby for the first time since 1958",
+          "solved_count": 2,
+          "signature": "bridge (2/3)",
+          "solved_by": [
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {
+            "sports_fan": "ALBUM"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "4A",
+          "answer": "CHATSHOW",
+          "topic": "entertainment",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 4,
+          "clue": "New program format launched by Michelle de Swarte and Jordan Stephens",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "5D",
+          "answer": "STUMPS",
+          "topic": "sports",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 3,
+          "clue": "The end of a day's play in the Centurion Test",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "6A",
+          "answer": "MESS",
+          "topic": "sports",
+          "tier": "headline_accessible",
+          "in_headline": true,
+          "is_proper_noun": false,
+          "crossings": 2,
+          "clue": "State of the Premier League season so far, per Jonathan Wilson",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        },
+        {
+          "id": "7A",
+          "answer": "STORM",
+          "topic": "current_affairs",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 1,
+          "clue": "Weather disturbance that begins in the Mediterranean before sweeping into India",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
+          "solved_by": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "missed_by": {},
+          "not_reached": []
+        }
+      ],
+      "diagnosis": "All personas scored 7/8, exceeding the 5-6 target. Bridge words like STUMPS and STORM were solved universally, indicating they lacked sufficient beat-specific friction, while a composition mismatch resulted in only one Beat Deep word being generated.",
+      "hypothesis": "Increasing the Beat Deep target and requiring Bridge clues to incorporate specific news-body facts will reduce out-of-beat leakage and bring scores back to the 5-6 range.",
+      "diffs": [
+        "`tier_targets`: {'headline_accessible': 4, 'bridge': 2, 'beat_deep': 2} -> {'headline_accessible': 3, 'bridge': 3, 'beat_deep': 2}",
+        "`clue_specificity`: 0.48 -> 0.52",
+        "`crossing_weight`: 0.90 -> 0.85",
+        "Added guideline: \"Require specific news-body facts for Bridge clues to prevent them from being solved via general knowledge.\"",
+        "Added guideline: \"Ensure Beat Deep clues use terminology found only in the body of the article.\"",
+        "Retired guideline: \"Include a direct dictionary-style definition in Bridge clues to anchor the news-based context.\"",
+        "Retired guideline: \"Use specific phrasing from source headlines to prevent ambiguous synonyms for common nouns.\""
       ],
       "policy_after": {
         "topic_targets": {
@@ -478,25 +945,24 @@
           "beat_deep": 2
         },
         "clue_specificity": 0.52,
-        "crossing_weight": 0.75,
+        "crossing_weight": 0.85,
         "max_proper_nouns": 3,
         "editorial_guidelines": [
-          "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-          "Increase the difficulty of headline_accessible clues by referencing specific entities or quotes rather than generic definitions.",
-          "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-          "Ensure bridge and beat_deep clues for entertainment/sports avoid using globally famous titles that leak the answer to non-fans.",
-          "Verify that short, common words (like PICKED) have direct, non-oblique clues to avoid 0/3 unsolvable scenarios."
+          "Require specific news-body facts for Bridge clues to prevent them from being solved via general knowledge.",
+          "Prioritize intersections for bridge and beat_deep words to ensure at least 40% of letters are crossed.",
+          "Limit proper nouns in the Bridge tier to those requiring specific beat knowledge rather than global icons.",
+          "Ensure Beat Deep clues use terminology found only in the body of the article."
         ]
       }
     },
     {
-      "round": 3,
-      "puzzle_id": "round-3",
-      "news_date": "2026-12-25",
+      "round": 5,
+      "puzzle_id": "round-5",
+      "news_date": "2026-12-29",
       "scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 3,
-        "current_affairs_fan": 6
+        "sports_fan": 4,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 5
       },
       "gave_up": {
         "sports_fan": true,
@@ -506,480 +972,10 @@
       "max_streaks": {
         "sports_fan": 3,
         "entertainment_fan": 4,
-        "current_affairs_fan": 2
-      },
-      "loss": 3.5,
-      "in_target_personas": 2,
-      "topic_mix": {
-        "sports": 3,
-        "entertainment": 2,
-        "current_affairs": 3,
-        "other": 0
-      },
-      "tier_mix": {
-        "headline_accessible": 4,
-        "bridge": 3,
-        "beat_deep": 1
-      },
-      "unique_source_urls": 8,
-      "composition_mismatch": [
-        "tiers actual={'headline_accessible': 4, 'bridge': 3, 'beat_deep': 1} vs target={'headline_accessible': 3, 'bridge': 3, 'beat_deep': 2}"
-      ],
-      "total_intersections": 8,
-      "in_beat_solve_rate": 0.88,
-      "out_of_beat_solve_by_tier": {
-        "headline_accessible": "6/8",
-        "bridge": "1/6",
-        "beat_deep": "0/2"
-      },
-      "word_matrix": [
-        {
-          "id": "1A",
-          "answer": "BLAST",
-          "topic": "current_affairs",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Deadly event in Serbia that heightened energy infrastructure concerns",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "current_affairs_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "entertainment_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "2D",
-          "answer": "AMBITIONS",
-          "topic": "current_affairs",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 3,
-          "clue": "The Gulf's goals for artificial intelligence tested by U.S. politics",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "current_affairs_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "entertainment_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "3D",
-          "answer": "THREAD",
-          "topic": "entertainment",
-          "tier": "beat_deep",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Imminent AI-accelerated creative collapse mentioned in the gaming review",
-          "solved_count": 0,
-          "signature": "unsolvable (0/3)",
-          "solved_by": [],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "entertainment_fan": "THREAT",
-            "current_affairs_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "4A",
-          "answer": "FOG",
-          "topic": "sports",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Weather condition that left a Charlton goalkeeper alone on the pitch",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "4D",
-          "answer": "FOREST",
-          "topic": "sports",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 1,
-          "clue": "Second word of the Nottingham-based opponent for United's vital clash",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "5D",
-          "answer": "GAPS",
-          "topic": "current_affairs",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Shortfalls in public services that protesters want the rich to plug",
-          "solved_count": 2,
-          "signature": "bridge (2/3)",
-          "solved_by": [
-            "sports_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {
-            "entertainment_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "6A",
-          "answer": "ALTMAN",
-          "topic": "entertainment",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 3,
-          "clue": "OpenAI figure portrayed by Andrew Garfield in the film \"Artificial",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "7A",
-          "answer": "CUSHION",
-          "topic": "sports",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "Six-point lead held by a Premier League fan's team at mid-season",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "sports_fan"
-          ],
-          "missed_by": {
-            "entertainment_fan": "(pass)",
-            "current_affairs_fan": "ARSENAL"
-          },
-          "not_reached": []
-        }
-      ],
-      "diagnosis": "Entertainment_fan failed (3/8) due to a 4-miss streak, while sports_fan (5/8) gave up early despite hitting the target. 3D (THREAD) was unsolvable (0/3), and headline_accessible words like 2D (AMBITIONS) failed to bridge to non-beat personas, indicating clues are currently too restrictive.",
-      "hypothesis": "Reducing clue_specificity and increasing crossing_weight will help non-beat personas solve headline_accessible and bridge words, preventing early give-ups while maintaining beat-specific difficulty for beat_deep words.",
-      "diffs": [
-        "`clue_specificity`: 0.52 -> 0.48",
-        "`crossing_weight`: 0.75 -> 0.90",
-        "Added guideline: \"Ensure headline_accessible clues use terms found directly in headlines to allow non-beat personas to solve them.\"",
-        "Added guideline: \"Avoid overly abstract or metaphorical clues for common nouns to prevent 0/3 unsolvable scenarios.\"",
-        "Added guideline: \"Ensure bridge clues provide a clear link to the story's core event, even if the specific word isn't in the headline.\"",
-        "Retired guideline: \"Increase the difficulty of headline_accessible clues by referencing specific entities or quotes rather than generic definitions.\"",
-        "Retired guideline: \"Ensure bridge and beat_deep clues for entertainment/sports avoid using globally famous titles that leak the answer to non-fans.\"",
-        "Retired guideline: \"Verify that short, common words (like PICKED) have direct, non-oblique clues to avoid 0/3 unsolvable scenarios.\""
-      ],
-      "policy_after": {
-        "topic_targets": {
-          "sports": 3,
-          "entertainment": 2,
-          "current_affairs": 3,
-          "other": 0
-        },
-        "tier_targets": {
-          "headline_accessible": 3,
-          "bridge": 3,
-          "beat_deep": 2
-        },
-        "clue_specificity": 0.48,
-        "crossing_weight": 0.9,
-        "max_proper_nouns": 3,
-        "editorial_guidelines": [
-          "Ensure headline_accessible clues use terms found directly in headlines to allow non-beat personas to solve them.",
-          "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-          "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-          "Avoid overly abstract or metaphorical clues for common nouns to prevent 0/3 unsolvable scenarios.",
-          "Ensure bridge clues provide a clear link to the story's core event, even if the specific word isn't in the headline."
-        ]
-      }
-    },
-    {
-      "round": 4,
-      "puzzle_id": "round-4",
-      "news_date": "2026-12-26",
-      "scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 5
-      },
-      "gave_up": {
-        "sports_fan": false,
-        "entertainment_fan": false,
-        "current_affairs_fan": false
-      },
-      "max_streaks": {
-        "sports_fan": 1,
-        "entertainment_fan": 1,
         "current_affairs_fan": 3
       },
-      "loss": 0.0,
-      "in_target_personas": 3,
-      "topic_mix": {
-        "sports": 4,
-        "entertainment": 2,
-        "current_affairs": 2,
-        "other": 0
-      },
-      "tier_mix": {
-        "headline_accessible": 4,
-        "bridge": 2,
-        "beat_deep": 2
-      },
-      "unique_source_urls": 8,
-      "composition_mismatch": [
-        "topics actual={'sports': 4, 'entertainment': 2, 'current_affairs': 2, 'other': 0} vs target={'sports': 3, 'entertainment': 2, 'current_affairs': 3, 'other': 0}",
-        "tiers actual={'headline_accessible': 4, 'bridge': 2, 'beat_deep': 2} vs target={'headline_accessible': 3, 'bridge': 3, 'beat_deep': 2}"
-      ],
-      "total_intersections": 10,
-      "in_beat_solve_rate": 0.88,
-      "out_of_beat_solve_by_tier": {
-        "headline_accessible": "7/8",
-        "bridge": "2/4",
-        "beat_deep": "0/4"
-      },
-      "word_matrix": [
-        {
-          "id": "1A",
-          "answer": "PALACE",
-          "topic": "sports",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 2,
-          "clue": "London club facing Arsenal on Boxing Day",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "entertainment_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "CHELSA",
-            "current_affairs_fan": "CRYSTA"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "2D",
-          "answer": "ABANDON",
-          "topic": "entertainment",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 3,
-          "clue": "Feeling of absolute freedom while catching waves",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "entertainment_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "FREEDOM",
-            "current_affairs_fan": "STOKERS"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "3D",
-          "answer": "CENTURION",
-          "topic": "sports",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": true,
-          "crossings": 4,
-          "clue": "South African park hosting the second Test match",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "4D",
-          "answer": "MISSIONS",
-          "topic": "entertainment",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Massive gaming tasks to binge on next year",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "5A",
-          "answer": "AGENTIC",
-          "topic": "current_affairs",
-          "tier": "beat_deep",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 3,
-          "clue": "Recent type of AI found to raise capabilities",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "current_affairs_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "GENERIC",
-            "entertainment_fan": "AGENTS"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "6D",
-          "answer": "GRIPE",
-          "topic": "sports",
-          "tier": "beat_deep",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "Persistent complaint about the quality of league play",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "sports_fan"
-          ],
-          "missed_by": {
-            "entertainment_fan": "VARRE",
-            "current_affairs_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "7A",
-          "answer": "DOKU",
-          "topic": "sports",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": true,
-          "crossings": 2,
-          "clue": "Player who saved his teammate in the City win",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "8A",
-          "answer": "FLOUNCE",
-          "topic": "current_affairs",
-          "tier": "headline_accessible",
-          "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 3,
-          "clue": "First word of Keir's alternative politics award",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        }
-      ],
-      "diagnosis": "All personas hit the 5-6 target (Sports 5, Ent 6, CA 5) with zero give-ups. Universal solves (4/8) were slightly high due to a composition mismatch (4 HA instead of 3) and a Bridge word (CENTURION) being too accessible via crossings.",
-      "hypothesis": "Increasing clue_specificity slightly while maintaining high crossing_weight will preserve solve rates while making Bridge words more beat-dependent and less prone to universal leakage.",
-      "diffs": [
-        "`clue_specificity`: 0.48 -> 0.50",
-        "Added guideline: \"For Bridge clues, use specific context from the story that requires either the article's lead or at least two crossing letters.\"",
-        "Retired guideline: \"Ensure bridge clues provide a clear link to the story's core event, even if the specific word isn't in the headline.\""
-      ],
-      "policy_after": {
-        "topic_targets": {
-          "sports": 3,
-          "entertainment": 2,
-          "current_affairs": 3,
-          "other": 0
-        },
-        "tier_targets": {
-          "headline_accessible": 3,
-          "bridge": 3,
-          "beat_deep": 2
-        },
-        "clue_specificity": 0.5,
-        "crossing_weight": 0.9,
-        "max_proper_nouns": 3,
-        "editorial_guidelines": [
-          "Ensure headline_accessible clues use terms found directly in headlines to allow non-beat personas to solve them.",
-          "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-          "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-          "Avoid overly abstract or metaphorical clues for common nouns to prevent 0/3 unsolvable scenarios.",
-          "For Bridge clues, use specific context from the story that requires either the article's lead or at least two crossing letters."
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "puzzle_id": "round-5",
-      "news_date": "2026-12-27",
-      "scores": {
-        "sports_fan": 4,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 4
-      },
-      "gave_up": {
-        "sports_fan": true,
-        "entertainment_fan": false,
-        "current_affairs_fan": false
-      },
-      "max_streaks": {
-        "sports_fan": 3,
-        "entertainment_fan": 1,
-        "current_affairs_fan": 4
-      },
-      "loss": 4.5,
-      "in_target_personas": 0,
+      "loss": 5.0,
+      "in_target_personas": 1,
       "topic_mix": {
         "sports": 3,
         "entertainment": 2,
@@ -994,42 +990,42 @@
       "unique_source_urls": 8,
       "composition_mismatch": [],
       "total_intersections": 7,
-      "in_beat_solve_rate": 0.88,
+      "in_beat_solve_rate": 1.0,
       "out_of_beat_solve_by_tier": {
-        "headline_accessible": "5/5",
-        "bridge": "2/6",
-        "beat_deep": "1/4"
+        "headline_accessible": "5/6",
+        "bridge": "0/6",
+        "beat_deep": "0/3"
       },
       "word_matrix": [
         {
           "id": "1D",
-          "answer": "BATTLE",
-          "topic": "sports",
+          "answer": "FINCH",
+          "topic": "current_affairs",
           "tier": "bridge",
           "in_headline": false,
           "is_proper_noun": true,
           "crossings": 1,
-          "clue": "Surname of the first Tulalip Tribes member to play college basketball",
+          "clue": "Second word of the Umber tool Anthropic turned off",
           "solved_count": 1,
           "signature": "selective (1/3)",
           "solved_by": [
-            "sports_fan"
+            "current_affairs_fan"
           ],
           "missed_by": {
-            "entertainment_fan": "BAATZ",
-            "current_affairs_fan": "(pass)"
+            "sports_fan": "(pass)",
+            "entertainment_fan": "(pass)"
           },
           "not_reached": []
         },
         {
-          "id": "2D",
-          "answer": "STADIUM",
-          "topic": "entertainment",
+          "id": "2A",
+          "answer": "THUMB",
+          "topic": "sports",
           "tier": "headline_accessible",
           "in_headline": true,
           "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Yaoundé venue where a tragic crowd surge occurred during a concert",
+          "crossings": 1,
+          "clue": "Body part broken by JJ McCarthy during the Detroit game",
           "solved_count": 3,
           "signature": "universal (3/3)",
           "solved_by": [
@@ -1041,93 +1037,14 @@
           "not_reached": []
         },
         {
-          "id": "3A",
-          "answer": "ATTACK",
-          "topic": "sports",
+          "id": "3D",
+          "answer": "MADRID",
+          "topic": "entertainment",
           "tier": "headline_accessible",
           "in_headline": true,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Manchester United squad unit that Pochettino is credited with revitalizing",
-          "solved_count": 3,
-          "signature": "universal (3/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan",
-            "current_affairs_fan"
-          ],
-          "missed_by": {},
-          "not_reached": []
-        },
-        {
-          "id": "4D",
-          "answer": "PALACE",
-          "topic": "sports",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": true,
-          "crossings": 3,
-          "clue": "London club that fought back for a draw at Selhurst Park",
-          "solved_count": 2,
-          "signature": "bridge (2/3)",
-          "solved_by": [
-            "sports_fan",
-            "entertainment_fan"
-          ],
-          "missed_by": {
-            "current_affairs_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "5D",
-          "answer": "BOND",
-          "topic": "current_affairs",
-          "tier": "beat_deep",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 1,
-          "clue": "Type of volatile markets that battered the UK economy in 2026",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "entertainment_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "current_affairs_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "6A",
-          "answer": "DURGA",
-          "topic": "entertainment",
-          "tier": "beat_deep",
-          "in_headline": false,
           "is_proper_noun": true,
           "crossings": 2,
-          "clue": "Hindu goddess whose depiction in the film \"King\" sparked protests",
-          "solved_count": 1,
-          "signature": "selective (1/3)",
-          "solved_by": [
-            "entertainment_fan"
-          ],
-          "missed_by": {
-            "sports_fan": "(pass)",
-            "current_affairs_fan": "(pass)"
-          },
-          "not_reached": []
-        },
-        {
-          "id": "7A",
-          "answer": "FRAUD",
-          "topic": "current_affairs",
-          "tier": "bridge",
-          "in_headline": false,
-          "is_proper_noun": false,
-          "crossings": 2,
-          "clue": "Conviction the Theranos founder is challenging over claims of hidden evidence",
+          "clue": "Spanish city described as \"boring me to death\" in a soundtrack",
           "solved_count": 2,
           "signature": "bridge (2/3)",
           "solved_by": [
@@ -1140,31 +1057,117 @@
           "not_reached": []
         },
         {
+          "id": "4D",
+          "answer": "WATER",
+          "topic": "sports",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 1,
+          "clue": "Breaks made available at the MCG as temperatures topped 40C",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "(pass)",
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "5D",
+          "answer": "YORKER",
+          "topic": "sports",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 3,
+          "clue": "Type of ball bowled by Green that almost snuck through",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "sports_fan"
+          ],
+          "missed_by": {
+            "entertainment_fan": "(pass)",
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
+          "id": "6A",
+          "answer": "HEDONIST",
+          "topic": "entertainment",
+          "tier": "beat_deep",
+          "in_headline": false,
+          "is_proper_noun": false,
+          "crossings": 4,
+          "clue": "Role played by Justin Firstman in his debut movie Peter",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "entertainment_fan"
+          ],
+          "missed_by": {
+            "current_affairs_fan": "(pass)"
+          },
+          "not_reached": [
+            "sports_fan"
+          ]
+        },
+        {
+          "id": "7A",
+          "answer": "SHANKS",
+          "topic": "current_affairs",
+          "tier": "bridge",
+          "in_headline": false,
+          "is_proper_noun": true,
+          "crossings": 1,
+          "clue": "Energy minister who spoke about breaking the fossil fuel link",
+          "solved_count": 1,
+          "signature": "selective (1/3)",
+          "solved_by": [
+            "current_affairs_fan"
+          ],
+          "missed_by": {
+            "sports_fan": "(pass)",
+            "entertainment_fan": "(pass)"
+          },
+          "not_reached": []
+        },
+        {
           "id": "8A",
-          "answer": "GREDE",
+          "answer": "DIARIES",
           "topic": "current_affairs",
           "tier": "headline_accessible",
           "in_headline": true,
-          "is_proper_noun": true,
+          "is_proper_noun": false,
           "crossings": 1,
-          "clue": "Skims co-founder and entrepreneur who is \"not a people pleaser",
-          "solved_count": 2,
-          "signature": "bridge (2/3)",
+          "clue": "Personal records that saved former MP Chris Mullin after 2010",
+          "solved_count": 3,
+          "signature": "universal (3/3)",
           "solved_by": [
+            "sports_fan",
             "entertainment_fan",
             "current_affairs_fan"
           ],
           "missed_by": {},
-          "not_reached": [
-            "sports_fan"
-          ]
+          "not_reached": []
         }
       ],
-      "diagnosis": "Sports fan (4) and current affairs fan (4) fell below the 5-6 target, with sports fan triggering an early give-up, while entertainment fan overperformed at 7. Bridge and beat_deep clues proved too restrictive for non-beat personas despite a high crossing weight.",
-      "hypothesis": "Reducing clue_specificity slightly and increasing crossing_weight will improve cross-solver success for struggling personas, lifting sports and current affairs fans into the 5-6 target band.",
+      "diagnosis": "Sports and Entertainment fans missed the 5-6 target (both 4/8) because Bridge words were effectively beat-locked (0/6 out-of-beat solve rate). While Current Affairs hit the target (5/8), the low intersection count (7) and restrictive guidelines prevented out-of-beat players from solving any Bridge or Beat Deep words.",
+      "hypothesis": "Increasing crossing weight to 1.10 and adding categorical hints to Bridge clues will provide the 1-2 extra solves needed for out-of-beat personas to reach the 5-6 range.",
       "diffs": [
-        "`clue_specificity`: 0.50 -> 0.48",
-        "`crossing_weight`: 0.90 -> 1.00"
+        "`clue_specificity`: 0.52 -> 0.48",
+        "`crossing_weight`: 0.85 -> 1.00",
+        "Added guideline: \"Prioritize intersections for bridge and beat_deep words to ensure at least 50% of letters are crossed.\"",
+        "Added guideline: \"Include categorical hints (e.g., 'Minister', 'City') in Bridge clues for proper nouns to assist out-of-beat players.\"",
+        "Added guideline: \"Add a secondary synonym to Bridge clues to allow solving via general vocabulary if the news context is unknown.\"",
+        "Retired guideline: \"Require specific news-body facts for Bridge clues to prevent them from being solved via general knowledge.\"",
+        "Retired guideline: \"Prioritize intersections for bridge and beat_deep words to ensure at least 40% of letters are crossed.\"",
+        "Retired guideline: \"Limit proper nouns in the Bridge tier to those requiring specific beat knowledge rather than global icons.\""
       ],
       "policy_after": {
         "topic_targets": {
@@ -1182,11 +1185,10 @@
         "crossing_weight": 1.0,
         "max_proper_nouns": 3,
         "editorial_guidelines": [
-          "Ensure headline_accessible clues use terms found directly in headlines to allow non-beat personas to solve them.",
-          "Ensure beat_deep clues require specific details from the article body that cannot be guessed via general knowledge.",
-          "Distribute difficult out-of-beat words across the grid to prevent personas with low miss-limits from giving up early.",
-          "Avoid overly abstract or metaphorical clues for common nouns to prevent 0/3 unsolvable scenarios.",
-          "For Bridge clues, use specific context from the story that requires either the article's lead or at least two crossing letters."
+          "Prioritize intersections for bridge and beat_deep words to ensure at least 50% of letters are crossed.",
+          "Include categorical hints (e.g., 'Minister', 'City') in Bridge clues for proper nouns to assist out-of-beat players.",
+          "Ensure Beat Deep clues use terminology found only in the body of the article.",
+          "Add a secondary synonym to Bridge clues to allow solving via general vocabulary if the news context is unknown."
         ]
       }
     }

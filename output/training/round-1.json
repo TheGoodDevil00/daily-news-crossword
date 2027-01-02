@@ -1,128 +1,128 @@
 {
   "puzzle_id": "round-1",
-  "news_date": "2026-12-23",
+  "news_date": "2026-12-25",
   "grid": [
-    "#ISLAND##",
-    "##C######",
-    "##A#WAGES",
-    "##R#E###C",
-    "##STRIKER",
-    "####W###O",
-    "#ALBUMS#O",
-    "####L#P#G",
-    "####F#Y#E"
+    "######T##",
+    "#GAS##H##",
+    "##B#S#R##",
+    "##Y#C#E##",
+    "C#STREAM#",
+    "H#S#O#T##",
+    "A##COAST#",
+    "O###G####",
+    "STAKE####"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 2,
-      "answer": "ISLAND",
-      "clue": "Remote Welsh location where farmers share life with 300 sheep",
-      "topic": "other",
-      "source": {
-        "title": "Christmas on the island will just be us … and the dog, 300 sheep and hundreds of Atlantic grey seals",
-        "url": "https://www.theguardian.com/environment/2026/dec/23/bardsey-ynys-enlli-wales-christmas-georgina-rannard-gwyndaf-hughes-aoe",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "2D",
+      "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "SCARS",
-      "clue": "Physical and emotional marks carried by the boys at Hope House",
-      "topic": "other",
+      "col": 7,
+      "answer": "THREATS",
+      "clue": "Rising dangers in Europe causing worry for defense companies",
+      "topic": "current_affairs",
       "source": {
-        "title": "Hope House by Joe Bond review – an uplifting debut of troubled teens",
-        "url": "https://www.theguardian.com/books/2026/dec/23/hope-house-by-joe-bond-review-an-uplifting-debut-of-troubled-teens",
-        "published_date": "2026-12-23"
+        "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
+        "url": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "3A",
+      "id": "2A",
       "direction": "across",
-      "row": 3,
-      "col": 5,
-      "answer": "WAGES",
-      "clue": "Unpaid earnings cited in the New York Cosmos collapse",
-      "topic": "sports",
+      "row": 2,
+      "col": 2,
+      "answer": "GAS",
+      "clue": "Resource Qatar is buying from America despite its own massive reservoir",
+      "topic": "current_affairs",
       "source": {
-        "title": "New York Cosmos to cease operations amid unpaid wages and ownership breakdown",
-        "url": "https://www.theguardian.com/football/2026/dec/23/new-york-cosmos-usl-cease-operations",
-        "published_date": "2026-12-23"
+        "title": "Qatar, Sitting on Its Own Massive Reservoir of Gas, Is Buying From America",
+        "url": "https://www.nytimes.com/2026/12/25/business/qatar-lng-us-iran-war.html",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "WERWULF",
-      "clue": "Title of the Robert Eggers folk-horror film set in medieval England",
+      "row": 2,
+      "col": 3,
+      "answer": "ABYSS",
+      "clue": "Metaphorical edge the gaming industry is teetering on, per Dominik Diamond",
       "topic": "entertainment",
       "source": {
-        "title": "Werwulf review – Robert Eggers’ muddy, bloody folk-horror rampages through medieval England",
-        "url": "https://www.theguardian.com/film/2026/dec/23/werwulf-movie-review-robert-eggers-aaron-taylor-johnson-lily-rose-depp-willem-dafoe",
-        "published_date": "2026-12-23"
+        "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
+        "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 3,
-      "col": 9,
+      "col": 5,
       "answer": "SCROOGE",
-      "clue": "Literary character Americans are feeling like this Christmas despite high spending",
-      "topic": "current_affairs",
+      "clue": "Inner character that research says can emerge from forced festive cheer",
+      "topic": "other",
       "source": {
-        "title": "This Christmas, Americans are spending like Santa but feeling like Scrooge",
-        "url": "https://www.theguardian.com/business/2026/dec/23/christmas-shopping-income-inequality",
-        "published_date": "2026-12-23"
+        "title": "Hate compulsory cheer at Christmas? Here’s why science is on your side | Helen Pilcher",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/25/christmas-compulsory-cheer-science-forced-smile-festive-spirit",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
+      "id": "5D",
+      "direction": "down",
       "row": 5,
-      "col": 3,
-      "answer": "STRIKER",
-      "clue": "Position played by Sam Kerr, known for her trademark feigned runs",
+      "col": 1,
+      "answer": "CHAOS",
+      "clue": "State of the morning after a reassuring 1937 holiday weather forecast",
       "topic": "sports",
       "source": {
-        "title": "Chelsea decide the best option to replace Sam Kerr … is to sign Sam Kerr",
-        "url": "https://www.theguardian.com/football/2026/dec/23/chelsea-women-sam-kerr-re-signs-gotham-fc-womens-super-league",
-        "published_date": "2026-12-23"
+        "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
+        "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "ALBUMS",
-      "clue": "The year's ten best global music collections, according to a list",
+      "row": 5,
+      "col": 3,
+      "answer": "STREAM",
+      "clue": "How to watch five new action movies this month",
       "topic": "entertainment",
       "source": {
-        "title": "The 10 best global albums of 2026",
-        "url": "https://www.theguardian.com/music/2026/dec/23/the-10-best-global-albums-of-2026",
-        "published_date": "2026-12-23"
+        "title": "Five Action Movies to Stream Now",
+        "url": "https://www.nytimes.com/2026/12/25/movies/action-movies-streaming.html",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "7D",
-      "direction": "down",
+      "id": "7A",
+      "direction": "across",
       "row": 7,
-      "col": 7,
-      "answer": "SPY",
-      "clue": "Alleged role of the Chinese woman linked to Nvidia's CEO",
-      "topic": "current_affairs",
+      "col": 4,
+      "answer": "COAST",
+      "clue": "Second word of the U.S. region facing a major winter storm",
+      "topic": "other",
       "source": {
-        "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
-        "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
-        "published_date": "2026-12-23"
+        "title": "Super El Niño-fueled nor'easter expected to slam millions along the East Coast as 2026 comes to a close",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNktlNlA1c2xZanpjemh3TXBfN3dLV09aMFlWdkhRbm1URG50OFlhdWtNWUlGOFZnWkNxODlFQXRxeXRFRFBBUzZJcEpBZE9ubXdJVHZGN1lXRlRkZTZTeFFqNTRnVkZJWGJTNmVXcC1mZ3lwd1I4X3JVbG9YQ1BxT3lNa3ZrbGY5c1NUY0JUSHRGbHBxRzQ1bVZyWTZpM09PTmwweWFSWC1YWEtwVWxLV25xN1PSAboBQVVfeXFMT1RMQWY1UFI5aHU4OXhUdGh6RjFWTXVfWVhISkNqb0dKU0VWYWxjczh3clNrVHh4UmJIdTZvTXB3OFJRTWJ4dWktTHhEMkw3VWxtWUIzU1p2MWlJTmhfVm1MXzd5ekt6VHdTZUQ1VnJ4ODV2dE5raC1xVGxkd1pEUGd4Ykl6dEVQcEdJZWticmpsR0xzN1E3RU5jbmJOV0k4YTV1RExQQ2c5eEpaWjdJVUJQenc5YXM3bXFR?oc=5",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "STAKE",
+      "clue": "The 28.94 percent ownership share Ineos holds in Manchester United",
+      "topic": "sports",
+      "source": {
+        "title": "United in struggle: how Lausanne, another Ineos club, also sit rock bottom",
+        "url": "https://www.theguardian.com/football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
+        "published_date": "2026-12-25"
       }
     }
   ],
@@ -131,74 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "5A",
-          "guess": "STRIKER"
+          "word": "8A",
+          "guess": "STAKE"
         },
         {
-          "word": "3A",
-          "guess": "WAGES"
+          "word": "2A",
+          "guess": "GAS"
         },
         {
-          "word": "3D",
-          "guess": "WERWULF"
-        },
-        {
-          "word": "4D",
-          "guess": "SCROOGE"
+          "word": "7A",
+          "guess": "COAST"
         },
         {
           "word": "6A",
-          "guess": "ALBUMS"
+          "guess": "STREAM"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "5D",
+          "guess": "CHAOS"
         },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "7D",
-          "guess": ""
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 5
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
         {
           "word": "3D",
-          "guess": "WERWULF"
+          "guess": "ABYSS"
         },
         {
-          "word": "1A",
+          "word": "1D",
           "guess": ""
-        },
-        {
-          "word": "3A",
-          "guess": "WAGES"
-        },
-        {
-          "word": "5A",
-          "guess": "STRIKER"
-        },
-        {
-          "word": "6A",
-          "guess": "ALBUMS"
-        },
-        {
-          "word": "2D",
-          "guess": "SCARS"
         },
         {
           "word": "4D",
-          "guess": "SCROOGE"
-        },
-        {
-          "word": "7D",
           "guess": ""
         }
       ],
@@ -206,43 +167,82 @@
       "words_solved": 6
     },
     {
-      "persona": "current_affairs_fan",
+      "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "SCROOGE"
-        },
-        {
           "word": "3D",
-          "guess": "WERWULF"
-        },
-        {
-          "word": "3A",
-          "guess": "WAGES"
-        },
-        {
-          "word": "5A",
-          "guess": "STRIKER"
-        },
-        {
-          "word": "1A",
-          "guess": "ISLAND"
+          "guess": "ABYSS"
         },
         {
           "word": "6A",
-          "guess": "ALBUMS"
+          "guess": "STREAM"
         },
         {
-          "word": "7D",
-          "guess": "SPY"
+          "word": "2A",
+          "guess": "GAS"
         },
         {
-          "word": "2D",
-          "guess": "SCARS"
+          "word": "7A",
+          "guess": "COAST"
+        },
+        {
+          "word": "8A",
+          "guess": "SHARE"
+        },
+        {
+          "word": "5D",
+          "guess": "FOGGY"
+        },
+        {
+          "word": "1D",
+          "guess": "THREATS"
+        },
+        {
+          "word": "4D",
+          "guess": "GROUCHY"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "GAS"
+        },
+        {
+          "word": "6A",
+          "guess": "STREAM"
+        },
+        {
+          "word": "7A",
+          "guess": "COAST"
+        },
+        {
+          "word": "1D",
+          "guess": "THREATS"
+        },
+        {
+          "word": "3D",
+          "guess": "ABYSS"
+        },
+        {
+          "word": "4D",
+          "guess": "MORBOSE"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
     }
   ]
 }

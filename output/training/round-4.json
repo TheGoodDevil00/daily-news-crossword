@@ -1,128 +1,128 @@
 {
   "puzzle_id": "round-4",
-  "news_date": "2026-12-26",
+  "news_date": "2026-12-28",
   "grid": [
-    "PALACE###",
-    "#B##E#M##",
-    "#AGENTIC#",
-    "#N##T#S#G",
-    "#DOKU#S#R",
-    "#O##R#I#I",
-    "#N##I#O#P",
-    "##FLOUNCE",
-    "####N#S##"
+    "B#####R##",
+    "I#CADRE##",
+    "T#H###F##",
+    "CHATSHOW#",
+    "O#R#T#R##",
+    "I#T#U#M##",
+    "N###MESS#",
+    "####P####",
+    "####STORM"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
       "col": 1,
-      "answer": "PALACE",
-      "clue": "London club facing Arsenal on Boxing Day",
-      "topic": "sports",
+      "answer": "BITCOIN",
+      "clue": "Cryptocurrency that lost nearly half its value in 2026",
+      "topic": "current_affairs",
       "source": {
-        "title": "Premier League Boxing Day games: Hull vs Liverpool, Newcastle vs Man City, Man Utd vs Nottingham Forest and Crystal Palace vs Arsenal talking points",
-        "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNaElma0RpdEF0N0NXYnk3dEJ0TXZXWlRYSkRSdllWN2diN241aEhoZW1DNlhGbHk3ZEdaVVJGdVd1NWloaS01VXIydHJSTXBjVkVvQWRKcDBkTkIwZFpTVWhxMWVyQm1zb2tCR1BBTFRkUHllUEV3VEV3VnhIUkxZS0NZdXdSeDFpSUIxamR3QUZNZFVPc2tXOG9SQUtqMHYtdmpKeFBMTHBnOEc3b0J1VDhKcVVjaVJHbF9jVWtfMHJUeldRWGFKLU1xdnB2bzFoXzRnWncwQV9mVjNTQkRGeFI2ZmpyWklXcS1RRWlzc3VsTWFUOGUwSl9NcWhPSFFYdDZuQzQxa0FzUGw2NFA5dS1DdmF5d1NFWUFMS3NGSQ?oc=5",
-        "published_date": "2026-12-26"
+        "title": "Was 2026 the year that bitcoin ran out of hype? | Nils Pratley",
+        "url": "https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype",
+        "published_date": "2026-12-28"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "ABANDON",
-      "clue": "Feeling of absolute freedom while catching waves",
-      "topic": "entertainment",
+      "col": 7,
+      "answer": "REFORMS",
+      "clue": "Welfare changes proposed by the PM and discussed by Marie Tidball",
+      "topic": "current_affairs",
       "source": {
-        "title": "Minnie Driver Lives to Catch Some Waves",
-        "url": "https://www.nytimes.com/2026/12/26/arts/television/minnie-driver-emily-in-paris.html",
-        "published_date": "2026-12-26"
+        "title": "Disability rights activist Marie Tidball on the PM’s welfare reforms – podcast",
+        "url": "https://www.theguardian.com/politics/audio/2026/dec/28/disability-rights-activist-marie-tidball-welfare-reforms-podcast",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "CADRE",
+      "clue": "Small group of new soccer fans created by the 2026 tournament",
+      "topic": "sports",
+      "source": {
+        "title": "In the US, the 2026 World Cup already feels like little more than a moment in time | Alexander Abnos",
+        "url": "https://www.theguardian.com/football/2026/dec/28/in-the-us-the-2026-world-cup-already-feels-like-little-more-than-a-moment-in-time",
+        "published_date": "2026-12-28"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "CENTURION",
-      "clue": "South African park hosting the second Test match",
-      "topic": "sports",
-      "source": {
-        "title": "Boundary pegs removed after injury to Root",
-        "url": "https://www.bbc.co.uk/sport/cricket/articles/cx244n8z0m82o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
       "row": 2,
-      "col": 7,
-      "answer": "MISSIONS",
-      "clue": "Massive gaming tasks to binge on next year",
+      "col": 3,
+      "answer": "CHART",
+      "clue": "Music ranking topped by Bing Crosby for the first time since 1958",
       "topic": "entertainment",
       "source": {
-        "title": "Massive missions and family play-alongs: 15 great games to binge on into next year",
-        "url": "https://www.theguardian.com/games/2026/dec/26/games-for-christmas-best-of-2026-for-family-massive-missions",
-        "published_date": "2026-12-26"
+        "title": "Bing Crosby has US No 1 album for first time in 69 years, breaking chart record",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record",
+        "published_date": "2026-12-28"
       }
     },
     {
-      "id": "5A",
+      "id": "4A",
       "direction": "across",
-      "row": 3,
-      "col": 2,
-      "answer": "AGENTIC",
-      "clue": "Recent type of AI found to raise capabilities",
-      "topic": "current_affairs",
+      "row": 4,
+      "col": 1,
+      "answer": "CHATSHOW",
+      "clue": "New program format launched by Michelle de Swarte and Jordan Stephens",
+      "topic": "entertainment",
       "source": {
-        "title": "AI is everywhere. Why aren’t more businesses embracing it? | Eduardo Porter",
-        "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
-        "published_date": "2026-12-26"
+        "title": "In bed with Michelle de Swarte and Jordan Stephens: best podcasts of the week",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/in-bed-with-michelle-de-swarte-and-jordan-stephens-best-podcasts-of-the-week",
+        "published_date": "2026-12-28"
       }
     },
     {
-      "id": "6D",
+      "id": "5D",
       "direction": "down",
       "row": 4,
-      "col": 9,
-      "answer": "GRIPE",
-      "clue": "Persistent complaint about the quality of league play",
+      "col": 5,
+      "answer": "STUMPS",
+      "clue": "The end of a day's play in the Centurion Test",
       "topic": "sports",
       "source": {
-        "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed | Jonathan Wilson",
-        "url": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
-        "published_date": "2026-12-26"
+        "title": "Bedingham’s brilliant 182 leaves England facing record run chase to beat South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "MESS",
+      "clue": "State of the Premier League season so far, per Jonathan Wilson",
+      "topic": "sports",
+      "source": {
+        "title": "Why does the Premier League season so far feel like a mess? | Jonathan Wilson",
+        "url": "https://www.theguardian.com/football/2026/dec/28/why-does-the-premier-league-season-feel-like-a-mess",
+        "published_date": "2026-12-28"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "DOKU",
-      "clue": "Player who saved his teammate in the City win",
-      "topic": "sports",
-      "source": {
-        "title": "Newcastle 1 Manchester City 2: Donnarumma saved by Doku but is his position becoming untenable? - The Athletic",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZGFFS2pGMVA2eXRNbXFadkNoOFR3clFNbVl2QlhHa0pmYW1VdTZWTEpvUWxlWFA2bmJfXzItNmtlNlMybXBPUkF1ZFNCeWpvOUktOEpqTkNVeW1WNnY2MTZoVElwSTdOa0JCZDVOUnBmVEhiTWdDV0tpNUZjaTZld3RBRmlDTGNWUWJHZEtSMF8xczJKUWlTaUFoek5JUHdCQ0JEcg?oc=5",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
-      "row": 8,
-      "col": 3,
-      "answer": "FLOUNCE",
-      "clue": "First word of Keir's alternative politics award",
+      "row": 9,
+      "col": 5,
+      "answer": "STORM",
+      "clue": "Weather disturbance that begins in the Mediterranean before sweeping into India",
       "topic": "current_affairs",
       "source": {
-        "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards | John Crace",
-        "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
-        "published_date": "2026-12-26"
+        "title": "Extreme snowfall kills at least nine in Kashmir region",
+        "url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
+        "published_date": "2026-12-28"
       }
     }
   ],
@@ -132,117 +132,117 @@
       "attempts": [
         {
           "word": "3D",
-          "guess": "CENTURION"
+          "guess": "ALBUM"
         },
         {
-          "word": "7A",
-          "guess": "DOKU"
+          "word": "6A",
+          "guess": "MESS"
         },
         {
-          "word": "6D",
-          "guess": "GRIPE"
+          "word": "5D",
+          "guess": "STUMPS"
         },
         {
-          "word": "1A",
-          "guess": "CHELSA"
+          "word": "1D",
+          "guess": "BITCOIN"
         },
         {
-          "word": "4D",
-          "guess": "MISSIONS"
-        },
-        {
-          "word": "5A",
-          "guess": "GENERIC"
-        },
-        {
-          "word": "8A",
-          "guess": "FLOUNCE"
+          "word": "3A",
+          "guess": "CADRE"
         },
         {
           "word": "2D",
-          "guess": "FREEDOM"
+          "guess": "REFORMS"
+        },
+        {
+          "word": "7A",
+          "guess": "STORM"
+        },
+        {
+          "word": "4A",
+          "guess": "CHATSHOW"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
+          "word": "3D",
+          "guess": "CHART"
+        },
+        {
+          "word": "1D",
+          "guess": "BITCOIN"
+        },
+        {
+          "word": "4A",
+          "guess": "CHATSHOW"
+        },
+        {
           "word": "2D",
-          "guess": "ABANDON"
+          "guess": "REFORMS"
+        },
+        {
+          "word": "5D",
+          "guess": "STUMPS"
+        },
+        {
+          "word": "6A",
+          "guess": "MESS"
         },
         {
           "word": "7A",
-          "guess": "DOKU"
+          "guess": "STORM"
         },
         {
-          "word": "4D",
-          "guess": "MISSIONS"
-        },
-        {
-          "word": "1A",
-          "guess": "PALACE"
-        },
-        {
-          "word": "5A",
-          "guess": "AGENTS"
-        },
-        {
-          "word": "8A",
-          "guess": "FLOUNCE"
-        },
-        {
-          "word": "3D",
-          "guess": "CENTURION"
-        },
-        {
-          "word": "6D",
-          "guess": "VARRE"
+          "word": "3A",
+          "guess": "CLIQUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5A",
-          "guess": "AGENTIC"
-        },
-        {
-          "word": "8A",
-          "guess": "FLOUNCE"
-        },
-        {
-          "word": "4D",
-          "guess": "MISSIONS"
-        },
-        {
-          "word": "7A",
-          "guess": "DOKU"
-        },
-        {
-          "word": "3D",
-          "guess": "CENTURION"
-        },
-        {
-          "word": "1A",
-          "guess": "CRYSTA"
+          "word": "1D",
+          "guess": "BITCOIN"
         },
         {
           "word": "2D",
-          "guess": "STOKERS"
+          "guess": "REFORMS"
         },
         {
-          "word": "6D",
-          "guess": ""
+          "word": "7A",
+          "guess": "STORM"
+        },
+        {
+          "word": "3D",
+          "guess": "CHART"
+        },
+        {
+          "word": "4A",
+          "guess": "CHATSHOW"
+        },
+        {
+          "word": "6A",
+          "guess": "MESS"
+        },
+        {
+          "word": "5D",
+          "guess": "STUMPS"
+        },
+        {
+          "word": "3A",
+          "guess": "CLIQUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     }
   ]
 }

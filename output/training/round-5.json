@@ -1,128 +1,128 @@
 {
   "puzzle_id": "round-5",
-  "news_date": "2026-12-27",
+  "news_date": "2026-12-29",
   "grid": [
-    "#########",
-    "B#S######",
-    "ATTACK###",
-    "T#A###P#B",
-    "T#DURGA#O",
-    "L#I###L#N",
-    "E#U#FRAUD",
-    "##M###C##",
-    "####GREDE"
+    "#F#THUMB#",
+    "#I####A##",
+    "#N####D#W",
+    "#C##Y#R#A",
+    "#HEDONIST",
+    "####R#D#E",
+    "SHANKS##R",
+    "####E####",
+    "#DIARIES#"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "BATTLE",
-      "clue": "Surname of the first Tulalip Tribes member to play college basketball",
-      "topic": "sports",
+      "row": 1,
+      "col": 2,
+      "answer": "FINCH",
+      "clue": "Second word of the Umber tool Anthropic turned off",
+      "topic": "current_affairs",
       "source": {
-        "title": "The basketball player who has a whole tribe watching him",
-        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-27"
+        "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+        "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+        "published_date": "2026-12-29"
       }
     },
     {
-      "id": "2D",
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "THUMB",
+      "clue": "Body part broken by JJ McCarthy during the Detroit game",
+      "topic": "sports",
+      "source": {
+        "title": "JJ McCarthy to miss time for broken thumb with Giants locked in tight playoff race",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/jj-mccarthy-thumb-injury-status-new-york-giants",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "STADIUM",
-      "clue": "Yaoundé venue where a tragic crowd surge occurred during a concert",
+      "row": 1,
+      "col": 7,
+      "answer": "MADRID",
+      "clue": "Spanish city described as \"boring me to death\" in a soundtrack",
       "topic": "entertainment",
       "source": {
-        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
-        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "ATTACK",
-      "clue": "Manchester United squad unit that Pochettino is credited with revitalizing",
-      "topic": "sports",
-      "source": {
-        "title": "Freedom and desire: Pochettino instils new belief in Manchester United attack | Will Unwin",
-        "url": "https://www.theguardian.com/football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
-        "published_date": "2026-12-27"
+        "title": "‘Madrid, you’re boring me to death’: the gloriously strange soundtrack of Spain’s post-Franco underground",
+        "url": "https://www.theguardian.com/music/2026/dec/29/madrid-youre-boring-me-to-death-the-gloriously-strange-soundtrack-of-spains-post-franco-underground",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "PALACE",
-      "clue": "London club that fought back for a draw at Selhurst Park",
+      "row": 3,
+      "col": 9,
+      "answer": "WATER",
+      "clue": "Breaks made available at the MCG as temperatures topped 40C",
       "topic": "sports",
       "source": {
-        "title": "Arsenal goal was handball",
-        "url": "https://www.bbc.co.uk/sport/football/videos/cqkggnrgrx58o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-27"
+        "title": "Play allowed to continue despite temperatures soaring above 40C at MCG",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/play-allowed-to-continue-despite-temperatures-soaring-above-40c-at-mcg",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "5D",
       "direction": "down",
       "row": 4,
-      "col": 9,
-      "answer": "BOND",
-      "clue": "Type of volatile markets that battered the UK economy in 2026",
-      "topic": "current_affairs",
+      "col": 5,
+      "answer": "YORKER",
+      "clue": "Type of ball bowled by Green that almost snuck through",
+      "topic": "sports",
       "source": {
-        "title": "Five reasons to be cheerful about a UK economy defying the pessimists | Heather Stewart",
-        "url": "https://www.theguardian.com/business/2026/dec/27/five-reasons-cheerful-about-uk-economy-defying-pessimists",
-        "published_date": "2026-12-27"
+        "title": "Australia v New Zealand: third men’s Test, day four – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/29/australia-v-new-zealand-third-test-boxing-day-four-cricket-mcg-live-updates",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "6A",
       "direction": "across",
       "row": 5,
-      "col": 3,
-      "answer": "DURGA",
-      "clue": "Hindu goddess whose depiction in the film \"King\" sparked protests",
+      "col": 2,
+      "answer": "HEDONIST",
+      "clue": "Role played by Justin Firstman in his debut movie Peter",
       "topic": "entertainment",
       "source": {
-        "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
-        "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
-        "published_date": "2026-12-27"
+        "title": "Duelling monsters, tech bros and gory possessions: 30 films to look forward to in 2027",
+        "url": "https://www.theguardian.com/film/2026/dec/29/30-films-to-look-forward-to-in-2027",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "7A",
       "direction": "across",
       "row": 7,
-      "col": 5,
-      "answer": "FRAUD",
-      "clue": "Conviction the Theranos founder is challenging over claims of hidden evidence",
+      "col": 1,
+      "answer": "SHANKS",
+      "clue": "Energy minister who spoke about breaking the fossil fuel link",
       "topic": "current_affairs",
       "source": {
-        "title": "Elizabeth Holmes’s Longtime Lawyers Will No Longer Represent Her",
-        "url": "https://www.nytimes.com/2026/12/27/business/elizabeth-holmes-legal-team.html",
-        "published_date": "2026-12-27"
+        "title": "UK determined to ‘break link’ with fossil fuels, energy minister says as Rosebank decision looms",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/29/uk-must-break-rosebank-oilfield-reliance-on-fossil-fuels-says-energy-minister",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 5,
-      "answer": "GREDE",
-      "clue": "Skims co-founder and entrepreneur who is \"not a people pleaser",
+      "col": 2,
+      "answer": "DIARIES",
+      "clue": "Personal records that saved former MP Chris Mullin after 2010",
       "topic": "current_affairs",
       "source": {
-        "title": "Emma Grede Is Not a ‘People Pleaser’",
-        "url": "https://www.nytimes.com/2026/12/27/business/emma-grede-skims-good-american.html",
-        "published_date": "2026-12-27"
+        "title": "The best year: There’s nothing so ex as an ex-MP, so standing down in 2010 was a gamble. My diaries saved me | Chris Mullin",
+        "url": "https://www.theguardian.com/commentisfree/2026/dec/29/best-year-mp-diaries-parliament-2010",
+        "published_date": "2026-12-29"
       }
     }
   ],
@@ -131,31 +131,31 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "BATTLE"
-        },
-        {
-          "word": "3A",
-          "guess": "ATTACK"
-        },
-        {
-          "word": "4D",
-          "guess": "PALACE"
-        },
-        {
-          "word": "2D",
-          "guess": "STADIUM"
+          "word": "2A",
+          "guess": "THUMB"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "YORKER"
         },
         {
-          "word": "6A",
-          "guess": ""
+          "word": "4D",
+          "guess": "WATER"
+        },
+        {
+          "word": "8A",
+          "guess": "DIARIES"
         },
         {
           "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1D",
           "guess": ""
         }
       ],
@@ -166,59 +166,67 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "STADIUM"
+          "word": "3D",
+          "guess": "MADRID"
+        },
+        {
+          "word": "2A",
+          "guess": "THUMB"
         },
         {
           "word": "6A",
-          "guess": "DURGA"
+          "guess": "HEDONIST"
         },
         {
           "word": "8A",
-          "guess": "GREDE"
-        },
-        {
-          "word": "3A",
-          "guess": "ATTACK"
+          "guess": "DIARIES"
         },
         {
           "word": "7A",
-          "guess": "FRAUD"
+          "guess": ""
         },
         {
           "word": "5D",
-          "guess": "BOND"
+          "guess": ""
         },
         {
           "word": "4D",
-          "guess": "PALACE"
+          "guess": ""
         },
         {
           "word": "1D",
-          "guess": "BAATZ"
+          "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 7
+      "gave_up": true,
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "8A",
-          "guess": "GREDE"
-        },
-        {
           "word": "7A",
-          "guess": "FRAUD"
+          "guess": "SHANKS"
         },
         {
-          "word": "3A",
-          "guess": "ATTACK"
+          "word": "8A",
+          "guess": "DIARIES"
         },
         {
-          "word": "2D",
-          "guess": "STADIUM"
+          "word": "1D",
+          "guess": "FINCH"
+        },
+        {
+          "word": "2A",
+          "guess": "THUMB"
+        },
+        {
+          "word": "3D",
+          "guess": "MADRID"
+        },
+        {
+          "word": "4D",
+          "guess": ""
         },
         {
           "word": "5D",
@@ -227,18 +235,10 @@
         {
           "word": "6A",
           "guess": ""
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     }
   ]
 }

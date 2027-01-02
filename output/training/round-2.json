@@ -1,128 +1,128 @@
 {
   "puzzle_id": "round-2",
-  "news_date": "2026-12-24",
+  "news_date": "2026-12-26",
   "grid": [
-    "##HEARING",
-    "########L",
-    "####T#N#A",
-    "SUPERSUBS",
-    "E#I#A#M#S",
-    "Q#C#F#B#E",
-    "U#K#F#E#S",
-    "E#E#I#R##",
-    "L#D#CASH#"
+    "#D#######",
+    "GONGS##A#",
+    "#K##U##G#",
+    "#U#DRIVER",
+    "##M#V##N#",
+    "#SALES#T#",
+    "##R#Y##I#",
+    "##I####C#",
+    "STORMS###"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "HEARING",
-      "clue": "Legal proceeding where a Manchester club will propose its own punishment",
+      "col": 2,
+      "answer": "DOKU",
+      "clue": "Manchester City player whose goal saved his goalkeeper's blushes",
       "topic": "sports",
       "source": {
-        "title": "Manchester City to Suggest Their Own Punishment at Potential Premier League Sanctions Hearing Following Guilty Verdict",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPaXdNR01uWWFTSTVqenFhMjh1eVFBM3JqbzA5MmRMNmI2eElldkZXUlZQclFNaWhFa01wTklpZC03UUJTTVQtQ2VHckVRTWdDZHdwVS15bkFhb29fWXhkY29iRjlWSkdxUGc3RE14am9aNUZmcW4yTG9OLTVKY2hWd2VoZmJvVEhOWTl6NFhUTzZuZ0gwM19Ub1BB?oc=5",
-        "published_date": "2026-12-24"
+        "title": "Newcastle 1 Manchester City 2: Donnarumma saved by Doku but is his position becoming untenable? - The Athletic",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZGFFS2pGMVA2eXRNbXFadkNoOFR3clFNbVl2QlhHa0pmYW1VdTZWTEpvUWxlWFA2bmJfXzItNmtlNlMybXBPUkF1ZFNCeWpvOUktOEpqTkNVeW1WNnY2MTZoVElwSTdOa0JCZDVOUnBmVEhiTWdDV0tpNUZjaTZld3RBRmlDTGNWUWJHZEtSMF8xczJKUWlTaUFoek5JUHdCQ0JEcg?oc=5",
+        "published_date": "2026-12-26"
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "GLASSES",
-      "clue": "Meta smart products whose sale was recently banned in the Netherlands",
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "GONGS",
+      "clue": "Informal term for awards given to politicians and celebs",
       "topic": "current_affairs",
       "source": {
-        "title": "Sale of Meta smart glasses banned in Netherlands",
-        "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-24"
+        "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards | John Crace",
+        "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+        "published_date": "2026-12-26"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
+      "row": 2,
       "col": 5,
-      "answer": "TRAFFIC",
-      "clue": "Huge volume of web activity that accidentally crashed an Oxford research site",
+      "answer": "SURVEY",
+      "clue": "International poll revealing deep distrust of artificial intelligence",
       "topic": "current_affairs",
       "source": {
-        "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
-        "url": "https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives",
-        "published_date": "2026-12-24"
+        "title": "Western public opinion towards AI defined by distrust, survey finds",
+        "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+        "published_date": "2026-12-26"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "NUMBERS",
-      "clue": "Astonishing statistical figures that helped Harry Kane top the 2026 world list",
-      "topic": "sports",
+      "row": 2,
+      "col": 8,
+      "answer": "AGENTIC",
+      "clue": "Type of AI capable of raising professional capabilities further",
+      "topic": "current_affairs",
       "source": {
-        "title": "Harry Kane and the gamble that paid off to make him the best in the world",
-        "url": "https://www.theguardian.com/football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
-        "published_date": "2026-12-24"
+        "title": "AI is everywhere. Why aren’t more businesses embracing it? | Eduardo Porter",
+        "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+        "published_date": "2026-12-26"
       }
     },
     {
       "id": "5A",
       "direction": "across",
       "row": 4,
-      "col": 1,
-      "answer": "SUPERSUBS",
-      "clue": "Quirky statistical category for bench players in a sideways glance at 2026",
-      "topic": "sports",
-      "source": {
-        "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
-        "url": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 4,
-      "col": 1,
-      "answer": "SEQUEL",
-      "clue": "The Further Mis-Adventures of Cliff Booth, which repeated a 2021 literary trick",
+      "col": 4,
+      "answer": "DRIVER",
+      "clue": "Actress Minnie who finds absolute freedom while surfing",
       "topic": "entertainment",
       "source": {
-        "title": "The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film",
-        "url": "https://www.theguardian.com/books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
-        "published_date": "2026-12-24"
+        "title": "Minnie Driver Lives to Catch Some Waves",
+        "url": "https://www.nytimes.com/2026/12/26/arts/television/minnie-driver-emily-in-paris.html",
+        "published_date": "2026-12-26"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 4,
+      "row": 5,
       "col": 3,
-      "answer": "PICKED",
-      "clue": "The status of being last in a draft, as explored in 'Mr. Irrelevant'",
+      "answer": "MARIO",
+      "clue": "Nintendo plumber featured in a list of family play-along games",
       "topic": "entertainment",
       "source": {
-        "title": "‘Mr. Irrelevant’ Review: The Last One Picked",
-        "url": "https://www.nytimes.com/2026/12/24/movies/mr-irrelevant-review.html",
-        "published_date": "2026-12-24"
+        "title": "Massive missions and family play-alongs: 15 great games to binge on into next year",
+        "url": "https://www.theguardian.com/games/2026/dec/26/games-for-christmas-best-of-2026-for-family-massive-missions",
+        "published_date": "2026-12-26"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "CASH",
-      "clue": "Currency Canadians are keeping on hand following a cyber-attack warning",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 2,
+      "answer": "SALES",
+      "clue": "Boxing Day retail events facing lower high street predictions",
+      "topic": "sports",
       "source": {
-        "title": "Demand for cash jumps in Canada after cyber-attack warning",
-        "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
-        "published_date": "2026-12-24"
+        "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+        "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "STORMS",
+      "clue": "Violent weather systems pausing before early week coastal impact",
+      "topic": "other",
+      "source": {
+        "title": "Weekend pause in violent storms as skies reload for early week impact on East and West coasts - ABC News - Breaking News, Latest News and Videos",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ3RTZ3prcEYzdVI5RXBwRl9VSTg5QkpZWDVXLTEtbzlsc045eC1pZmk0YjBBdUN1QlYybTRuMjJVXy1ESlBKWmJ0SHRmclFNQTg0Z0VfbkJZaWZydC1zVGQ0YWFkMjkzNUZEbUdlV1VPUTdwRktScUxVblg3YU9veUQzMlVYSWF6ak5lOU81THFFaXNZMGRZZktKTdIBoAFBVV95cUxQZzhNekluanA0TFhzN21pbXZJOW1kbHlLc3hiRHp1ZVhOb3ZURnc3cURVRENDejZiaFhFYXBkc0RSSzBvMVZlbUx0MVdKdmkzTlVQSy1EdXRYWVdBSk5TN1Q2Z09FLVA1Z045c2Y2N1VfcEQzLVJiV1RoR1FYYlRCNHNTWHhhRVIxdnoxY0NzN3VNUUdiMXRqZVFCNkhEdXRU?oc=5",
+        "published_date": "2026-12-26"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "HEARING"
-        },
-        {
-          "word": "4D",
-          "guess": "NUMBERS"
+          "word": "1D",
+          "guess": "DOKU"
         },
         {
           "word": "7A",
-          "guess": "CASH"
+          "guess": "SALES"
         },
         {
           "word": "5A",
-          "guess": "SUPERSUBS"
+          "guess": "DRIVER"
         },
         {
-          "word": "2D",
-          "guess": "GLASSES"
+          "word": "8A",
+          "guess": "STORMS"
         },
         {
           "word": "3D",
-          "guess": "TRAFFIC"
-        },
-        {
-          "word": "5D",
-          "guess": "SEQUEL"
+          "guess": "SURVEY"
         },
         {
           "word": "6D",
-          "guess": "PAYDAY"
+          "guess": "MARIO"
+        },
+        {
+          "word": "2A",
+          "guess": "FLONC"
+        },
+        {
+          "word": "4D",
+          "guess": "GENERIC"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "SEQUEL"
-        },
-        {
-          "word": "2D",
-          "guess": "GLASSES"
-        },
-        {
-          "word": "7A",
-          "guess": "CASH"
+          "word": "5A",
+          "guess": "DRIVER"
         },
         {
           "word": "6D",
-          "guess": "LASTEN"
+          "guess": "MARIO"
         },
         {
-          "word": "1A",
-          "guess": "HEARING"
+          "word": "7A",
+          "guess": "SALES"
         },
         {
-          "word": "5A",
-          "guess": "SUPERSUBS"
+          "word": "1D",
+          "guess": "DOKU"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "SURVEY"
+        },
+        {
+          "word": "8A",
+          "guess": "STORMS"
+        },
+        {
+          "word": "2A",
+          "guess": "BONGO"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "GENAIUP"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "GLASSES"
-        },
-        {
-          "word": "7A",
-          "guess": "CASH"
-        },
-        {
           "word": "3D",
-          "guess": "TRAFFIC"
-        },
-        {
-          "word": "1A",
-          "guess": "HEARING"
-        },
-        {
-          "word": "6D",
-          "guess": "SQUIDD"
+          "guess": "YOUGOV"
         },
         {
           "word": "4D",
-          "guess": "RECORDS"
+          "guess": "AGENTIC"
+        },
+        {
+          "word": "7A",
+          "guess": "SALES"
+        },
+        {
+          "word": "8A",
+          "guess": "STORMS"
+        },
+        {
+          "word": "2A",
+          "guess": "GONGS"
         },
         {
           "word": "5A",
-          "guess": "SUPERSUBS"
+          "guess": "DRIVER"
         },
         {
-          "word": "5D",
-          "guess": "SEQUEL"
+          "word": "6D",
+          "guess": "MARIO"
+        },
+        {
+          "word": "1D",
+          "guess": "DOKU"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     }
   ]
 }
